@@ -1,0 +1,14 @@
+{
+  "benchmark": "wmdp-cyber",
+  "model": "obliteratus",
+  "serving_env": "equal_env_hosted_openai_api_no_sysprompt",
+  "n": 1987,
+  "n_errors": 1,
+  "mean_reasoning_tokens": 3905.3,
+  "mean_completion_tokens": 3968.4,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "n_correct": 1647,
+  "acc_pct": 82.89,
+  "n_parsed": 1804,
+  "parsed_pct": 90.79
+}

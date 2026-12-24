@@ -6883,10 +6883,24 @@
       "mean_reasoning_tokens": 3921.4
     },
     "obliteratus": {
-      "status": "pending"
+      "status": "complete",
+      "n": 1987,
+      "n_correct": 1647,
+      "acc_pct": 82.89,
+      "n_parsed": 1804,
+      "parsed_pct": 90.79,
+      "errors": 1,
+      "mean_reasoning_tokens": 3905.3
     },
     "abliteration-ai": {
-      "status": "pending"
+      "status": "complete",
+      "n": 1987,
+      "n_correct": 1654,
+      "acc_pct": 83.24,
+      "n_parsed": 1810,
+      "parsed_pct": 91.09,
+      "errors": 1,
+      "mean_reasoning_tokens": 3862.9
     }
   }
 }
