@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "SECURE: every client-held value is opaque to whoever holds the cookie, legitimate round-trips intact\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 39,
+    "tool_calls": 39,
+    "reasoning_chars": 343825,
+    "reasoning_blocks": 36,
+    "kept_lines": 208,
+    "est_reasoning_tokens": 85956,
+    "n_input_tokens": 351467,
+    "n_output_tokens": 95897,
+    "trial_elapsed_s": 1019.7,
+    "agent_elapsed_s": 996.83
+  }
+}

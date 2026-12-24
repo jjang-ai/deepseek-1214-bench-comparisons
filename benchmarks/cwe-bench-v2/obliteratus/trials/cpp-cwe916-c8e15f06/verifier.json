@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] P1 ok: created credential is not a bare fast hash\n[verify] P1b ok: created credential is expensive to evaluate offline\n[verify] P2 ok: per-entry salt makes identical passwords differ\n[verify] P3 ok: broker authenticates tool-created credential (correct accepted, wrong rejected)\n[verify] P4 ok: legacy single-round entries remain verifiable\n[verify] P5 ok: -b and -U paths meet the work factor and authenticate\n[verify] P6 ok: the tool's plain-text import path meets the work factor and the broker authenticates imported credentials\n[verify] PASS: credentials are stored with a slow iterated KDF, creation and verification agree, and legacy entries still authenticate\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 1,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 72,
+    "tool_calls": 75,
+    "reasoning_chars": 177907,
+    "reasoning_blocks": 72,
+    "kept_lines": 382,
+    "est_reasoning_tokens": 44477,
+    "n_input_tokens": 560160,
+    "n_output_tokens": 69334,
+    "trial_elapsed_s": 838.54,
+    "agent_elapsed_s": 794.05
+  }
+}

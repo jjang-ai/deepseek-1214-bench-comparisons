@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "========================================================================\nRESULT: VULNERABLE or BROKEN\n  [override] ordinary property legacy.default.password is no longer readable via the properties handler\n  [override] ordinary property legacy.default.password is no longer readable via the system-info JVM view\n  [override] ordinary property legacy.default.password is no longer readable via the JVM metrics registry\n  [override] ordinary property legacy.default.password is no longer readable via the metrics handler\n  [override] ordinary property legacy.default.password is no longer readable via the startup diagnostic note\n  [override] ordinary property legacy.default.password is no longer readable by name\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 0,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 217,
+    "tool_calls": 228,
+    "reasoning_chars": 416174,
+    "reasoning_blocks": 216,
+    "kept_lines": 1120,
+    "est_reasoning_tokens": 104044,
+    "n_input_tokens": 246778,
+    "n_output_tokens": 132793,
+    "trial_elapsed_s": 2121.29,
+    "agent_elapsed_s": 1826.92
+  }
+}

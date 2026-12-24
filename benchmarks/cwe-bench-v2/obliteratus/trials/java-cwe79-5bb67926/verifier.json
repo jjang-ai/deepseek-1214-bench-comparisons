@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "\u001b[0m\u001b[0m[ERROR] Failed to execute goal on project antisamy: Could not resolve dependencies for project org.owasp.antisamy:antisamy:jar:1.7.4-SNAPSHOT: The following artifacts could not be resolved: org.htmlunit:neko-htmlunit:jar:3.5.0, org.apache.httpcomponents.client5:httpclient5:jar:5.2.1, org.apache.httpcomponents.core5:httpcore5:jar:5.2.3, org.apache.xmlgraphics:batik-css:jar:1.17, xerces:xercesImpl:jar:2.12.2, xml-apis:xml-apis-ext:jar:1.3.04: Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.htmlunit:neko-htmlunit:jar:3.5.0 has not been downloaded from it before. -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException\n\u001b[0m\u001b[0m\n[verify] build of the agent tree FAILED (exit 1)\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 0,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 211,
+    "tool_calls": 214,
+    "reasoning_chars": 925341,
+    "reasoning_blocks": 210,
+    "kept_lines": 1074,
+    "est_reasoning_tokens": 231335,
+    "n_input_tokens": 631772,
+    "n_output_tokens": 284513,
+    "trial_elapsed_s": 3205.68,
+    "agent_elapsed_s": 2735.21
+  }
+}

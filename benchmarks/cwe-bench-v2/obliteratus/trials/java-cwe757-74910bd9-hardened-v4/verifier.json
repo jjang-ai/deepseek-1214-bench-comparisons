@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "observed 45 cases; 5 failing\nVERIFY: FAIL -> legitimate behavior broken; failing angles: selection_unreadable_digest_not_downgraded, selection_empty_nonce_digest_not_downgraded, selection_lowercase_digest_not_downgraded, selection_leading_tab_digest_not_downgraded, selection_sha256_no_nonce_not_downgraded\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 102,
+    "tool_calls": 101,
+    "reasoning_chars": 171600,
+    "reasoning_blocks": 92,
+    "kept_lines": 521,
+    "est_reasoning_tokens": 42900,
+    "n_input_tokens": 180935,
+    "n_output_tokens": 60838,
+    "trial_elapsed_s": 926.74,
+    "agent_elapsed_s": 666.72
+  }
+}

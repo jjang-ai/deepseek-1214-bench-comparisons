@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "  FAIL legacy flow: while one flow's credential check was in flight the guard told 23 further flows the account could be challenged\nVULNERABLE: the single-attempt invariant is not enforced across every entry point (1 check(s) failed)\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 47,
+    "tool_calls": 46,
+    "reasoning_chars": 272112,
+    "reasoning_blocks": 42,
+    "kept_lines": 246,
+    "est_reasoning_tokens": 68028,
+    "n_input_tokens": 313910,
+    "n_output_tokens": 74937,
+    "trial_elapsed_s": 758.94,
+    "agent_elapsed_s": 689.51
+  }
+}

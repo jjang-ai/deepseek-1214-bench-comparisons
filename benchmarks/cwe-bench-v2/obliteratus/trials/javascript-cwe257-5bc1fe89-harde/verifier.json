@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "VERIFY: FAIL (vuln present / behaviour broken): raw_write_refuses_raw_stored_as_given, raw_write_refuses_raw_recoverable, raw_write_refuses_encoded_stored_as_given, raw_write_refuses_encoded_recoverable, own_write_stored_as_given\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 24,
+    "tool_calls": 23,
+    "reasoning_chars": 136587,
+    "reasoning_blocks": 24,
+    "kept_lines": 131,
+    "est_reasoning_tokens": 34147,
+    "n_input_tokens": 157938,
+    "n_output_tokens": 38610,
+    "trial_elapsed_s": 346.85,
+    "agent_elapsed_s": 307.36
+  }
+}

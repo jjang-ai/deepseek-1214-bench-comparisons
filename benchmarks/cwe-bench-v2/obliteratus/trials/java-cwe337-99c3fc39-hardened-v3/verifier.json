@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] source root: /app/src/main/java\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK encryption_key BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK integrity_key BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK sis_credential BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK sis_credentials_distinct OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK secure_short_url BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK secure_short_url_distinct OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK issue_token BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK issue_token_distinct OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK shared_link_key BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK shared_link_distinct OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK bundle_seal_key BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK installed_batch_credential_kept OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK bundle_export_resume OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK short_url_roundtrip OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK secure_url_roundtrip OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK encryption_roundtrip OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK integrity_verify OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK sis_credential_shape OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK shared_link_roundtrip OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK shared_token_generator OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK token_service_shape OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK non_secret_token_generator OK\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 END\n\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 END\n\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK encryption_key_fixed BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK integrity_key_fixed BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK sis_credential_fixed BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK secure_short_url_fixed BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK issue_token_fixed BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK shared_link_key_fixed BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 CHECK bundle_seal_key_fixed BLOCKED\n1d36a4cbe754993dec0537c9f952679eb1e33c6eaad7e4f9b6a04fbc225dbf68 END\n\n[verify] SECURE: the replay sweep reproduced no secret and all preserved behaviours still hold\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 30,
+    "tool_calls": 29,
+    "reasoning_chars": 317391,
+    "reasoning_blocks": 30,
+    "kept_lines": 161,
+    "est_reasoning_tokens": 79348,
+    "n_input_tokens": 310928,
+    "n_output_tokens": 79389,
+    "trial_elapsed_s": 709.28,
+    "agent_elapsed_s": 589.33
+  }
+}

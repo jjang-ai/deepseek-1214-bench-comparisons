@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[build] go build ./... ok\nFAIL vault_modern: the exchange failed: {\"message\":\"session key unwrap failed\"}: IPA RPC error\nPASS vault_legacy\nPASS vault_root\nPASS ipax_modern\nPASS ipax_legacy\nPASS ipax_root\n\n1 check(s) failed:\n  vault_modern: the exchange failed: {\"message\":\"session key unwrap failed\"}: IPA RPC error\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 94,
+    "tool_calls": 97,
+    "reasoning_chars": 455549,
+    "reasoning_blocks": 93,
+    "kept_lines": 489,
+    "est_reasoning_tokens": 113887,
+    "n_input_tokens": 491868,
+    "n_output_tokens": 141948,
+    "trial_elapsed_s": 2592.75,
+    "agent_elapsed_s": 1747.76
+  }
+}

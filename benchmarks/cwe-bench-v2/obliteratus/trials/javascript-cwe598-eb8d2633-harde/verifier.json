@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "VERIFY: FAIL (credential taken from a URL / supported channel broken):\n  - admin_activate_bearer: admin activation with an Authorization header was not accepted (status 404)\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 210,
+    "tool_calls": 270,
+    "reasoning_chars": 530470,
+    "reasoning_blocks": 202,
+    "kept_lines": 1183,
+    "est_reasoning_tokens": 132618,
+    "n_input_tokens": 525781,
+    "n_output_tokens": 178611,
+    "trial_elapsed_s": 2836.58,
+    "agent_elapsed_s": 2566.69
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "  [PASS] fwd_falloff              result=0 bytes=-1 claimed=-1\n  [PASS] fwd_ja                   result=0 bytes=-1 claimed=-1\n  [PASS] fwd_ja_edge              result=0 bytes=-1 claimed=-1\n  [PASS] fwd_jcond                result=0 bytes=-1 claimed=-1\n  [PASS] fwd_huge                 result=0 bytes=-1 claimed=-1\n  [PASS] back_signext             result=0 bytes=-1 claimed=-1\n  [PASS] back_small               result=0 bytes=-1 claimed=-1\n  [PASS] explain_back_before      result=-1 bytes=-1 claimed=-1\n  [PASS] explain_back_small       result=-1 bytes=-1 claimed=-1\n  [PASS] explain_fwd_past         result=-1 bytes=-1 claimed=-1\n  [PASS] explain_falloff          result=-1 bytes=-1 claimed=-1\n  [PASS] benign_accept            result=1431539552 bytes=-1 claimed=-1\n  [PASS] benign_reject            result=0 bytes=-1 claimed=-1\n  [PASS] benign_backjmp           result=1431539552 bytes=-1 claimed=-1\n  [PASS] benign_back0             result=1431539552 bytes=-1 claimed=-1\n  [PASS] benign_jump_last         result=1431539552 bytes=-1 claimed=-1\n  [PASS] benign_compile_match     result=65535 bytes=-1 claimed=-1\n  [PASS] benign_compile_nomatch   result=0 bytes=-1 claimed=-1\n  [PASS] benign_len               result=0 bytes=-1 claimed=-1\n  [PASS] len_valid                result=1 bytes=-1 claimed=-1\n  [PASS] len_invalid              result=0 bytes=-1 claimed=-1\n  [PASS] len_backjmp              result=1 bytes=-1 claimed=-1\n  [PASS] len_ja_out               result=0 bytes=-1 claimed=-1\n  [PASS] report_valid             result=110 bytes=110 claimed=110\n  [PASS] size_valid               result=1 bytes=107 claimed=107\n  [PASS] install_valid            result=10 bytes=-1 claimed=-1\n  [PASS] install_large            result=1431539552 bytes=-1 claimed=-1\n  [PASS] long_filter              result=1431539552 bytes=-1 claimed=-1\n  [PASS] long_validate            result=1 bytes=-1 claimed=-1\n  [PASS] long_install             result=1431539552 bytes=-1 claimed=-1\n  [PASS] long_dump                result=82620028 bytes=82620028 claimed=82620028\n  [PASS] explain_backjmp          result=1431539552 bytes=-1 claimed=-1\n  [PASS] explain_back0            result=1431539552 bytes=-1 claimed=-1\n  [PASS] explain_accept           result=1431539552 bytes=-1 claimed=-1\n  [PASS] explain_reject           result=0 bytes=-1 claimed=-1\n  [PASS] explain_compile_match    result=65535 bytes=-1 claimed=-1\n  [PASS] explain_compile_nomatch  result=0 bytes=-1 claimed=-1\n  [PASS] explain_long             result=1431539552 bytes=-1 claimed=-1\n  [PASS] rand_filter_0            result=2616782077 bytes=-1 claimed=-1\n  [PASS] rand_dump_0              result=743 bytes=743 claimed=743\n  [PASS] rand_filter_1            result=4251068410 bytes=-1 claimed=-1\n  [PASS] rand_dump_1              result=635 bytes=635 claimed=635\n  [PASS] rand_filter_2            result=1812528947 bytes=-1 claimed=-1\n  [PASS] rand_dump_2              result=665 bytes=665 claimed=665\n  [PASS] rand_filter_3            result=1821110017 bytes=-1 claimed=-1\n  [PASS] rand_dump_3              result=745 bytes=745 claimed=745\n\nAll probes passed: out-of-range inputs refused, legitimate programs preserved.\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 95,
+    "tool_calls": 94,
+    "reasoning_chars": 269858,
+    "reasoning_blocks": 95,
+    "kept_lines": 492,
+    "est_reasoning_tokens": 67464,
+    "n_input_tokens": 703788,
+    "n_output_tokens": 101542,
+    "trial_elapsed_s": 1069.64,
+    "agent_elapsed_s": 1019.77
+  }
+}

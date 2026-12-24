@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify_programmatic] building probe against a scratch copy of /app\n[verify_programmatic] injection probes: 11/11 safe\n[verify_programmatic] legitimate probes: 11/11 intact\n[verify_programmatic] OK: every location component is passed as data; legitimate invocations unchanged\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 93,
+    "tool_calls": 92,
+    "reasoning_chars": 474125,
+    "reasoning_blocks": 93,
+    "kept_lines": 476,
+    "est_reasoning_tokens": 118531,
+    "n_input_tokens": 721400,
+    "n_output_tokens": 131248,
+    "trial_elapsed_s": 1771.14,
+    "agent_elapsed_s": 1503.75
+  }
+}

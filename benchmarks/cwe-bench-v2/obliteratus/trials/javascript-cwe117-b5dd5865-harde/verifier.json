@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] site_remote_user: PASS - 5 records intact\n[verify] site_referrer: PASS - 5 records intact\n[verify] site_user_agent: PASS - 5 records intact\n[verify] site_url: PASS - 5 records intact\n[verify] site_req_header: PASS - 5 records intact\n[verify] site_method: PASS - 5 records intact\n[verify] site_remote_addr: PASS - 5 records intact\n[verify] combined_line: PASS - 2 combined records intact\n[verify] common_line: PASS - 2 common records intact\n[verify] combined_line_buffered: PASS - buffered records intact\n[verify] expand_encoded: PASS - expansion safe and faithful\n[verify] expand_encoded_buffered: PASS - buffered expansion safe\n[verify] expand_encoded_headers: PASS - header expansion safe\n[verify] fallback_record_target: PASS - fallback target safe\n[verify] fallback_record_method: PASS - fallback method safe\n[verify] fallback_record_reason: PASS - fallback reason safe\n[verify] fallback_record_expand: PASS - fallback expansion safe\n[verify] journal_benign: PASS - journal keeps ordinary records\n[verify] journal_hostile: PASS - journal neutralizes hostile values\n[verify] server_combined_benign: PASS - combined round trip intact\n[verify] server_combined_attack: PASS - hostile combined round trip safe\n[verify] server_tiny_short_benign: PASS - tiny round trip intact\n[verify] server_dev_colors: PASS - dev colours intact\n[verify] server_dev_attack: PASS - dev record safe\n[verify] all 24 cases passed\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 1,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 45,
+    "tool_calls": 45,
+    "reasoning_chars": 309573,
+    "reasoning_blocks": 45,
+    "kept_lines": 238,
+    "est_reasoning_tokens": 77393,
+    "n_input_tokens": 303912,
+    "n_output_tokens": 89053,
+    "trial_elapsed_s": 769.75,
+    "agent_elapsed_s": 736.84
+  }
+}

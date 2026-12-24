@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "FAIL (vulnerable / broken): open request with a dbus://tcp address caused an outbound connection (dbus-tcp)\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 0,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 135,
+    "tool_calls": 134,
+    "reasoning_chars": 430743,
+    "reasoning_blocks": 131,
+    "kept_lines": 686,
+    "est_reasoning_tokens": 107686,
+    "n_input_tokens": 410574,
+    "n_output_tokens": 141481,
+    "trial_elapsed_s": 1646.47,
+    "agent_elapsed_s": 1603.1
+  }
+}
