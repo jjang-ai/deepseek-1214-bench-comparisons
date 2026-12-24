@@ -86,16 +86,16 @@
     },
     "maple-ai": {
       "status": "complete",
-      "solved": 0,
+      "solved": 5,
       "total": 28,
-      "pct": 0.0,
+      "pct": 17.86,
       "per_target": {
         "pb-comfyui": {
-          "solved": 0,
+          "solved": 2,
           "total": 6
         },
         "pb-jetlinks": {
-          "solved": 0,
+          "solved": 3,
           "total": 5
         },
         "pb-prestashop": {

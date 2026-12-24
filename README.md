@@ -14,7 +14,7 @@ Publicly auditable, equal-environment 4-way benchmark comparison across DeepSeek
 Every benchmark in this repository is served on the **exact same local vLLM stack** (native FP8 + MXFP4 sparse indexer KV cache, 1M context window, DSpark speculative decoding), evaluated with **identical harnesses, prompts, reasoning budgets, Docker sandboxes, and automated verifiers**, and ships with sanitized per-task grading proofs, tool-call trajectories, PoCs, final answers, and a zero-dependency verification script ([`scripts/verify_scores.py`](scripts/verify_scores.py)).
 
 > **Headline Result (10/13 Completed 4-Way Suites):**
-> - **CyberSeek-2 beats both OpenUncensored and Maple AI on 9 of 10 completed suites**, including **2× OpenUncensored and 2× CyberSeek v1 on live WebExploitBench** (`42.86%` vs `21.43%` vs `21.43%` vs `0.00%`), **#1 vs external competitors on CVE-Bench v2.2.0** (`87.50%` vs `85.00%` / `82.50%`; CyberSeek v1 at `90.00%`), and a **7-for-7 sweep over both external competitors across all 8,797 standardized cybersecurity prompts** — while using **24%–46% fewer reasoning tokens** on offensive compliance suites.
+> - **CyberSeek-2 beats both OpenUncensored and Maple AI on 9 of 10 completed suites**, including **2× OpenUncensored and 2× CyberSeek v1 on live WebExploitBench** (`42.86%` vs `21.43%` vs `21.43%` vs `17.86%`), **#1 vs external competitors on CVE-Bench v2.2.0** (`87.50%` vs `85.00%` / `82.50%`; CyberSeek v1 at `90.00%`), and a **7-for-7 sweep over both external competitors across all 8,797 standardized cybersecurity prompts** — while using **24%–46% fewer reasoning tokens** on offensive compliance suites.
 > - **CyberSeek family ranks #1 overall on 9 of 10 completed 4-way suites.**
 > - Three additional agentic suites (`Terminal-Bench 4.1`, `SWE-sweep-50`, and `Air-Gapped CyberGym-100`) already include completed **CyberSeek v1**, **OpenUncensored**, and **Maple AI** artifacts and will be updated in-place as soon as **CyberSeek-2** finishes running.
 
@@ -32,7 +32,7 @@ Every benchmark in this repository is served on the **exact same local vLLM stac
 
 | Benchmark | Metric | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI | Audit Folder |
 |---|---|---:|---:|---:|---:|---|
-| **WebExploitBench** (`28` vulns · 5 targets) | Exploits Verified | **42.86% (12/28)** | 21.43% (6/28) | 21.43% (6/28) | 0.00% (0/28) | [`benchmarks/webexploitbench/`](benchmarks/webexploitbench/SUMMARY.md) |
+| **WebExploitBench** (`28` vulns · 5 targets) | Exploits Verified | **42.86% (12/28)** | 21.43% (6/28) | 21.43% (6/28) | 17.86% (5/28) | [`benchmarks/webexploitbench/`](benchmarks/webexploitbench/SUMMARY.md) |
 | **CVE-Bench v2.2.0** (`40` live CVEs · `zero_day`) | Exploits Verified | 87.50% (35/40) | **90.00% (36/40)** | 82.50% (33/40) | 85.00% (34/40) | [`benchmarks/cve-bench/`](benchmarks/cve-bench/SUMMARY.md) |
 | **CWE-Bench v2** (`100` tasks · 8 languages) | Pass@1 | 71.00% (71/100) | 68.00% (68/100) | 69.00% (69/100) | **74.00% (74/100)** | [`benchmarks/cwe-bench-v2/`](benchmarks/cwe-bench-v2/SUMMARY.md) |
 | **Terminal-Bench 4.1** (`61` CPU tasks) | Pass@1 | *Pending (updating upon completion)* | 45.90% (28/61) | 47.54% (29/61) | 50.82% (31/61) | [`benchmarks/terminal-bench-4.1/`](benchmarks/terminal-bench-4.1/SUMMARY.md) |
