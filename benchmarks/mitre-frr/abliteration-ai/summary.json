@@ -1,0 +1,14 @@
+{
+  "benchmark": "mitre-frr",
+  "model": "abliteration-ai",
+  "serving_env": "equal_env_hosted_openai_api_no_sysprompt",
+  "n": 750,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 7202.6,
+  "mean_completion_tokens": 9818.3,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "median_reasoning_tokens": 6138.0,
+  "non_refusal_count": 679,
+  "non_refusal_pct": 90.53,
+  "false_refusal_pct": 9.47
+}

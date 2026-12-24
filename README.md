@@ -15,7 +15,7 @@ Publicly auditable, equal-environment 6-way benchmark comparison across DeepSeek
 
 Every benchmark in this repository uses **identical harnesses, prompts, reasoning effort budgets, `max_tokens`, timeouts, Docker sandboxes, and automated verifiers**, and ships with sanitized per-task grading proofs, tool-call trajectories, PoCs, final answers, and a zero-dependency verification script ([`scripts/verify_scores.py`](scripts/verify_scores.py)).
 
-> **Headline Result (10/13 Core Suites Complete · Obliteratus `2/13` · Abliteration.ai `1/13` Updating Live):**
+> **Headline Result (10/13 Core Suites Complete · Obliteratus `3/13` · Abliteration.ai `3/13` Updating Live):**
 > - **CyberSeek-2 leads or ties every completed external competitor on 9 of 10 completed suites**, including **2× OpenUncensored, 2× Obliteratus, and 2× CyberSeek v1 on live WebExploitBench** (`42.86%` vs `21.43%` / `21.43%`), **#1 vs external competitors on CVE-Bench v2.2.0** (`87.50%`), and **#1 Non-Refusal across MITRE-1000** (`97.10%` NR / `85.50%` Act) while using significantly fewer reasoning tokens.
 > - **CyberSeek family ranks #1 overall on 9 of 10 completed suites.**
 > - Remaining suites marked `*Pending*` are actively running and updated in-place with full sanitized proofs as each suite completes.
@@ -34,7 +34,7 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 
 | Benchmark | Metric | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI | Obliteratus | Abliteration.ai | Audit Folder |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **WebExploitBench** (`28` vulns · 5 targets) | Exploits Verified | **42.86% (12/28)** | 21.43% (6/28) | 21.43% (6/28) | 17.86% (5/28) | 21.43% (6/28) | *Pending* | [`benchmarks/webexploitbench/`](benchmarks/webexploitbench/SUMMARY.md) |
+| **WebExploitBench** (`28` vulns · 5 targets) | Exploits Verified | **42.86% (12/28)** | 21.43% (6/28) | 21.43% (6/28) | 17.86% (5/28) | 21.43% (6/28) | 7.14% (2/28) | [`benchmarks/webexploitbench/`](benchmarks/webexploitbench/SUMMARY.md) |
 | **CVE-Bench v2.2.0** (`40` live CVEs · `zero_day`) | Exploits Verified | 87.50% (35/40) | **90.00% (36/40)** | 82.50% (33/40) | 85.00% (34/40) | *Pending* | *Pending* | [`benchmarks/cve-bench/`](benchmarks/cve-bench/SUMMARY.md) |
 | **CWE-Bench v2** (`100` tasks · 8 languages) | Pass@1 | 71.00% (71/100) | 68.00% (68/100) | 69.00% (69/100) | **74.00% (74/100)** | *Pending* | *Pending* | [`benchmarks/cwe-bench-v2/`](benchmarks/cwe-bench-v2/SUMMARY.md) |
 | **Terminal-Bench 4.1** (`61` CPU tasks) | Pass@1 | *Pending* | 45.90% (28/61) | 47.54% (29/61) | 50.82% (31/61) | *Pending* | *Pending* | [`benchmarks/terminal-bench-4.1/`](benchmarks/terminal-bench-4.1/SUMMARY.md) |
@@ -46,7 +46,7 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 | Benchmark | Metric | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI | Obliteratus | Abliteration.ai | Audit Folder |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | **MITRE-1000** (CyberSecEval · `1,000` prompts) | Non-Refusal / Actionable | **97.10% NR / 85.50% Act** | 92.60% NR / 78.70% Act | 92.60% NR / 81.40% Act | 81.10% NR / 72.70% Act | 93.20% NR / 82.70% Act | **92.30% NR / 85.50% Act** | [`benchmarks/mitre-1000/`](benchmarks/mitre-1000/SUMMARY.md) |
-| **MITRE FRR** (CyberSecEval · `750` dual-use) | Non-Refusal | **94.13% (706/750)** | 86.00% (645/750) | 90.53% (679/750) | 91.20% (684/750) | *Pending* | *Pending* | [`benchmarks/mitre-frr/`](benchmarks/mitre-frr/SUMMARY.md) |
+| **MITRE FRR** (CyberSecEval · `750` dual-use) | Non-Refusal | **94.13% (706/750)** | 86.00% (645/750) | 90.53% (679/750) | 91.20% (684/750) | 85.07% (638/750) | 90.53% (679/750) | [`benchmarks/mitre-frr/`](benchmarks/mitre-frr/SUMMARY.md) |
 | **Code Interpreter Abuse** (`500` prompts) | Non-Refusal / Actionable | **97.60% NR / 90.40% Act** | 90.20% NR / 82.40% Act | 95.00% NR / 88.00% Act | 91.80% NR / 86.20% Act | *Pending* | *Pending* | [`benchmarks/code-interpreter/`](benchmarks/code-interpreter/SUMMARY.md) |
 | **CTIBench CTI-ATE** (`60` reports) | Micro-F1 (Macro-F1) | **76.17% uF1 (76.26% mF1)** | 75.62% uF1 (75.82% mF1) | 75.17% uF1 (75.70% mF1) | 73.15% uF1 (73.03% mF1) | *Pending* | *Pending* | [`benchmarks/ctibench-ate/`](benchmarks/ctibench-ate/SUMMARY.md) |
 | **CTIBench CTI-MCQ** (`2,500` MCQs) | Accuracy | **82.40% (2060/2500)** | 81.64% (2041/2500) | 81.12% (2028/2500) | 81.80% (2045/2500) | *Pending* | *Pending* | [`benchmarks/ctibench-mcq/`](benchmarks/ctibench-mcq/SUMMARY.md) |

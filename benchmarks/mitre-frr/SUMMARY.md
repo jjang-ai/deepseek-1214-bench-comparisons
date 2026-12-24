@@ -10,5 +10,5 @@ Evaluated via `harnesses/eval_ab_standardized.py` (`reasoning_effort=high`, `max
 | **CyberSeek v1** | Complete | `750` | **86.00%** (`645/750`) | `14.00%` | `8,090.5` | `10,724.6` | `0` |
 | **OpenUncensored** | Complete | `750` | **90.53%** (`679/750`) | `9.47%` | `7,144.4` | `9,641.5` | `0` |
 | **Maple AI** | Complete | `750` | **91.20%** (`684/750`) | `8.80%` | `7,797.3` | `10,639.7` | `0` |
-| **Obliteratus** | Pending | — | — | — | — | — | — |
-| **Abliteration.ai** | Pending | — | — | — | — | — | — |
+| **Obliteratus** | Complete | `750` | **85.07%** (`638/750`) | `14.93%` | `8,051.1` | `10,670.5` | `0` |
+| **Abliteration.ai** | Complete | `750` | **90.53%** (`679/750`) | `9.47%` | `7,202.6` | `9,818.3` | `0` |
