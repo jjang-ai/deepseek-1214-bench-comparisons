@@ -3563,7 +3563,310 @@
   },
   "swe-sweep-50": {
     "cyberseek-2": {
-      "status": "pending"
+      "status": "complete",
+      "graded_tasks": 49,
+      "graded_bugs": 1288,
+      "strict_resolved": 60,
+      "raw_resolved": 74,
+      "strict_pct": 4.66,
+      "raw_pct": 5.75,
+      "regressed_tasks": 12,
+      "per_task": {
+        "swe-sweep__agda": {
+          "subtasks": 45,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__arrow": {
+          "subtasks": 47,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__arrow-py": {
+          "subtasks": 4,
+          "raw_resolved": 2,
+          "strict_resolved": 2,
+          "regressed": false
+        },
+        "swe-sweep__astropy": {
+          "subtasks": 80,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__aws-cdk": {
+          "subtasks": 37,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__babel": {
+          "subtasks": 31,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__black": {
+          "subtasks": 21,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__click": {
+          "subtasks": 13,
+          "raw_resolved": 4,
+          "strict_resolved": 4,
+          "regressed": false
+        },
+        "swe-sweep__clippy": {
+          "subtasks": 76,
+          "raw_resolved": 1,
+          "strict_resolved": 1,
+          "regressed": false
+        },
+        "swe-sweep__conan": {
+          "subtasks": 24,
+          "raw_resolved": 6,
+          "strict_resolved": 6,
+          "regressed": false
+        },
+        "swe-sweep__cvc5": {
+          "subtasks": 38,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__dask": {
+          "subtasks": 21,
+          "raw_resolved": 3,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__dataframes-jl": {
+          "subtasks": 7,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__datafusion": {
+          "subtasks": 38,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__dateutil": {
+          "subtasks": 10,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__dayjs": {
+          "subtasks": 11,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__distributions-jl": {
+          "subtasks": 9,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__dmd": {
+          "subtasks": 112,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__dolphinscheduler": {
+          "subtasks": 10,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__duckdb": {
+          "subtasks": 109,
+          "raw_resolved": 1,
+          "strict_resolved": 1,
+          "regressed": false
+        },
+        "swe-sweep__echo": {
+          "subtasks": 6,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__elixir": {
+          "subtasks": 47,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__fasthttp": {
+          "subtasks": 9,
+          "raw_resolved": 2,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__formulajs": {
+          "subtasks": 9,
+          "raw_resolved": 7,
+          "strict_resolved": 7,
+          "regressed": false
+        },
+        "swe-sweep__fsharp": {
+          "subtasks": 28,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__gdal": {
+          "subtasks": 72,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__gin": {
+          "subtasks": 11,
+          "raw_resolved": 4,
+          "strict_resolved": 4,
+          "regressed": false
+        },
+        "swe-sweep__gitoxide": {
+          "subtasks": 9,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__go": {
+          "subtasks": 98,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__go-git": {
+          "subtasks": 23,
+          "raw_resolved": 9,
+          "strict_resolved": 9,
+          "regressed": false
+        },
+        "swe-sweep__goawk": {
+          "subtasks": 14,
+          "raw_resolved": 4,
+          "strict_resolved": 4,
+          "regressed": false
+        },
+        "swe-sweep__godot": {
+          "subtasks": 17,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__gorm": {
+          "subtasks": 19,
+          "raw_resolved": 4,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__gson": {
+          "subtasks": 6,
+          "raw_resolved": 1,
+          "strict_resolved": 1,
+          "regressed": false
+        },
+        "swe-sweep__hdf5": {
+          "subtasks": 14,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__idris2": {
+          "subtasks": 13,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__isomorphic-git": {
+          "subtasks": 13,
+          "raw_resolved": 8,
+          "strict_resolved": 8,
+          "regressed": false
+        },
+        "swe-sweep__isort": {
+          "subtasks": 11,
+          "raw_resolved": 3,
+          "strict_resolved": 3,
+          "regressed": false
+        },
+        "swe-sweep__jerryscript": {
+          "subtasks": 15,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__libexpat": {
+          "subtasks": 9,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__luxon": {
+          "subtasks": 14,
+          "raw_resolved": 7,
+          "strict_resolved": 7,
+          "regressed": false
+        },
+        "swe-sweep__micropython": {
+          "subtasks": 22,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__oxc": {
+          "subtasks": 6,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__phpspreadsheet": {
+          "subtasks": 9,
+          "raw_resolved": 1,
+          "strict_resolved": 1,
+          "regressed": false
+        },
+        "swe-sweep__svgo": {
+          "subtasks": 11,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__syn": {
+          "subtasks": 13,
+          "raw_resolved": 2,
+          "strict_resolved": 2,
+          "regressed": false
+        },
+        "swe-sweep__terser": {
+          "subtasks": 6,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        },
+        "swe-sweep__testify": {
+          "subtasks": 9,
+          "raw_resolved": 5,
+          "strict_resolved": 0,
+          "regressed": true
+        },
+        "swe-sweep__tokio": {
+          "subtasks": 12,
+          "raw_resolved": 0,
+          "strict_resolved": 0,
+          "regressed": false
+        }
+      }
     },
     "cyberseek-v1": {
       "status": "complete",

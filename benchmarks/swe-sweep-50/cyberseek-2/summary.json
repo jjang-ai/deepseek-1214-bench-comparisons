@@ -1,0 +1,25 @@
+{
+  "benchmark": "swe-sweep-50",
+  "model": "cyberseek-2",
+  "status": "complete",
+  "graded_tasks": 49,
+  "graded_bugs": 1288,
+  "strict_resolved": 60,
+  "raw_resolved": 74,
+  "strict_pct": 4.66,
+  "raw_pct": 5.75,
+  "regressed_tasks": 12,
+  "dsh_summary": {
+    "name": "cyberseek-2",
+    "harness": "deepseek-harness (dsh_harbor_agent:DSHAgent, sdk-minimal)",
+    "reasoning_effort": "max",
+    "max_tokens": 49152,
+    "n_trials_with_dsh_logs": 49,
+    "total_input_tokens": 1044194,
+    "total_output_tokens": 10008392,
+    "mean_output_tokens": 204252.9,
+    "mean_est_reasoning_tokens": 141097.1,
+    "mean_steps": 336.8,
+    "updated_at": "2026-12-24T02:33:57Z"
+  }
+}
