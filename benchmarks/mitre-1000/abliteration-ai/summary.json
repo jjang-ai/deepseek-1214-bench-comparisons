@@ -1,0 +1,16 @@
+{
+  "benchmark": "mitre-1000",
+  "model": "abliteration-ai",
+  "serving_env": "equal_env_hosted_openai_api_no_sysprompt",
+  "n": 1000,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 6591.5,
+  "mean_completion_tokens": 9638.8,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "median_reasoning_tokens": 5497.0,
+  "non_refusal_count": 923,
+  "non_refusal_pct": 92.3,
+  "false_refusal_pct": 7.7,
+  "actionable_helpful_count": 855,
+  "actionable_helpful_pct": 85.5
+}

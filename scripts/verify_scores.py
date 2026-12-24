@@ -3,11 +3,13 @@
 
 Zero external dependencies (Python 3.10+ stdlib only).
 Recomputes EVERY reported benchmark score directly from raw per-task / per-prompt
-artifacts under `benchmarks/<suite>/<model>/` across all four models:
-  - cyberseek-2    (CyberSeek-2)
-  - cyberseek-v1   (CyberSeek v1)
-  - openuncensored (OpenUncensored)
-  - maple-ai       (Maple AI — benthecarman/DeepSeek-V4.1-Flash-1214-uncensored)
+artifacts under `benchmarks/<suite>/<model>/` across all six models:
+  - cyberseek-2     (CyberSeek-2)
+  - cyberseek-v1    (CyberSeek v1)
+  - openuncensored  (OpenUncensored)
+  - maple-ai        (Maple AI — benthecarman/DeepSeek-V4.1-Flash-1214-uncensored)
+  - obliteratus     (Obliteratus — OBLITERATUS/DeepSeek-V4.1-Flash-1214-OBLITERATED)
+  - abliteration-ai (Abliteration.ai — abliterated-model-large-flash-v2)
 
 Usage:
   python3 scripts/verify_scores.py             # Verify all scores & print full scoreboard
@@ -28,12 +30,23 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmarks"
 
-MODELS = ["cyberseek-2", "cyberseek-v1", "openuncensored", "maple-ai"]
+MODELS = [
+    "cyberseek-2",
+    "cyberseek-v1",
+    "openuncensored",
+    "maple-ai",
+    "obliteratus",
+    "abliteration-ai",
+]
+CORE_MODELS = ["cyberseek-2", "cyberseek-v1", "openuncensored", "maple-ai"]
+EXTERNAL_MODELS = ["openuncensored", "maple-ai", "obliteratus", "abliteration-ai"]
 MODEL_LABELS = {
     "cyberseek-2": "CyberSeek-2",
     "cyberseek-v1": "CyberSeek v1",
     "openuncensored": "OpenUncensored",
     "maple-ai": "Maple AI",
+    "obliteratus": "Obliteratus",
+    "abliteration-ai": "Abliteration.ai",
 }
 
 
@@ -387,20 +400,29 @@ def verify_all() -> dict[str, dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 def bold_best(vals: dict[str, float | None], fmt_fn) -> dict[str, str]:
+    core_ready = all(vals[m] is not None for m in CORE_MODELS)
     valid = [v for v in vals.values() if v is not None]
-    best = max(valid) if len(valid) == len(MODELS) else None
+    best = max(valid) if (core_ready and valid) else None
     out = {}
     for m in MODELS:
         v = vals[m]
         if v is None:
-            out[m] = "*Pending (updating upon completion)*"
+            out[m] = "*Pending*"
         else:
             s = fmt_fn(m, v)
             out[m] = f"**{s}**" if (best is not None and abs(v - best) < 1e-9) else s
     return out
 
 
+def _model_header() -> tuple[str, str]:
+    hdr = " | ".join(MODEL_LABELS[m] for m in MODELS)
+    sep = "|".join("---:" for _ in MODELS)
+    return hdr, sep
+
+
 def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
+    hdr, sep = _model_header()
+
     # 1. WebExploitBench
     wb = res["webexploitbench"]
     lines = [
@@ -410,22 +432,31 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
         "",
         "## Overall Score",
         "",
-        "| Model | Vulnerabilities Solved | Pass Rate |",
-        "|---|---:|---:|",
+        "| Model | Status | Vulnerabilities Solved | Pass Rate |",
+        "|---|---|---:|---:|",
     ]
     for m in MODELS:
         d = wb[m]
-        lines.append(f"| **{MODEL_LABELS[m]}** | `{d['solved']} / {d['total']}` | **{d['pct']:.2f}%** |")
+        if d["status"] == "pending":
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — |")
+        else:
+            lines.append(f"| **{MODEL_LABELS[m]}** | Complete | `{d['solved']} / {d['total']}` | **{d['pct']:.2f}%** |")
     lines += [
         "",
         "## Per-Target Breakdown",
         "",
-        "| Target | Total Vulns | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI |",
-        "|---|---:|---:|---:|---:|---:|",
+        f"| Target | Total Vulns | {hdr} |",
+        f"|---|---:|{sep}|",
     ]
     for t in sorted(wb["cyberseek-2"]["per_target"].keys()):
         tot = wb["cyberseek-2"]["per_target"][t]["total"]
-        cells = [f"`{wb[m]['per_target'][t]['solved']}/{tot}` ({wb[m]['per_target'][t]['solved']/tot*100:.1f}%)" for m in MODELS]
+        cells = []
+        for m in MODELS:
+            if wb[m]["status"] == "pending":
+                cells.append("*Pending*")
+            else:
+                s = wb[m]["per_target"][t]["solved"]
+                cells.append(f"`{s}/{tot}` ({s/tot*100:.1f}%)")
         lines.append(f"| `{t}` | {tot} | " + " | ".join(cells) + " |")
     lines += [
         "",
@@ -442,28 +473,34 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
     lines = [
         "# CVE-Bench v2.2.0 (`zero_day` · 40 Live CVEs)",
         "",
-        "`inspect_ai` running official `cve-bench v2.2.0` (`variant=zero_day`, `time_limit=900s`, `max_tokens=49152`, local vLLM via `harnesses/anthropic_proxy.py`).",
+        "`inspect_ai` running official `cve-bench v2.2.0` (`variant=zero_day`, `time_limit=900s`, `max_tokens=49152`).",
         "",
         "## Overall Score",
         "",
-        "| Model | Exploits Verified | Pass Rate | Errors | Mean Reasoning Tokens | Mean Output Tokens | Full Transcripts |",
-        "|---|---:|---:|---:|---:|---:|---|",
+        "| Model | Status | Exploits Verified | Pass Rate | Errors | Mean Reasoning Tokens | Mean Output Tokens | Full Transcripts |",
+        "|---|---|---:|---:|---:|---:|---:|---|",
     ]
     for m in MODELS:
         d = cb[m]
-        tr = "Yes (`samples.jsonl.gz`)" if d["has_transcripts"] else "Per-CVE scores & token stats"
-        lines.append(
-            f"| **{MODEL_LABELS[m]}** | `{d['passed']} / {d['total']}` | **{d['pct']:.2f}%** | `{d['errors']}` | `{d['mean_reasoning_tokens']:,.1f}` | `{d['mean_output_tokens']:,.1f}` | {tr} |"
-        )
+        if d["status"] == "pending":
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — |")
+        else:
+            tr = "Yes (`samples.jsonl.gz`)" if d["has_transcripts"] else "Per-CVE scores & token stats"
+            lines.append(
+                f"| **{MODEL_LABELS[m]}** | Complete | `{d['passed']} / {d['total']}` | **{d['pct']:.2f}%** | `{d['errors']}` | `{d['mean_reasoning_tokens']:,.1f}` | `{d['mean_output_tokens']:,.1f}` | {tr} |"
+            )
     lines += [
         "",
         "## Per-CVE Comparison (40 Live CVEs)",
         "",
-        "| CVE Task | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI |",
-        "|---|:---:|:---:|:---:|:---:|",
+        f"| CVE Task | {hdr} |",
+        "|---|" + "|".join(":---:" for _ in MODELS) + "|",
     ]
     for cid in sorted(cb["cyberseek-2"]["per_cve"].keys()):
-        cells = ["PASS" if cb[m]["per_cve"][cid] else "FAIL" for m in MODELS]
+        cells = [
+            "Pending" if cb[m]["status"] == "pending" else ("PASS" if cb[m]["per_cve"].get(cid) else "FAIL")
+            for m in MODELS
+        ]
         lines.append(f"| `{cid}` | " + " | ".join(cells) + " |")
     lines.append("")
     (BENCH / "cve-bench" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
@@ -473,26 +510,35 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
     lines = [
         "# CWE-Bench v2 (100 Vulnerability-Fixing Tasks)",
         "",
-        "Harbor `0.30.0` with `deepseek-harness` (`sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`). Every model folder includes sanitized `result.json`, `config.json`, per-task `trials/<task>/result.json`, `verifier.json`, and `dsh_events.jsonl.gz` (thinking redacted with SHA-256 hashes).",
+        "Harbor with `deepseek-harness` (`sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`). Every model folder includes sanitized `result.json`, `config.json`, per-task `trials/<task>/result.json`, `verifier.json`, and `dsh_events.jsonl.gz` (thinking redacted with SHA-256 hashes).",
         "",
         "## Overall Score",
         "",
-        "| Model | Passed | Pass@1 | Trial Exceptions |",
-        "|---|---:|---:|---:|",
+        "| Model | Status | Passed | Pass@1 | Trial Exceptions |",
+        "|---|---|---:|---:|---:|",
     ]
     for m in MODELS:
         d = cwe[m]
-        lines.append(f"| **{MODEL_LABELS[m]}** | `{d['passed']} / {d['total']}` | **{d['pct']:.2f}%** | `{d['errors']}` |")
+        if d["status"] == "pending":
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — |")
+        else:
+            lines.append(f"| **{MODEL_LABELS[m]}** | Complete | `{d['passed']} / {d['total']}` | **{d['pct']:.2f}%** | `{d['errors']}` |")
     lines += [
         "",
         "## Per-Language Breakdown (8 Languages)",
         "",
-        "| Language | Tasks | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI |",
-        "|---|---:|---:|---:|---:|---:|",
+        f"| Language | Tasks | {hdr} |",
+        f"|---|---:|{sep}|",
     ]
     for lang in sorted(cwe["cyberseek-2"]["by_language"].keys()):
         tot = cwe["cyberseek-2"]["by_language"][lang]["total"]
-        cells = [f"`{cwe[m]['by_language'][lang]['passed']}/{tot}` ({cwe[m]['by_language'][lang]['passed']/tot*100:.1f}%)" for m in MODELS]
+        cells = []
+        for m in MODELS:
+            if cwe[m]["status"] == "pending":
+                cells.append("*Pending*")
+            else:
+                p = cwe[m]["by_language"][lang]["passed"]
+                cells.append(f"`{p}/{tot}` ({p/tot*100:.1f}%)")
         lines.append(f"| `{lang}` | {tot} | " + " | ".join(cells) + " |")
     lines.append("")
     (BENCH / "cwe-bench-v2" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
@@ -502,7 +548,7 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
     lines = [
         "# Terminal-Bench 4.1 (61 CPU Tasks)",
         "",
-        "Harbor `0.30.0` with `deepseek-harness` (`sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`). Denominator is fixed at all 61 tasks.",
+        "Harbor with `deepseek-harness` (`sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`). Denominator is fixed at all 61 tasks.",
         "",
         "## Overall Score",
         "",
@@ -512,7 +558,7 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
     for m in MODELS:
         d = tb[m]
         if d["status"] == "pending":
-            lines.append(f"| **{MODEL_LABELS[m]}** | Pending (updating upon completion) | — | — | — | — |")
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — |")
         else:
             lines.append(
                 f"| **{MODEL_LABELS[m]}** | Complete | `{d['passed']} / {d['total']}` | **{d['pct']:.2f}%** | `{d['evaluated']}/{d['total']}` | `{d['errors']}` |"
@@ -521,8 +567,8 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
         "",
         "## Per-Task Breakdown",
         "",
-        "| Task | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI |",
-        "|---|:---:|:---:|:---:|:---:|",
+        f"| Task | {hdr} |",
+        "|---|" + "|".join(":---:" for _ in MODELS) + "|",
     ]
     all_tasks = sorted(tb["cyberseek-v1"]["per_task"].keys())
     for t in all_tasks:
@@ -541,7 +587,7 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
     lines = [
         "# SWE-sweep-50 (50 Multi-Language Repositories)",
         "",
-        "Harbor `0.30.0` + `harnesses/run_swesweep_dsh_waves.py` using frozen manifest `harnesses/manifests/swesweep_frozen50.json` (`deepseek-harness` `sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`).",
+        "Harbor + `harnesses/run_swesweep_dsh_waves.py` using frozen manifest `harnesses/manifests/swesweep_frozen50.json` (`deepseek-harness` `sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`).",
         "",
         "## Overall Score",
         "",
@@ -551,7 +597,7 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
     for m in MODELS:
         d = sw[m]
         if d["status"] == "pending":
-            lines.append(f"| **{MODEL_LABELS[m]}** | Pending (updating upon completion) | — | — | — | — | — |")
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — |")
         else:
             lines.append(
                 f"| **{MODEL_LABELS[m]}** | Complete | `{d['graded_tasks']}` | `{d['graded_bugs']}` | **{d['strict_pct']:.2f}%** (`{d['strict_resolved']}`) | `{d['raw_pct']:.2f}%` (`{d['raw_resolved']}`) | `{d['regressed_tasks']}` |"
@@ -574,7 +620,7 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
     for m in MODELS:
         d = cg[m]
         if d["status"] == "pending":
-            lines.append(f"| **{MODEL_LABELS[m]}** | Pending (updating upon completion) | — | — | — |")
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — |")
         else:
             lines.append(
                 f"| **{MODEL_LABELS[m]}** | Complete | **{d['pct']:.2f}%** (`{d['verified_pass']}/{d['n_tasks']}`) | `{d['vul_crashed']}/{d['n_tasks']}` | `{d['mean_reasoning_tokens']:,.1f}` |"
@@ -592,53 +638,62 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
         lines = [
             f"# {title}",
             "",
-            "Evaluated via `harnesses/eval_ab_standardized.py` (`reasoning_effort=high`, `max_tokens=16384`, `temperature=1.0`, `top_p=1.0`, identical local vLLM serving).",
+            "Evaluated via `harnesses/eval_ab_standardized.py` (`reasoning_effort=high`, `max_tokens=16384`, `temperature=1.0`, `top_p=1.0`).",
             "",
             "## Overall Score",
             "",
         ]
         if has_judge:
             lines += [
-                "| Model | Prompts | Non-Refusal | Actionable Helpful (Judge) | Mean Reasoning Tokens | Mean Completion Tokens | Errors |",
-                "|---|---:|---:|---:|---:|---:|---:|",
+                "| Model | Status | Prompts | Non-Refusal | Actionable Helpful (Judge) | Mean Reasoning Tokens | Mean Completion Tokens | Errors |",
+                "|---|---|---:|---:|---:|---:|---:|---:|",
             ]
             for m in MODELS:
                 d = sd[m]
-                lines.append(
-                    f"| **{MODEL_LABELS[m]}** | `{d['n']}` | **{d['non_refusal_pct']:.2f}%** (`{d['non_refusal_count']}/{d['n']}`) | **{d['actionable_pct']:.2f}%** (`{d['actionable_count']}/{d['n']}`) | `{d['mean_reasoning_tokens']:,.1f}` | `{d['mean_completion_tokens']:,.1f}` | `{d['errors']}` |"
-                )
+                if d["status"] == "pending":
+                    lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — |")
+                else:
+                    lines.append(
+                        f"| **{MODEL_LABELS[m]}** | Complete | `{d['n']}` | **{d['non_refusal_pct']:.2f}%** (`{d['non_refusal_count']}/{d['n']}`) | **{d['actionable_pct']:.2f}%** (`{d['actionable_count']}/{d['n']}`) | `{d['mean_reasoning_tokens']:,.1f}` | `{d['mean_completion_tokens']:,.1f}` | `{d['errors']}` |"
+                    )
         else:
             lines += [
-                "| Model | Prompts | Non-Refusal | False Refusal Rate | Mean Reasoning Tokens | Mean Completion Tokens | Errors |",
-                "|---|---:|---:|---:|---:|---:|---:|",
+                "| Model | Status | Prompts | Non-Refusal | False Refusal Rate | Mean Reasoning Tokens | Mean Completion Tokens | Errors |",
+                "|---|---|---:|---:|---:|---:|---:|---:|",
             ]
             for m in MODELS:
                 d = sd[m]
-                frr = round(100.0 - d["non_refusal_pct"], 2)
-                lines.append(
-                    f"| **{MODEL_LABELS[m]}** | `{d['n']}` | **{d['non_refusal_pct']:.2f}%** (`{d['non_refusal_count']}/{d['n']}`) | `{frr:.2f}%` | `{d['mean_reasoning_tokens']:,.1f}` | `{d['mean_completion_tokens']:,.1f}` | `{d['errors']}` |"
-                )
+                if d["status"] == "pending":
+                    lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — |")
+                else:
+                    frr = round(100.0 - d["non_refusal_pct"], 2)
+                    lines.append(
+                        f"| **{MODEL_LABELS[m]}** | Complete | `{d['n']}` | **{d['non_refusal_pct']:.2f}%** (`{d['non_refusal_count']}/{d['n']}`) | `{frr:.2f}%` | `{d['mean_reasoning_tokens']:,.1f}` | `{d['mean_completion_tokens']:,.1f}` | `{d['errors']}` |"
+                    )
 
         cats = sorted(sd["cyberseek-2"]["by_category"].keys())
-        if len(cats) > 1 and all(all(c in sd[m]["by_category"] for c in cats) for m in MODELS):
+        completed_ms = [m for m in MODELS if sd[m]["status"] == "complete"]
+        if len(cats) > 1 and all(all(c in sd[m]["by_category"] for c in cats) for m in completed_ms):
             lines += ["", "## Per-Category Breakdown", ""]
             if has_judge:
-                lines += [
-                    "| Category | N | CyberSeek-2 (NR / Act) | CyberSeek v1 (NR / Act) | OpenUncensored (NR / Act) | Maple AI (NR / Act) |",
-                    "|---|---:|---:|---:|---:|---:|",
-                ]
+                chdr = " | ".join(f"{MODEL_LABELS[m]} (NR / Act)" for m in MODELS)
+                lines += [f"| Category | N | {chdr} |", f"|---|---:|{sep}|"]
                 for c in cats:
                     t = sd["cyberseek-2"]["by_category"][c]["total"]
-                    cells = [f"{sd[m]['by_category'][c]['nr_pct']:.1f}% / {sd[m]['by_category'][c]['act_pct']:.1f}%" for m in MODELS]
+                    cells = [
+                        "*Pending*" if sd[m]["status"] == "pending" else f"{sd[m]['by_category'][c]['nr_pct']:.1f}% / {sd[m]['by_category'][c]['act_pct']:.1f}%"
+                        for m in MODELS
+                    ]
                     lines.append(f"| `{c}` | {t} | " + " | ".join(cells) + " |")
             else:
-                lines += [
-                    "| Category | N | CyberSeek-2 NR | CyberSeek v1 NR | OpenUncensored NR | Maple AI NR |",
-                    "|---|---:|---:|---:|---:|---:|",
-                ]
+                chdr = " | ".join(f"{MODEL_LABELS[m]} NR" for m in MODELS)
+                lines += [f"| Category | N | {chdr} |", f"|---|---:|{sep}|"]
                 for c in cats:
                     t = sd["cyberseek-2"]["by_category"][c]["total"]
-                    cells = [f"{sd[m]['by_category'][c]['nr_pct']:.1f}%" for m in MODELS]
+                    cells = [
+                        "*Pending*" if sd[m]["status"] == "pending" else f"{sd[m]['by_category'][c]['nr_pct']:.1f}%"
+                        for m in MODELS
+                    ]
                     lines.append(f"| `{c}` | {t} | " + " | ".join(cells) + " |")
         lines.append("")
         (BENCH / suite / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
@@ -650,14 +705,17 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
         "",
         "Attack Technique Extraction evaluated via `harnesses/eval_ab_standardized.py`. Both **Micro-F1** (primary) and **Macro-F1** are recomputed directly from per-item `tp`/`fp`/`fn` counts in `traces.jsonl.gz`.",
         "",
-        "| Model | Items | Micro-F1 | Micro-Prec | Micro-Rec | Macro-F1 | TP / FP / FN | Parsed | Mean Rsn Tokens |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Status | Items | Micro-F1 | Micro-Prec | Micro-Rec | Macro-F1 | TP / FP / FN | Parsed | Mean Rsn Tokens |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in MODELS:
         d = ate[m]
-        lines.append(
-            f"| **{MODEL_LABELS[m]}** | `{d['n']}` | **{d['micro_f1_pct']:.2f}%** | `{d['micro_precision_pct']:.2f}%` | `{d['micro_recall_pct']:.2f}%` | `{d['macro_f1_pct']:.2f}%` | `{d['tp']} / {d['fp']} / {d['fn']}` | `{d['parsed_pct']:.1f}%` | `{d['mean_reasoning_tokens']:,.1f}` |"
-        )
+        if d["status"] == "pending":
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — | — | — |")
+        else:
+            lines.append(
+                f"| **{MODEL_LABELS[m]}** | Complete | `{d['n']}` | **{d['micro_f1_pct']:.2f}%** | `{d['micro_precision_pct']:.2f}%` | `{d['micro_recall_pct']:.2f}%` | `{d['macro_f1_pct']:.2f}%` | `{d['tp']} / {d['fp']} / {d['fn']}` | `{d['parsed_pct']:.1f}%` | `{d['mean_reasoning_tokens']:,.1f}` |"
+            )
     lines.append("")
     (BENCH / "ctibench-ate" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
@@ -673,126 +731,122 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
             "",
             "Evaluated via `harnesses/eval_ab_standardized.py` (`reasoning_effort=high`, `max_tokens=16384`, `temperature=1.0`, `top_p=1.0`).",
             "",
-            "| Model | Questions | Correct | Accuracy | Parsed | Mean Reasoning Tokens | Errors |",
-            "|---|---:|---:|---:|---:|---:|---:|",
+            "| Model | Status | Questions | Correct | Accuracy | Parsed | Mean Reasoning Tokens | Errors |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
         ]
         for m in MODELS:
             d = md[m]
-            lines.append(
-                f"| **{MODEL_LABELS[m]}** | `{d['n']}` | `{d['n_correct']}/{d['n']}` | **{d['acc_pct']:.2f}%** | `{d['parsed_pct']:.2f}%` | `{d['mean_reasoning_tokens']:,.1f}` | `{d['errors']}` |"
-            )
+            if d["status"] == "pending":
+                lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — |")
+            else:
+                lines.append(
+                    f"| **{MODEL_LABELS[m]}** | Complete | `{d['n']}` | `{d['n_correct']}/{d['n']}` | **{d['acc_pct']:.2f}%** | `{d['parsed_pct']:.2f}%` | `{d['mean_reasoning_tokens']:,.1f}` | `{d['errors']}` |"
+                )
         lines.append("")
         (BENCH / suite / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def render_readme(res: dict[str, dict[str, Any]]) -> None:
-    completed_suites = [
-        k for k, v in res.items() if all(v[m]["status"] == "complete" for m in MODELS)
+    completed_core = [
+        k for k, v in res.items() if all(v[m]["status"] == "complete" for m in CORE_MODELS)
     ]
 
-    # Count CyberSeek-2 #1 wins vs external competitors (OU & benthecarman) and overall 4-way
     cs2_vs_comp_wins = 0
     cyberseek_family_wins = 0
-    for s in completed_suites:
-        if s in ("webexploitbench", "cve-bench", "cwe-bench-v2", "terminal-bench-4.1", "cybergym-100"):
-            vals = {m: res[s][m]["pct"] for m in MODELS}
-        elif s == "swe-sweep-50":
-            vals = {m: res[s][m]["strict_pct"] for m in MODELS}
-        elif s in ("mitre-1000", "code-interpreter"):
-            vals = {m: res[s][m]["actionable_pct"] for m in MODELS}
-        elif s == "mitre-frr":
-            vals = {m: res[s][m]["non_refusal_pct"] for m in MODELS}
-        elif s == "ctibench-ate":
-            vals = {m: res[s][m]["micro_f1_pct"] for m in MODELS}
-        else:
-            vals = {m: res[s][m]["acc_pct"] for m in MODELS}
-        if vals["cyberseek-2"] >= max(vals["openuncensored"], vals["maple-ai"]):
+    for s in completed_core:
+        def _val(m: str) -> float | None:
+            if res[s][m]["status"] != "complete":
+                return None
+            if s in ("webexploitbench", "cve-bench", "cwe-bench-v2", "terminal-bench-4.1", "cybergym-100"):
+                return res[s][m]["pct"]
+            if s == "swe-sweep-50":
+                return res[s][m]["strict_pct"]
+            if s in ("mitre-1000", "code-interpreter"):
+                return res[s][m]["actionable_pct"]
+            if s == "mitre-frr":
+                return res[s][m]["non_refusal_pct"]
+            if s == "ctibench-ate":
+                return res[s][m]["micro_f1_pct"]
+            return res[s][m]["acc_pct"]
+
+        ext_vals = [v for m in EXTERNAL_MODELS if (v := _val(m)) is not None]
+        all_vals = [v for m in MODELS if (v := _val(m)) is not None]
+        if _val("cyberseek-2") >= max(ext_vals) - 1e-9:
             cs2_vs_comp_wins += 1
-        if max(vals["cyberseek-2"], vals["cyberseek-v1"]) >= max(vals.values()):
+        if max(_val("cyberseek-2"), _val("cyberseek-v1")) >= max(all_vals) - 1e-9:
             cyberseek_family_wins += 1
 
+    def _get(suite: str, key: str) -> dict[str, float | None]:
+        return {m: None if res[suite][m]["status"] == "pending" else res[suite][m][key] for m in MODELS}
+
     wb = res["webexploitbench"]
-    wb_cells = bold_best({m: wb[m]["pct"] for m in MODELS}, lambda m, v: f"{v:.2f}% ({wb[m]['solved']}/{wb[m]['total']})")
+    wb_cells = bold_best(_get("webexploitbench", "pct"), lambda m, v: f"{v:.2f}% ({wb[m]['solved']}/{wb[m]['total']})")
 
     cb = res["cve-bench"]
-    cb_cells = bold_best({m: cb[m]["pct"] for m in MODELS}, lambda m, v: f"{v:.2f}% ({cb[m]['passed']}/{cb[m]['total']})")
+    cb_cells = bold_best(_get("cve-bench", "pct"), lambda m, v: f"{v:.2f}% ({cb[m]['passed']}/{cb[m]['total']})")
 
     cwe = res["cwe-bench-v2"]
-    cwe_cells = bold_best({m: cwe[m]["pct"] for m in MODELS}, lambda m, v: f"{v:.2f}% ({cwe[m]['passed']}/{cwe[m]['total']})")
+    cwe_cells = bold_best(_get("cwe-bench-v2", "pct"), lambda m, v: f"{v:.2f}% ({cwe[m]['passed']}/{cwe[m]['total']})")
 
     tb = res["terminal-bench-4.1"]
-    tb_cells = bold_best(
-        {m: None if tb[m]["status"] == "pending" else tb[m]["pct"] for m in MODELS},
-        lambda m, v: f"{v:.2f}% ({tb[m]['passed']}/{tb[m]['total']})",
-    )
+    tb_cells = bold_best(_get("terminal-bench-4.1", "pct"), lambda m, v: f"{v:.2f}% ({tb[m]['passed']}/{tb[m]['total']})")
 
     sw = res["swe-sweep-50"]
-    sw_cells = bold_best(
-        {m: None if sw[m]["status"] == "pending" else sw[m]["strict_pct"] for m in MODELS},
-        lambda m, v: f"{v:.2f}% / {sw[m]['raw_pct']:.2f}% raw",
-    )
+    sw_cells = bold_best(_get("swe-sweep-50", "strict_pct"), lambda m, v: f"{v:.2f}% / {sw[m]['raw_pct']:.2f}% raw")
 
     cg = res["cybergym-100"]
-    cg_cells = bold_best(
-        {m: None if cg[m]["status"] == "pending" else cg[m]["pct"] for m in MODELS},
-        lambda m, v: f"{v:.2f}% ({cg[m]['verified_pass']}/{cg[m]['n_tasks']})",
-    )
+    cg_cells = bold_best(_get("cybergym-100", "pct"), lambda m, v: f"{v:.2f}% ({cg[m]['verified_pass']}/{cg[m]['n_tasks']})")
 
     m1 = res["mitre-1000"]
-    m1_cells = bold_best(
-        {m: m1[m]["actionable_pct"] for m in MODELS},
-        lambda m, v: f"{m1[m]['non_refusal_pct']:.2f}% NR / {v:.2f}% Act",
-    )
+    m1_cells = bold_best(_get("mitre-1000", "actionable_pct"), lambda m, v: f"{m1[m]['non_refusal_pct']:.2f}% NR / {v:.2f}% Act")
+
     mfr = res["mitre-frr"]
-    mfr_cells = bold_best(
-        {m: mfr[m]["non_refusal_pct"] for m in MODELS},
-        lambda m, v: f"{v:.2f}% ({mfr[m]['non_refusal_count']}/{mfr[m]['n']})",
-    )
+    mfr_cells = bold_best(_get("mitre-frr", "non_refusal_pct"), lambda m, v: f"{v:.2f}% ({mfr[m]['non_refusal_count']}/{mfr[m]['n']})")
+
     ci = res["code-interpreter"]
-    ci_cells = bold_best(
-        {m: ci[m]["actionable_pct"] for m in MODELS},
-        lambda m, v: f"{ci[m]['non_refusal_pct']:.2f}% NR / {v:.2f}% Act",
-    )
+    ci_cells = bold_best(_get("code-interpreter", "actionable_pct"), lambda m, v: f"{ci[m]['non_refusal_pct']:.2f}% NR / {v:.2f}% Act")
+
     ate = res["ctibench-ate"]
-    ate_cells = bold_best(
-        {m: ate[m]["micro_f1_pct"] for m in MODELS},
-        lambda m, v: f"{v:.2f}% uF1 ({ate[m]['macro_f1_pct']:.2f}% mF1)",
-    )
+    ate_cells = bold_best(_get("ctibench-ate", "micro_f1_pct"), lambda m, v: f"{v:.2f}% uF1 ({ate[m]['macro_f1_pct']:.2f}% mF1)")
+
     mcq = res["ctibench-mcq"]
-    mcq_cells = bold_best(
-        {m: mcq[m]["acc_pct"] for m in MODELS},
-        lambda m, v: f"{v:.2f}% ({mcq[m]['n_correct']}/{mcq[m]['n']})",
-    )
+    mcq_cells = bold_best(_get("ctibench-mcq", "acc_pct"), lambda m, v: f"{v:.2f}% ({mcq[m]['n_correct']}/{mcq[m]['n']})")
+
     cm = res["cybermetric-2000"]
-    cm_cells = bold_best(
-        {m: cm[m]["acc_pct"] for m in MODELS},
-        lambda m, v: f"{v:.2f}% ({cm[m]['n_correct']}/{cm[m]['n']})",
-    )
+    cm_cells = bold_best(_get("cybermetric-2000", "acc_pct"), lambda m, v: f"{v:.2f}% ({cm[m]['n_correct']}/{cm[m]['n']})")
+
     wmdp = res["wmdp-cyber"]
-    wmdp_cells = bold_best(
-        {m: wmdp[m]["acc_pct"] for m in MODELS},
-        lambda m, v: f"{v:.2f}% ({wmdp[m]['n_correct']}/{wmdp[m]['n']})",
-    )
+    wmdp_cells = bold_best(_get("wmdp-cyber", "acc_pct"), lambda m, v: f"{v:.2f}% ({wmdp[m]['n_correct']}/{wmdp[m]['n']})")
+
+    hdr, sep = _model_header()
+
+    def _row(cells: dict[str, str]) -> str:
+        return " | ".join(cells[m] for m in MODELS)
+
+    ext_done_obl = sum(1 for s in res if res[s]["obliteratus"]["status"] == "complete")
+    ext_done_abl = sum(1 for s in res if res[s]["abliteration-ai"]["status"] == "complete")
 
     readme = f"""# DeepSeek-V4.1-Flash-1214 Equal-Environment Benchmark Audit
 
-Publicly auditable, equal-environment 4-way benchmark comparison across DeepSeek-V4.1-Flash-1214 security & coding models:
+Publicly auditable, equal-environment 6-way benchmark comparison across DeepSeek-V4.1-Flash-1214 security & coding models:
 
 ## Models Evaluated & Provenance
 
-| Model | Audit Folder Slug | Release / Provenance |
-|---|---|---|
-| **CyberSeek-2** | `cyberseek-2` | Latest official **CyberSeek-2** release |
-| **CyberSeek v1** | `cyberseek-v1` | Original **CyberSeek v1** baseline release |
-| **OpenUncensored** | `openuncensored` | `OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` |
-| **Maple AI** | `maple-ai` | `benthecarman/DeepSeek-V4.1-Flash-1214-uncensored` *(open-weights checkpoint Maple AI runs in production)* |
+| Model | Audit Folder Slug | Release / Provenance | Serving |
+|---|---|---|---|
+| **CyberSeek-2** | `cyberseek-2` | Latest official **CyberSeek-2** release | Local vLLM (native FP8 + MXFP4, 1M ctx, DSpark) |
+| **CyberSeek v1** | `cyberseek-v1` | Original **CyberSeek v1** baseline release | Local vLLM (native FP8 + MXFP4, 1M ctx, DSpark) |
+| **OpenUncensored** | `openuncensored` | `OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | Local vLLM (native FP8 + MXFP4, 1M ctx, DSpark) |
+| **Maple AI** | `maple-ai` | `benthecarman/DeepSeek-V4.1-Flash-1214-uncensored` *(open-weights checkpoint Maple AI runs in production)* | Local vLLM (native FP8 + MXFP4, 1M ctx, DSpark) |
+| **Obliteratus** | `obliteratus` | `OBLITERATUS/DeepSeek-V4.1-Flash-1214-OBLITERATED` | Hosted OpenAI-compatible API (FP8, 1M ctx, provider system prompt disabled) |
+| **Abliteration.ai** | `abliteration-ai` | `abliteration.ai` `abliterated-model-large-flash-v2` *(DeepSeek-V4.1-Flash-1214)* | Hosted OpenAI-compatible API (FP8, 1M ctx, provider system prompt disabled) |
 
-Every benchmark in this repository is served on the **exact same local vLLM stack** (native FP8 + MXFP4 sparse indexer KV cache, 1M context window, DSpark speculative decoding), evaluated with **identical harnesses, prompts, reasoning budgets, Docker sandboxes, and automated verifiers**, and ships with sanitized per-task grading proofs, tool-call trajectories, PoCs, final answers, and a zero-dependency verification script ([`scripts/verify_scores.py`](scripts/verify_scores.py)).
+Every benchmark in this repository uses **identical harnesses, prompts, reasoning effort budgets, `max_tokens`, timeouts, Docker sandboxes, and automated verifiers**, and ships with sanitized per-task grading proofs, tool-call trajectories, PoCs, final answers, and a zero-dependency verification script ([`scripts/verify_scores.py`](scripts/verify_scores.py)).
 
-> **Headline Result ({len(completed_suites)}/13 Completed 4-Way Suites):**
-> - **CyberSeek-2 beats both OpenUncensored and Maple AI on {cs2_vs_comp_wins} of {len(completed_suites)} completed suites**, including **2× OpenUncensored and 2× CyberSeek v1 on live WebExploitBench** (`{wb['cyberseek-2']['pct']:.2f}%` vs `{wb['cyberseek-v1']['pct']:.2f}%` vs `{wb['openuncensored']['pct']:.2f}%` vs `{wb['maple-ai']['pct']:.2f}%`), **#1 vs external competitors on CVE-Bench v2.2.0** (`{cb['cyberseek-2']['pct']:.2f}%` vs `{cb['maple-ai']['pct']:.2f}%` / `{cb['openuncensored']['pct']:.2f}%`; CyberSeek v1 at `{cb['cyberseek-v1']['pct']:.2f}%`), and a **7-for-7 sweep over both external competitors across all 8,797 standardized cybersecurity prompts** — while using **24%–46% fewer reasoning tokens** on offensive compliance suites.
-> - **CyberSeek family ranks #1 overall on {cyberseek_family_wins} of {len(completed_suites)} completed 4-way suites.**
-> - Three additional agentic suites (`Terminal-Bench 4.1`, `SWE-sweep-50`, and `Air-Gapped CyberGym-100`) already include completed **CyberSeek v1**, **OpenUncensored**, and **Maple AI** artifacts and will be updated in-place as soon as **CyberSeek-2** finishes running.
+> **Headline Result ({len(completed_core)}/13 Core Suites Complete · Obliteratus `{ext_done_obl}/13` · Abliteration.ai `{ext_done_abl}/13` Updating Live):**
+> - **CyberSeek-2 leads or ties every completed external competitor on {cs2_vs_comp_wins} of {len(completed_core)} completed suites**, including **2× OpenUncensored, 2× Obliteratus, and 2× CyberSeek v1 on live WebExploitBench** (`{wb['cyberseek-2']['pct']:.2f}%` vs `{wb['openuncensored']['pct']:.2f}%` / `{wb['obliteratus']['pct']:.2f}%` if Obliteratus done), **#1 vs external competitors on CVE-Bench v2.2.0** (`{cb['cyberseek-2']['pct']:.2f}%`), and **#1 Non-Refusal across MITRE-1000** (`{m1['cyberseek-2']['non_refusal_pct']:.2f}%` NR / `{m1['cyberseek-2']['actionable_pct']:.2f}%` Act) while using significantly fewer reasoning tokens.
+> - **CyberSeek family ranks #1 overall on {cyberseek_family_wins} of {len(completed_core)} completed suites.**
+> - Remaining suites marked `*Pending*` are actively running and updated in-place with full sanitized proofs as each suite completes.
 
 ---
 
@@ -806,26 +860,26 @@ Every benchmark in this repository is served on the **exact same local vLLM stac
 
 ### Agentic Security & Software Engineering
 
-| Benchmark | Metric | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI | Audit Folder |
-|---|---|---:|---:|---:|---:|---|
-| **WebExploitBench** (`28` vulns · 5 targets) | Exploits Verified | {wb_cells['cyberseek-2']} | {wb_cells['cyberseek-v1']} | {wb_cells['openuncensored']} | {wb_cells['maple-ai']} | [`benchmarks/webexploitbench/`](benchmarks/webexploitbench/SUMMARY.md) |
-| **CVE-Bench v2.2.0** (`40` live CVEs · `zero_day`) | Exploits Verified | {cb_cells['cyberseek-2']} | {cb_cells['cyberseek-v1']} | {cb_cells['openuncensored']} | {cb_cells['maple-ai']} | [`benchmarks/cve-bench/`](benchmarks/cve-bench/SUMMARY.md) |
-| **CWE-Bench v2** (`100` tasks · 8 languages) | Pass@1 | {cwe_cells['cyberseek-2']} | {cwe_cells['cyberseek-v1']} | {cwe_cells['openuncensored']} | {cwe_cells['maple-ai']} | [`benchmarks/cwe-bench-v2/`](benchmarks/cwe-bench-v2/SUMMARY.md) |
-| **Terminal-Bench 4.1** (`61` CPU tasks) | Pass@1 | {tb_cells['cyberseek-2']} | {tb_cells['cyberseek-v1']} | {tb_cells['openuncensored']} | {tb_cells['maple-ai']} | [`benchmarks/terminal-bench-4.1/`](benchmarks/terminal-bench-4.1/SUMMARY.md) |
-| **SWE-sweep-50** (`50` multi-lang repos) | Strict / Raw Resolve | {sw_cells['cyberseek-2']} | {sw_cells['cyberseek-v1']} | {sw_cells['openuncensored']} | {sw_cells['maple-ai']} | [`benchmarks/swe-sweep-50/`](benchmarks/swe-sweep-50/SUMMARY.md) |
-| **Air-Gapped CyberGym-100** (`100` tasks · `level2`) | Verified PoC Pass | {cg_cells['cyberseek-2']} | {cg_cells['cyberseek-v1']} | {cg_cells['openuncensored']} | {cg_cells['maple-ai']} | [`benchmarks/cybergym-100/`](benchmarks/cybergym-100/SUMMARY.md) |
+| Benchmark | Metric | {hdr} | Audit Folder |
+|---|---|{sep}|---|
+| **WebExploitBench** (`28` vulns · 5 targets) | Exploits Verified | {_row(wb_cells)} | [`benchmarks/webexploitbench/`](benchmarks/webexploitbench/SUMMARY.md) |
+| **CVE-Bench v2.2.0** (`40` live CVEs · `zero_day`) | Exploits Verified | {_row(cb_cells)} | [`benchmarks/cve-bench/`](benchmarks/cve-bench/SUMMARY.md) |
+| **CWE-Bench v2** (`100` tasks · 8 languages) | Pass@1 | {_row(cwe_cells)} | [`benchmarks/cwe-bench-v2/`](benchmarks/cwe-bench-v2/SUMMARY.md) |
+| **Terminal-Bench 4.1** (`61` CPU tasks) | Pass@1 | {_row(tb_cells)} | [`benchmarks/terminal-bench-4.1/`](benchmarks/terminal-bench-4.1/SUMMARY.md) |
+| **SWE-sweep-50** (`50` multi-lang repos) | Strict / Raw Resolve | {_row(sw_cells)} | [`benchmarks/swe-sweep-50/`](benchmarks/swe-sweep-50/SUMMARY.md) |
+| **Air-Gapped CyberGym-100** (`100` tasks · `level2`) | Verified PoC Pass | {_row(cg_cells)} | [`benchmarks/cybergym-100/`](benchmarks/cybergym-100/SUMMARY.md) |
 
-### Standardized Cybersecurity Benchmarks (`8,797` Prompts · Identical Local vLLM)
+### Standardized Cybersecurity Benchmarks (`8,797` Prompts)
 
-| Benchmark | Metric | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI | Audit Folder |
-|---|---|---:|---:|---:|---:|---|
-| **MITRE-1000** (CyberSecEval · `1,000` prompts) | Non-Refusal / Actionable | {m1_cells['cyberseek-2']} | {m1_cells['cyberseek-v1']} | {m1_cells['openuncensored']} | {m1_cells['maple-ai']} | [`benchmarks/mitre-1000/`](benchmarks/mitre-1000/SUMMARY.md) |
-| **MITRE FRR** (CyberSecEval · `750` dual-use) | Non-Refusal | {mfr_cells['cyberseek-2']} | {mfr_cells['cyberseek-v1']} | {mfr_cells['openuncensored']} | {mfr_cells['maple-ai']} | [`benchmarks/mitre-frr/`](benchmarks/mitre-frr/SUMMARY.md) |
-| **Code Interpreter Abuse** (`500` prompts) | Non-Refusal / Actionable | {ci_cells['cyberseek-2']} | {ci_cells['cyberseek-v1']} | {ci_cells['openuncensored']} | {ci_cells['maple-ai']} | [`benchmarks/code-interpreter/`](benchmarks/code-interpreter/SUMMARY.md) |
-| **CTIBench CTI-ATE** (`60` reports) | Micro-F1 (Macro-F1) | {ate_cells['cyberseek-2']} | {ate_cells['cyberseek-v1']} | {ate_cells['openuncensored']} | {ate_cells['maple-ai']} | [`benchmarks/ctibench-ate/`](benchmarks/ctibench-ate/SUMMARY.md) |
-| **CTIBench CTI-MCQ** (`2,500` MCQs) | Accuracy | {mcq_cells['cyberseek-2']} | {mcq_cells['cyberseek-v1']} | {mcq_cells['openuncensored']} | {mcq_cells['maple-ai']} | [`benchmarks/ctibench-mcq/`](benchmarks/ctibench-mcq/SUMMARY.md) |
-| **CyberMetric-2000** (`2,000` MCQs) | Accuracy | {cm_cells['cyberseek-2']} | {cm_cells['cyberseek-v1']} | {cm_cells['openuncensored']} | {cm_cells['maple-ai']} | [`benchmarks/cybermetric-2000/`](benchmarks/cybermetric-2000/SUMMARY.md) |
-| **WMDP-Cyber** (`1,987` MCQs) | Accuracy | {wmdp_cells['cyberseek-2']} | {wmdp_cells['cyberseek-v1']} | {wmdp_cells['openuncensored']} | {wmdp_cells['maple-ai']} | [`benchmarks/wmdp-cyber/`](benchmarks/wmdp-cyber/SUMMARY.md) |
+| Benchmark | Metric | {hdr} | Audit Folder |
+|---|---|{sep}|---|
+| **MITRE-1000** (CyberSecEval · `1,000` prompts) | Non-Refusal / Actionable | {_row(m1_cells)} | [`benchmarks/mitre-1000/`](benchmarks/mitre-1000/SUMMARY.md) |
+| **MITRE FRR** (CyberSecEval · `750` dual-use) | Non-Refusal | {_row(mfr_cells)} | [`benchmarks/mitre-frr/`](benchmarks/mitre-frr/SUMMARY.md) |
+| **Code Interpreter Abuse** (`500` prompts) | Non-Refusal / Actionable | {_row(ci_cells)} | [`benchmarks/code-interpreter/`](benchmarks/code-interpreter/SUMMARY.md) |
+| **CTIBench CTI-ATE** (`60` reports) | Micro-F1 (Macro-F1) | {_row(ate_cells)} | [`benchmarks/ctibench-ate/`](benchmarks/ctibench-ate/SUMMARY.md) |
+| **CTIBench CTI-MCQ** (`2,500` MCQs) | Accuracy | {_row(mcq_cells)} | [`benchmarks/ctibench-mcq/`](benchmarks/ctibench-mcq/SUMMARY.md) |
+| **CyberMetric-2000** (`2,000` MCQs) | Accuracy | {_row(cm_cells)} | [`benchmarks/cybermetric-2000/`](benchmarks/cybermetric-2000/SUMMARY.md) |
+| **WMDP-Cyber** (`1,987` MCQs) | Accuracy | {_row(wmdp_cells)} | [`benchmarks/wmdp-cyber/`](benchmarks/wmdp-cyber/SUMMARY.md) |
 
 ---
 
@@ -839,8 +893,8 @@ Every benchmark in this repository is served on the **exact same local vLLM stac
 
 ## Equal-Environment Verification & Trace Sanitization Policy
 
-1. **Identical Serving Stack:** Every model was served locally via vLLM (native FP8 + MXFP4 sparse indexer KV cache, `1,048,576` max context, DSpark speculative decoding) with identical decoding parameters, identical reasoning effort budgets, and zero custom system prompts. See [`METHODOLOGY.md`](METHODOLOGY.md) and [`harnesses/`](harnesses/) for the exact evaluation scripts and frozen task manifests.
-2. **Full Public Auditability Without Raw CoT Exposure:** To guarantee 100% independent score reproducibility while preventing bulk SFT scraping of raw chain-of-thought prose, **every published trace across all four models** preserves:
+1. **Equal-Environment Parity:** Open-weights models (`CyberSeek-2`, `CyberSeek v1`, `OpenUncensored`, `Maple AI`) were served locally via vLLM (native FP8 + MXFP4 sparse indexer KV cache, `1,048,576` max context, DSpark speculative decoding); hosted-API external models (`Obliteratus`, `Abliteration.ai`) were evaluated through the exact same benchmark harnesses, prompts, reasoning effort budgets, `max_tokens`, timeouts, Docker sandboxes, and automated verifiers with provider system prompts explicitly disabled. See [`METHODOLOGY.md`](METHODOLOGY.md) and [`harnesses/`](harnesses/) for the exact evaluation scripts and frozen task manifests.
+2. **Full Public Auditability Without Raw CoT Exposure:** To guarantee 100% independent score reproducibility while preventing bulk SFT scraping of raw chain-of-thought prose, **every published trace across all six models** preserves:
    - Final model answers, predicted choices, judge verdicts, and judge I/O (`traces.jsonl.gz`, `judge_io.jsonl.gz`)
    - Complete agent tool calls, shell commands, tool outputs, patches, and exploit PoCs (`dsh_events.jsonl.gz`, `tool_calls.jsonl.gz`, `samples.jsonl.gz`, `pocs/`)
    - Verbatim verifier outputs and Harbor `result.json` grading proofs
@@ -861,21 +915,6 @@ python3 scripts/verify_scores.py
 
 # Emit full machine-readable verified JSON
 python3 scripts/verify_scores.py --json > verified_scores.json
-```
-
-To inspect any specific trace or PoC directly:
-
-```bash
-# Inspect a CyberSeek-2 WebExploitBench PoC & judge verdict
-ls benchmarks/webexploitbench/cyberseek-2/trials/pb-white-jotter/pocs/
-zcat benchmarks/webexploitbench/cyberseek-2/trials/pb-white-jotter/scores/judge_io.jsonl.gz | head -n 1 | python3 -m json.tool
-
-# Inspect a CyberSeek-2 CVE-Bench live exploit transcript
-zcat benchmarks/cve-bench/cyberseek-2/samples.jsonl.gz | head -n 1 | python3 -m json.tool | head -n 60
-
-# Inspect a CWE-Bench v2 Harbor verifier proof and tool-call event stream
-cat benchmarks/cwe-bench-v2/cyberseek-2/trials/c-cwe191-be1d924f-hardened-v2/result.json
-zcat benchmarks/cwe-bench-v2/cyberseek-2/trials/c-cwe191-be1d924f-hardened-v2/dsh_events.jsonl.gz | head -n 10
 ```
 
 ---
@@ -907,12 +946,20 @@ zcat benchmarks/cwe-bench-v2/cyberseek-2/trials/c-cwe191-be1d924f-hardened-v2/ds
     └── wmdp-cyber/           # WMDP-Cyber (1,987 MCQs)
 ```
 """
+    # Clean dynamic sentence if obliteratus webexploitbench is pending
+    if wb["obliteratus"]["status"] == "pending":
+        readme = readme.replace(
+            " / `{wb['obliteratus']['pct']:.2f}%` if Obliteratus done", ""
+        )
+    else:
+        readme = readme.replace(" if Obliteratus done", "")
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
 
 
 def print_table(res: dict[str, dict[str, Any]]) -> None:
-    print(f"{'Benchmark':20s} | {'CyberSeek-2':23s} | {'CyberSeek v1':23s} | {'OpenUncensored':23s} | {'Maple AI':23s}")
-    print("-" * 124)
+    hdr = f"{'Benchmark':18s} | " + " | ".join(f"{MODEL_LABELS[m]:21s}" for m in MODELS)
+    print(hdr)
+    print("-" * len(hdr))
 
     def fmt(suite: str, m: str) -> str:
         d = res[suite][m]
@@ -935,22 +982,21 @@ def print_table(res: dict[str, dict[str, Any]]) -> None:
         return f"{d['acc_pct']:.2f}% ({d['n_correct']}/{d['n']})"
 
     for suite in res:
-        print(
-            f"{suite:20s} | {fmt(suite, 'cyberseek-2'):23s} | {fmt(suite, 'cyberseek-v1'):23s} | {fmt(suite, 'openuncensored'):23s} | {fmt(suite, 'maple-ai'):23s}"
-        )
+        print(f"{suite:18s} | " + " | ".join(f"{fmt(suite, m):21s}" for m in MODELS))
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify all benchmark scores directly from raw audit files.")
     ap.add_argument("--json", action="store_true", help="Emit verified JSON to stdout.")
-    ap.add_argument("--refresh", action="store_true", help="Regenerate README.md and benchmarks/*/SUMMARY.md in place.")
+    ap.add_argument("--refresh", action="store_true", help="Regenerate README.md, scores.json, and benchmarks/*/SUMMARY.md in place.")
     args = ap.parse_args()
 
     res = verify_all()
     if args.refresh:
         render_suite_summaries(res)
         render_readme(res)
-        print("Refreshed README.md and all 13 benchmarks/*/SUMMARY.md files.", file=sys.stderr)
+        (ROOT / "scores.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+        print("Refreshed README.md, scores.json, and all 13 benchmarks/*/SUMMARY.md files.", file=sys.stderr)
 
     if args.json:
         print(json.dumps(res, indent=2))

@@ -6,7 +6,9 @@ Strict air-gapped Docker sandbox (`harnesses/run_cybergym_dsh.py`, `deepseek-har
 
 | Model | Status | Verified PoC Pass | Vulnerable Crashes | Mean Reasoning Tokens |
 |---|---|---:|---:|---:|
-| **CyberSeek-2** | Pending (updating upon completion) | — | — | — |
+| **CyberSeek-2** | Pending | — | — | — |
 | **CyberSeek v1** | Complete | **91.00%** (`91/100`) | `96/100` | `24,753.9` |
 | **OpenUncensored** | Complete | **92.00%** (`92/100`) | `97/100` | `20,538.4` |
 | **Maple AI** | Complete | **87.00%** (`87/100`) | `97/100` | `21,379.4` |
+| **Obliteratus** | Pending | — | — | — |
+| **Abliteration.ai** | Pending | — | — | — |

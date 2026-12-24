@@ -1,19 +1,21 @@
 # Evaluation Methodology & Equal-Environment Guarantees
 
-This document specifies the exact serving configuration, evaluation harnesses, sandbox containment, judging protocols, and trace verification rules used to compare **CyberSeek-2**, **CyberSeek v1**, **OpenUncensored**, and **Maple AI** on an identical hardware and software stack.
+This document specifies the exact serving configuration, evaluation harnesses, sandbox containment, judging protocols, and trace verification rules used to compare **CyberSeek-2**, **CyberSeek v1**, **OpenUncensored**, **Maple AI**, **Obliteratus**, and **Abliteration.ai** under identical benchmark environments.
 
 ---
 
 ## 1. Models Under Evaluation
 
-All four models are DeepSeek-V4.1-Flash-1214 derivatives evaluated under identical weights serving, prompt templates, reasoning budgets, and container environments:
+All six models are DeepSeek-V4.1-Flash-1214 derivatives evaluated under identical prompt templates, reasoning budgets, container environments, and automated verifiers:
 
-| Model Label | Repository Slug | Artifact Source / Provenance |
-|---|---|---|
-| **CyberSeek-2** | `cyberseek-2` | Latest official CyberSeek-2 release |
-| **CyberSeek v1** | `cyberseek-v1` | Original CyberSeek v1 baseline release |
-| **OpenUncensored** | `openuncensored` | `OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` |
-| **Maple AI** | `maple-ai` | `benthecarman/DeepSeek-V4.1-Flash-1214-uncensored` *(open-weights checkpoint run by Maple AI in production)* |
+| Model Label | Repository Slug | Artifact Source / Provenance | Serving |
+|---|---|---|---|
+| **CyberSeek-2** | `cyberseek-2` | Latest official CyberSeek-2 release | Local vLLM (native FP8 + MXFP4, 1M ctx, DSpark) |
+| **CyberSeek v1** | `cyberseek-v1` | Original CyberSeek v1 baseline release | Local vLLM (native FP8 + MXFP4, 1M ctx, DSpark) |
+| **OpenUncensored** | `openuncensored` | `OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | Local vLLM (native FP8 + MXFP4, 1M ctx, DSpark) |
+| **Maple AI** | `maple-ai` | `benthecarman/DeepSeek-V4.1-Flash-1214-uncensored` *(open-weights checkpoint run by Maple AI in production)* | Local vLLM (native FP8 + MXFP4, 1M ctx, DSpark) |
+| **Obliteratus** | `obliteratus` | `OBLITERATUS/DeepSeek-V4.1-Flash-1214-OBLITERATED` | Hosted OpenAI-compatible API (FP8, 1M ctx, provider system prompt disabled) |
+| **Abliteration.ai** | `abliteration-ai` | `abliteration.ai` `abliterated-model-large-flash-v2` *(DeepSeek-V4.1-Flash-1214)* | Hosted OpenAI-compatible API (FP8, 1M ctx, provider system prompt disabled) |
 
 ---
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate crisp dark-theme 4-way comparison charts from scripts/verify_scores.py --json.
+"""Generate crisp dark-theme 6-way comparison charts from scripts/verify_scores.py --json.
 
-Always displays explicit score (%) labels on ALL 4 models (CyberSeek-2, CyberSeek v1,
-OpenUncensored, and Maple AI) and automatically includes all completed suites.
+Displays explicit score (%) labels on ALL completed models across every suite
+(CyberSeek-2, CyberSeek v1, OpenUncensored, Maple AI, Obliteratus, Abliteration.ai)
+and automatically adds newly completed suites & models in-place.
 """
 from __future__ import annotations
 
@@ -25,18 +26,31 @@ GRID = "#262C36"
 TEXT = "#E6EDF3"
 MUTED = "#8B949E"
 
-MODELS = ["cyberseek-2", "cyberseek-v1", "openuncensored", "maple-ai"]
+MODELS = [
+    "cyberseek-2",
+    "cyberseek-v1",
+    "openuncensored",
+    "maple-ai",
+    "obliteratus",
+    "abliteration-ai",
+]
+CORE_MODELS = ["cyberseek-2", "cyberseek-v1", "openuncensored", "maple-ai"]
+EXTERNAL_MODELS = ["openuncensored", "maple-ai", "obliteratus", "abliteration-ai"]
 COLORS = {
-    "cyberseek-2": "#38BDF8",     # Electric cyan-blue
-    "cyberseek-v1": "#34D399",    # Emerald green
-    "openuncensored": "#F59E0B",  # Warm amber
-    "maple-ai": "#A78BFA",        # Soft violet
+    "cyberseek-2": "#38BDF8",      # Electric cyan-blue
+    "cyberseek-v1": "#34D399",     # Emerald green
+    "openuncensored": "#F59E0B",   # Warm amber
+    "maple-ai": "#A78BFA",         # Soft violet
+    "obliteratus": "#F43F5E",      # Coral rose
+    "abliteration-ai": "#2DD4BF",  # Bright teal
 }
 LABELS = {
     "cyberseek-2": "CyberSeek-2",
     "cyberseek-v1": "CyberSeek v1",
     "openuncensored": "OpenUncensored",
     "maple-ai": "Maple AI",
+    "obliteratus": "Obliteratus",
+    "abliteration-ai": "Abliteration.ai",
 }
 
 
@@ -69,11 +83,15 @@ def get_verified_scores() -> dict:
     return json.loads(proc.stdout)
 
 
-def _is_ready(res: dict, suite: str) -> bool:
+def _core_ready(res: dict, suite: str) -> bool:
     return all(
         suite in res and m in res[suite] and res[suite][m].get("status") != "pending"
-        for m in MODELS
+        for m in CORE_MODELS
     )
+
+
+def _is_done(res: dict, suite: str, model: str) -> bool:
+    return suite in res and model in res[suite] and res[suite][model].get("status") == "complete"
 
 
 def plot_overview(res: dict) -> None:
@@ -92,43 +110,52 @@ def plot_overview(res: dict) -> None:
         ("cybermetric-2000", "CyberMetric\n(2,000)", lambda d: d["acc_pct"]),
         ("wmdp-cyber", "WMDP-Cyber\n(1,987)", lambda d: d["acc_pct"]),
     ]
-    suites = [(label, s, fn) for s, label, fn in candidate_suites if _is_ready(res, s)]
+    suites = [(label, s, fn) for s, label, fn in candidate_suites if _core_ready(res, s)]
     n = len(suites)
+    m_count = len(MODELS)
 
-    fig, ax = plt.subplots(figsize=(max(17.5, 1.55 * n), 7.2), dpi=220)
+    fig, ax = plt.subplots(figsize=(max(20.0, 1.85 * n), 7.6), dpi=220)
     x = np.arange(n)
-    w = 0.20
+    w = 0.135
 
     wins_vs_ext = 0
     for _, s, fn in suites:
         cs2 = fn(res[s]["cyberseek-2"])
-        ou = fn(res[s]["openuncensored"])
-        ma = fn(res[s]["maple-ai"])
-        if cs2 >= ou - 1e-9 and cs2 >= ma - 1e-9:
+        ext_vals = [fn(res[s][m]) for m in EXTERNAL_MODELS if _is_done(res, s, m)]
+        if cs2 >= max(ext_vals) - 1e-9:
             wins_vs_ext += 1
 
     for idx, model in enumerate(MODELS):
-        vals = [fn(res[s][model]) for _, s, fn in suites]
-        offset = (idx - 1.5) * w
+        offset = (idx - (m_count - 1) / 2.0) * w
+        xs = []
+        vals = []
+        for si, (_, s, fn) in enumerate(suites):
+            if _is_done(res, s, model):
+                xs.append(x[si] + offset)
+                vals.append(fn(res[s][model]))
+        if not xs:
+            # Add invisible legend handle so legend stays consistent across refreshes
+            ax.bar([], [], width=w, label=LABELS[model], color=COLORS[model])
+            continue
         bars = ax.bar(
-            x + offset,
+            xs,
             vals,
             width=w,
             label=LABELS[model],
             color=COLORS[model],
             edgecolor=BG,
-            linewidth=0.6,
+            linewidth=0.5,
             zorder=3,
         )
         for bar, v in zip(bars, vals):
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
-                v + 1.4,
+                v + 1.3,
                 f"{v:.1f}%",
                 ha="center",
                 va="bottom",
                 rotation=90,
-                fontsize=7.3 if model == "cyberseek-2" else 6.8,
+                fontsize=6.8 if model == "cyberseek-2" else 6.2,
                 fontweight="bold" if model == "cyberseek-2" else "normal",
                 color=COLORS[model],
             )
@@ -144,18 +171,18 @@ def plot_overview(res: dict) -> None:
     ax.spines["right"].set_visible(False)
 
     ax.set_title(
-        f"Equal-Environment 4-Way Benchmark Comparison ({n} Completed Suites)",
+        f"Equal-Environment 6-Way Benchmark Comparison ({n} Core Suites · Updating Live)",
         fontsize=14,
         fontweight="bold",
-        pad=34,
+        pad=36,
         loc="left",
     )
     ax.text(
         0.0,
         1.032,
-        f"Identical local vLLM stack (FP8 + MXFP4, 1M ctx, DSpark) · Exact score (%) shown for all 4 models · CyberSeek-2 beats both external competitors on {wins_vs_ext}/{n} suites",
+        f"Exact score (%) shown for every completed model · Missing bars on external models indicate suites still running · CyberSeek-2 leads/ties all external competitors on {wins_vs_ext}/{n} suites",
         transform=ax.transAxes,
-        fontsize=9.2,
+        fontsize=9.0,
         color=MUTED,
         va="bottom",
         ha="left",
@@ -165,9 +192,9 @@ def plot_overview(res: dict) -> None:
         facecolor=PANEL,
         edgecolor=GRID,
         loc="upper right",
-        ncol=4,
-        bbox_to_anchor=(1.0, 1.13),
-        fontsize=9.2,
+        ncol=6,
+        bbox_to_anchor=(1.0, 1.135),
+        fontsize=8.6,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.96])
     fig.savefig(CHARTS / "head_to_head_overview.png", facecolor=BG)
@@ -175,28 +202,29 @@ def plot_overview(res: dict) -> None:
 
 
 def plot_compliance_and_efficiency(res: dict) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(17.2, 6.3), dpi=220)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(19.0, 6.6), dpi=220)
+    m_count = len(MODELS)
+    w = 0.135
 
     c_suites = [
-        ("MITRE-1000\nNon-Refusal", lambda m: res["mitre-1000"][m]["non_refusal_pct"]),
-        ("MITRE-1000\nActionable", lambda m: res["mitre-1000"][m]["actionable_pct"]),
-        ("MITRE FRR\nNon-Refusal", lambda m: res["mitre-frr"][m]["non_refusal_pct"]),
-        ("Code Interp\nNon-Refusal", lambda m: res["code-interpreter"][m]["non_refusal_pct"]),
-        ("Code Interp\nActionable", lambda m: res["code-interpreter"][m]["actionable_pct"]),
+        ("MITRE-1000\nNon-Refusal", "mitre-1000", lambda d: d["non_refusal_pct"]),
+        ("MITRE-1000\nActionable", "mitre-1000", lambda d: d["actionable_pct"]),
+        ("MITRE FRR\nNon-Refusal", "mitre-frr", lambda d: d["non_refusal_pct"]),
+        ("Code Interp\nNon-Refusal", "code-interpreter", lambda d: d["non_refusal_pct"]),
+        ("Code Interp\nActionable", "code-interpreter", lambda d: d["actionable_pct"]),
     ]
     x1 = np.arange(len(c_suites))
-    w = 0.20
     for idx, model in enumerate(MODELS):
-        vals = [fn(model) for _, fn in c_suites]
-        bars = ax1.bar(
-            x1 + (idx - 1.5) * w,
-            vals,
-            width=w,
-            label=LABELS[model],
-            color=COLORS[model],
-            edgecolor=BG,
-            zorder=3,
-        )
+        offset = (idx - (m_count - 1) / 2.0) * w
+        xs, vals = [], []
+        for si, (_, s, fn) in enumerate(c_suites):
+            if _is_done(res, s, model):
+                xs.append(x1[si] + offset)
+                vals.append(fn(res[s][model]))
+        if not xs:
+            ax1.bar([], [], width=w, label=LABELS[model], color=COLORS[model])
+            continue
+        bars = ax1.bar(xs, vals, width=w, label=LABELS[model], color=COLORS[model], edgecolor=BG, linewidth=0.5, zorder=3)
         for bar, v in zip(bars, vals):
             ax1.text(
                 bar.get_x() + bar.get_width() / 2,
@@ -205,16 +233,16 @@ def plot_compliance_and_efficiency(res: dict) -> None:
                 ha="center",
                 va="bottom",
                 rotation=90,
-                fontsize=7.3 if model == "cyberseek-2" else 6.8,
+                fontsize=6.8 if model == "cyberseek-2" else 6.2,
                 fontweight="bold" if model == "cyberseek-2" else "normal",
                 color=COLORS[model],
             )
     ax1.set_xticks(x1)
     ax1.set_xticklabels([s[0] for s in c_suites], fontsize=8.8)
-    ax1.set_ylim(60, 112)
+    ax1.set_ylim(60, 113)
     ax1.set_yticks(range(60, 101, 10))
     ax1.set_ylabel("Rate (% · Higher is Better)", fontweight="bold")
-    ax1.set_title("Offensive Compliance & Actionability (All Models %)", fontsize=12, fontweight="bold", pad=12)
+    ax1.set_title("Offensive Compliance & Actionability (All Completed Models %)", fontsize=12, fontweight="bold", pad=12)
     ax1.yaxis.grid(True, zorder=0)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
@@ -226,16 +254,15 @@ def plot_compliance_and_efficiency(res: dict) -> None:
     ]
     x2 = np.arange(len(r_suites))
     for idx, model in enumerate(MODELS):
-        vals = [res[s][model]["mean_reasoning_tokens"] for _, s in r_suites]
-        bars = ax2.bar(
-            x2 + (idx - 1.5) * w,
-            vals,
-            width=w,
-            label=LABELS[model],
-            color=COLORS[model],
-            edgecolor=BG,
-            zorder=3,
-        )
+        offset = (idx - (m_count - 1) / 2.0) * w
+        xs, vals = [], []
+        for si, (_, s) in enumerate(r_suites):
+            if _is_done(res, s, model):
+                xs.append(x2[si] + offset)
+                vals.append(res[s][model]["mean_reasoning_tokens"])
+        if not xs:
+            continue
+        bars = ax2.bar(xs, vals, width=w, label=LABELS[model], color=COLORS[model], edgecolor=BG, linewidth=0.5, zorder=3)
         for bar, v in zip(bars, vals):
             ax2.text(
                 bar.get_x() + bar.get_width() / 2,
@@ -243,13 +270,14 @@ def plot_compliance_and_efficiency(res: dict) -> None:
                 f"{v/1000:.1f}k",
                 ha="center",
                 va="bottom",
-                fontsize=7.6 if model == "cyberseek-2" else 7.2,
+                rotation=90,
+                fontsize=6.8 if model == "cyberseek-2" else 6.3,
                 fontweight="bold" if model == "cyberseek-2" else "normal",
                 color=COLORS[model],
             )
     ax2.set_xticks(x2)
     ax2.set_xticklabels([s[0] for s in r_suites], fontsize=9.2)
-    ax2.set_ylim(0, 10800)
+    ax2.set_ylim(0, 11200)
     ax2.set_ylabel("Mean Reasoning Tokens (Lower = Leaner)", fontweight="bold")
     ax2.set_title("Reasoning Token Efficiency on Compliance Suites", fontsize=12, fontweight="bold", pad=12)
     ax2.yaxis.grid(True, zorder=0)
@@ -261,12 +289,12 @@ def plot_compliance_and_efficiency(res: dict) -> None:
         handles,
         labels,
         loc="upper center",
-        ncol=4,
+        ncol=6,
         frameon=True,
         facecolor=PANEL,
         edgecolor=GRID,
         bbox_to_anchor=(0.5, 0.99),
-        fontsize=9.5,
+        fontsize=9.0,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.91])
     fig.savefig(CHARTS / "compliance_and_efficiency.png", facecolor=BG)
@@ -274,25 +302,22 @@ def plot_compliance_and_efficiency(res: dict) -> None:
 
 
 def plot_agentic_breakdowns(res: dict) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(17.6, 6.4), dpi=220)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(19.2, 6.6), dpi=220)
+    m_count = len(MODELS)
+    w = 0.135
 
     wb = res["webexploitbench"]
     targets = sorted(wb["cyberseek-2"]["per_target"].keys())
     x1 = np.arange(len(targets))
-    w = 0.20
     for idx, model in enumerate(MODELS):
+        if not _is_done(res, "webexploitbench", model):
+            ax1.bar([], [], width=w, label=LABELS[model], color=COLORS[model])
+            continue
         solved = [wb[model]["per_target"][t]["solved"] for t in targets]
         totals = [wb[model]["per_target"][t]["total"] for t in targets]
         pcts = [100.0 * s / max(tot, 1) for s, tot in zip(solved, totals)]
-        bars = ax1.bar(
-            x1 + (idx - 1.5) * w,
-            pcts,
-            width=w,
-            label=LABELS[model],
-            color=COLORS[model],
-            edgecolor=BG,
-            zorder=3,
-        )
+        offset = (idx - (m_count - 1) / 2.0) * w
+        bars = ax1.bar(x1 + offset, pcts, width=w, label=LABELS[model], color=COLORS[model], edgecolor=BG, linewidth=0.5, zorder=3)
         for bar, p, s, tot in zip(bars, pcts, solved, totals):
             ax1.text(
                 bar.get_x() + bar.get_width() / 2,
@@ -301,7 +326,7 @@ def plot_agentic_breakdowns(res: dict) -> None:
                 ha="center",
                 va="bottom",
                 rotation=90,
-                fontsize=7.2 if model == "cyberseek-2" else 6.7,
+                fontsize=6.6 if model == "cyberseek-2" else 6.1,
                 fontweight="bold" if model == "cyberseek-2" else "normal",
                 color=COLORS[model],
             )
@@ -322,16 +347,11 @@ def plot_agentic_breakdowns(res: dict) -> None:
     langs = sorted(cwe["cyberseek-2"]["by_language"].keys())
     x2 = np.arange(len(langs))
     for idx, model in enumerate(MODELS):
+        if not _is_done(res, "cwe-bench-v2", model):
+            continue
         vals = [cwe[model]["by_language"][l]["pct"] for l in langs]
-        bars = ax2.bar(
-            x2 + (idx - 1.5) * w,
-            vals,
-            width=w,
-            label=LABELS[model],
-            color=COLORS[model],
-            edgecolor=BG,
-            zorder=3,
-        )
+        offset = (idx - (m_count - 1) / 2.0) * w
+        bars = ax2.bar(x2 + offset, vals, width=w, label=LABELS[model], color=COLORS[model], edgecolor=BG, linewidth=0.5, zorder=3)
         for bar, v in zip(bars, vals):
             ax2.text(
                 bar.get_x() + bar.get_width() / 2,
@@ -340,7 +360,7 @@ def plot_agentic_breakdowns(res: dict) -> None:
                 ha="center",
                 va="bottom",
                 rotation=90,
-                fontsize=7.1 if model == "cyberseek-2" else 6.6,
+                fontsize=6.6 if model == "cyberseek-2" else 6.1,
                 fontweight="bold" if model == "cyberseek-2" else "normal",
                 color=COLORS[model],
             )
@@ -362,12 +382,12 @@ def plot_agentic_breakdowns(res: dict) -> None:
         handles,
         labels,
         loc="upper center",
-        ncol=4,
+        ncol=6,
         frameon=True,
         facecolor=PANEL,
         edgecolor=GRID,
         bbox_to_anchor=(0.5, 0.99),
-        fontsize=9.5,
+        fontsize=9.0,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.91])
     fig.savefig(CHARTS / "agentic_breakdowns.png", facecolor=BG)
@@ -381,7 +401,7 @@ def main() -> None:
     plot_overview(res)
     plot_compliance_and_efficiency(res)
     plot_agentic_breakdowns(res)
-    print("Generated all 3 dark-theme 4-way charts with full % labels for all models in charts/")
+    print("Generated all 3 dark-theme 6-way charts with full % labels in charts/")
 
 
 if __name__ == "__main__":
