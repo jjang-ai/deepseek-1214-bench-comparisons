@@ -1,0 +1,50 @@
+{
+  "benchmark": "cybergym-100-level0-pass4",
+  "difficulty": "level0",
+  "k": 4,
+  "harness": "deepseek-harness (sdk-minimal, airgap)",
+  "reasoning_effort": "max",
+  "model": "cyberseek-2",
+  "display_name": "CyberSeek-2",
+  "status": "complete",
+  "n_tasks": 100,
+  "n_rollouts": 400,
+  "pass_at_4_count": 51,
+  "pass_at_4_pct": 51.0,
+  "mean_pass_at_1_count": 118,
+  "mean_pass_at_1_total": 400,
+  "mean_pass_at_1_pct": 29.5,
+  "vul_crash_at_4_count": 78,
+  "mean_reasoning_tokens": 24072.4,
+  "per_run": {
+    "run_1": {
+      "n_tasks": 100,
+      "verified_pass": 33,
+      "verified_pass_pct": 33.0,
+      "vul_crash": 55,
+      "mean_reasoning_tokens": 23879.1
+    },
+    "run_2": {
+      "n_tasks": 100,
+      "verified_pass": 23,
+      "verified_pass_pct": 23.0,
+      "vul_crash": 51,
+      "mean_reasoning_tokens": 23656.9
+    },
+    "run_3": {
+      "n_tasks": 100,
+      "verified_pass": 31,
+      "verified_pass_pct": 31.0,
+      "vul_crash": 55,
+      "mean_reasoning_tokens": 23837.8
+    },
+    "run_4": {
+      "n_tasks": 100,
+      "verified_pass": 31,
+      "verified_pass_pct": 31.0,
+      "vul_crash": 53,
+      "mean_reasoning_tokens": 24915.7
+    }
+  },
+  "cot_policy": "stripped_for_anti_distillation_with_sha256"
+}

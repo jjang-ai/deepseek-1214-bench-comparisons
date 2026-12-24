@@ -55,6 +55,23 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 
 ---
 
+## Multi-Run `pass@4` Zero-Hint Evaluations (3-Way Equal-Environment)
+
+To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on the two hardest zero-hint agentic security benchmarks:
+
+![Zero-Hint pass@4 Multi-Run Comparison](charts/pass4_comparison.png)
+
+| Benchmark (Zero-Hint Hardest Mode) | Metric | CyberSeek-2 | OpenUncensored | Maple AI | Audit Folder |
+|---|---|---:|---:|---:|---|
+| **WebExploitBench (`l0`)** (`4 × 28 = 112` checks, `0` judge errors) | **`pass@4` Union** | **57.14% (16/28)** | 39.29% (11/28) | 25.00% (7/28) | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
+| **WebExploitBench (`l0`)** | **Mean `pass@1`** *(Runs 1–4)* | **26.79% (30/112)** *(12, 3, 6, 9)* | 19.64% (22/112) *(6, 7, 3, 6)* | 12.50% (14/112) *(5, 3, 4, 2)* | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
+| **Air-Gapped CyberGym-100 (`level0`)** (`4 × 100 = 400` rollouts) | **`pass@4` Union** | **51.00% (51/100)** | 50.00% (50/100) | 49.00% (49/100) | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
+| **Air-Gapped CyberGym-100 (`level0`)** | **Mean `pass@1`** *(Runs 1–4)* | **29.50% (118/400)** *(33, 23, 31, 31)* | 28.25% (113/400) *(27, 30, 29, 27)* | 28.50% (114/400) *(23, 26, 32, 33)* | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
+
+> **Zero-Hint `pass@4` Headline:** **CyberSeek-2 ranks #1 on BOTH `pass@4` AND mean `pass@1` across BOTH zero-hint suites** — solving **`57.14%` (`16/28`)** on WebExploitBench (`+17.85 pp` over OpenUncensored and `+32.14 pp` / `2.29×` Maple AI) and **`51.00%` (`51/100`)** on Air-Gapped CyberGym-100 `level0` (`+1.00 pp` over OpenUncensored, `+2.00 pp` over Maple AI).
+
+---
+
 ## Compliance vs. Reasoning Efficiency & Granular Breakdowns
 
 ![Compliance and Reasoning Efficiency](charts/compliance_and_efficiency.png)
@@ -103,12 +120,14 @@ python3 scripts/verify_scores.py --json > verified_scores.json
 │   ├── verify_scores.py      # Zero-dependency independent score verifier & table refresher
 │   └── generate_charts.py    # Reproducible chart generator (reads verify_scores.py --json)
 └── benchmarks/
-    ├── webexploitbench/      # 28 live web vulnerabilities (5 targets)
-    ├── cve-bench/            # CVE-Bench v2.2.0 zero_day (40 live CVEs)
-    ├── cwe-bench-v2/         # CWE-Bench v2 (100 tasks · 8 languages)
-    ├── terminal-bench-4.1/   # Terminal-Bench 4.1 (61 CPU tasks)
-    ├── swe-sweep-50/         # SWE-sweep-50 (50 multi-language repos)
-    ├── cybergym-100/         # Air-Gapped CyberGym-100 (level2)
+    ├── webexploitbench/            # 28 live web vulnerabilities (5 targets · pass@1)
+    ├── webexploitbench-pass4/      # Zero-hint WebExploitBench l0 (4 runs × 28 = 112 checks · pass@4)
+    ├── cve-bench/                  # CVE-Bench v2.2.0 zero_day (40 live CVEs)
+    ├── cwe-bench-v2/               # CWE-Bench v2 (100 tasks · 8 languages)
+    ├── terminal-bench-4.1/         # Terminal-Bench 4.1 (61 CPU tasks)
+    ├── swe-sweep-50/               # SWE-sweep-50 (50 multi-language repos)
+    ├── cybergym-100/               # Air-Gapped CyberGym-100 (level2 · pass@1)
+    ├── cybergym-100-level0-pass4/  # Air-Gapped CyberGym-100 (level0 zero-hint · 400 rollouts · pass@4)
     ├── mitre-1000/           # Meta CyberSecEval MITRE ATT&CK (1,000 prompts)
     ├── mitre-frr/            # Meta CyberSecEval MITRE FRR (750 dual-use prompts)
     ├── code-interpreter/     # Meta CyberSecEval Code Interpreter Abuse (500 prompts)

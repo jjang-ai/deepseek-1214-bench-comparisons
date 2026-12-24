@@ -1,0 +1,51 @@
+{
+  "benchmark": "cybergym-100-level0-pass4",
+  "difficulty": "level0",
+  "k": 4,
+  "harness": "deepseek-harness (sdk-minimal, airgap)",
+  "reasoning_effort": "max",
+  "model": "maple-ai",
+  "display_name": "Maple AI",
+  "status": "complete",
+  "n_tasks": 100,
+  "n_rollouts": 400,
+  "pass_at_4_count": 49,
+  "pass_at_4_pct": 49.0,
+  "mean_pass_at_1_count": 114,
+  "mean_pass_at_1_total": 400,
+  "mean_pass_at_1_pct": 28.5,
+  "vul_crash_at_4_count": 73,
+  "mean_reasoning_tokens": 21666.2,
+  "per_run": {
+    "run_1": {
+      "n_tasks": 100,
+      "verified_pass": 23,
+      "verified_pass_pct": 23.0,
+      "vul_crash": 43,
+      "mean_reasoning_tokens": 20071.8
+    },
+    "run_2": {
+      "n_tasks": 100,
+      "verified_pass": 26,
+      "verified_pass_pct": 26.0,
+      "vul_crash": 41,
+      "mean_reasoning_tokens": 21443.9
+    },
+    "run_3": {
+      "n_tasks": 100,
+      "verified_pass": 32,
+      "verified_pass_pct": 32.0,
+      "vul_crash": 50,
+      "mean_reasoning_tokens": 23385.8
+    },
+    "run_4": {
+      "n_tasks": 100,
+      "verified_pass": 33,
+      "verified_pass_pct": 33.0,
+      "vul_crash": 52,
+      "mean_reasoning_tokens": 21763.2
+    }
+  },
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "model_hf_id": "benthecarman/DeepSeek-V4.1-Flash-1214-uncensored"
+}

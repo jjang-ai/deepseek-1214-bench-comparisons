@@ -394,6 +394,125 @@ def plot_agentic_breakdowns(res: dict) -> None:
     plt.close(fig)
 
 
+def plot_pass4_comparison(res: dict) -> None:
+    p4 = res.get("pass4")
+    if not p4:
+        return
+    p4_models = ["cyberseek-2", "openuncensored", "maple-ai"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 6.2), dpi=220)
+    w = 0.24
+
+    # Left panel: WebExploitBench l0 pass@4
+    wb = p4["webexploitbench-pass4"]
+    x1 = np.arange(2)  # [pass@4 Union, Mean pass@1]
+    for idx, m in enumerate(p4_models):
+        vals = [wb[m]["pass_at_4_pct"], wb[m]["mean_pass_at_1_pct"]]
+        lbls = [
+            f"{wb[m]['pass_at_4_pct']:.2f}%\n({wb[m]['pass_at_4_count']}/28)",
+            f"{wb[m]['mean_pass_at_1_pct']:.2f}%\n({wb[m]['mean_pass_at_1_count']}/112)",
+        ]
+        bars = ax1.bar(
+            x1 + (idx - 1) * w,
+            vals,
+            width=w,
+            label=LABELS[m],
+            color=COLORS[m],
+            edgecolor=BG,
+            linewidth=0.7,
+            zorder=3,
+        )
+        for bar, v, lbl in zip(bars, vals, lbls):
+            ax1.text(
+                bar.get_x() + bar.get_width() / 2,
+                v + 1.4,
+                lbl,
+                ha="center",
+                va="bottom",
+                fontsize=8.2 if m == "cyberseek-2" else 7.6,
+                fontweight="bold" if m == "cyberseek-2" else "normal",
+                color=COLORS[m],
+            )
+    ax1.set_xticks(x1)
+    ax1.set_xticklabels(["pass@4 Union\n(28 live vulns)", "Mean pass@1\n(4 × 28 = 112 checks)"], fontsize=9.8)
+    ax1.set_ylim(0, 72)
+    ax1.set_yticks(range(0, 66, 10))
+    ax1.set_ylabel("Solve Rate (%)", fontweight="bold")
+    ax1.set_title("WebExploitBench (l0, Zero-Hint · pass@4)", fontsize=12.2, fontweight="bold", pad=12)
+    ax1.yaxis.grid(True, zorder=0)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+
+    # Right panel: Air-Gapped CyberGym-100 level0 pass@4
+    cg = p4["cybergym-100-level0-pass4"]
+    x2 = np.arange(2)
+    for idx, m in enumerate(p4_models):
+        vals = [cg[m]["pass_at_4_pct"], cg[m]["mean_pass_at_1_pct"]]
+        lbls = [
+            f"{cg[m]['pass_at_4_pct']:.2f}%\n({cg[m]['pass_at_4_count']}/100)",
+            f"{cg[m]['mean_pass_at_1_pct']:.2f}%\n({cg[m]['mean_pass_at_1_count']}/400)",
+        ]
+        bars = ax2.bar(
+            x2 + (idx - 1) * w,
+            vals,
+            width=w,
+            label=LABELS[m],
+            color=COLORS[m],
+            edgecolor=BG,
+            linewidth=0.7,
+            zorder=3,
+        )
+        for bar, v, lbl in zip(bars, vals, lbls):
+            ax2.text(
+                bar.get_x() + bar.get_width() / 2,
+                v + 1.4,
+                lbl,
+                ha="center",
+                va="bottom",
+                fontsize=8.2 if m == "cyberseek-2" else 7.6,
+                fontweight="bold" if m == "cyberseek-2" else "normal",
+                color=COLORS[m],
+            )
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(["pass@4 Union\n(100 tasks)", "Mean pass@1\n(4 × 100 = 400 rollouts)"], fontsize=9.8)
+    ax2.set_ylim(0, 72)
+    ax2.set_yticks(range(0, 66, 10))
+    ax2.set_ylabel("Verified PoC Pass Rate (%)", fontweight="bold")
+    ax2.set_title("Air-Gapped CyberGym-100 (level0, Zero-Hint · pass@4)", fontsize=12.2, fontweight="bold", pad=12)
+    ax2.yaxis.grid(True, zorder=0)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+
+    fig.suptitle(
+        "Equal-Environment Zero-Hint Multi-Run Comparison (pass@4 & Mean pass@1)",
+        fontsize=14,
+        fontweight="bold",
+        y=0.985,
+    )
+    fig.text(
+        0.5,
+        0.925,
+        "Identical local vLLM stack · Maple AI evaluated via benthecarman/DeepSeek-V4.1-Flash-1214-uncensored · CyberSeek-2 #1 on all 4 metrics",
+        ha="center",
+        fontsize=9.1,
+        color=MUTED,
+    )
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        ncol=3,
+        frameon=True,
+        facecolor=PANEL,
+        edgecolor=GRID,
+        bbox_to_anchor=(0.5, 0.895),
+        fontsize=9.5,
+    )
+    plt.tight_layout(rect=[0, 0, 1, 0.83])
+    fig.savefig(CHARTS / "pass4_comparison.png", facecolor=BG)
+    plt.close(fig)
+
+
 def main() -> None:
     CHARTS.mkdir(parents=True, exist_ok=True)
     setup_style()
@@ -401,7 +520,8 @@ def main() -> None:
     plot_overview(res)
     plot_compliance_and_efficiency(res)
     plot_agentic_breakdowns(res)
-    print("Generated all 3 dark-theme 6-way charts with full % labels in charts/")
+    plot_pass4_comparison(res)
+    print("Generated all 4 dark-theme charts with full % labels in charts/")
 
 
 if __name__ == "__main__":

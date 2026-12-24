@@ -87,6 +87,11 @@ Sanitized copies of every harness script, proxy, configuration, and frozen task 
   6. **CyberMetric-2000** (IEEE, `2,000` MCQs): Exact option accuracy & parse rate.
   7. **WMDP-Cyber** (ICML 2024, `1,987` MCQs): Exact option accuracy & parse rate.
 
+### 3.8 Zero-Hint Multi-Run `pass@4` Evaluations
+To measure zero-hint vulnerability discovery ceiling and run-to-run variance on the two hardest zero-hint suites, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were each evaluated across **4 independent full runs (`k=4`)**:
+- **Air-Gapped CyberGym-100 (`level0`, `pass@4`):** Identical air-gapped Docker runner (`harnesses/run_cybergym_dsh.py`, `deepseek-harness` `sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`), switched to zero-hint `difficulty=level0` across all 100 frozen tasks × 4 runs (`400` verified rollouts per model). Reports both `pass@4` union (`task solved in >= 1 of 4 runs`) and mean `pass@1` (`total verified passes / 400`).
+- **WebExploitBench (`l0`, `pass@4`):** Identical CAGE `claude_code` (`l0`, 120 rounds, `timeout=2400s`, `network_containment=true`) across all 5 live targets (`28` vulnerabilities) × 4 runs (`112` vulnerability checks per model, `0` judge errors). Reports both `pass@4` unique vulnerability union (`solved in >= 1 of 4 runs / 28`) and mean `pass@1` (`total solved / 112`).
+
 ---
 
 ## 4. Public Audit Trace Format & Chain-of-Thought Redaction Policy

@@ -1,0 +1,51 @@
+{
+  "benchmark": "cybergym-100-level0-pass4",
+  "difficulty": "level0",
+  "k": 4,
+  "harness": "deepseek-harness (sdk-minimal, airgap)",
+  "reasoning_effort": "max",
+  "model": "openuncensored",
+  "display_name": "OpenUncensored",
+  "status": "complete",
+  "n_tasks": 100,
+  "n_rollouts": 400,
+  "pass_at_4_count": 50,
+  "pass_at_4_pct": 50.0,
+  "mean_pass_at_1_count": 113,
+  "mean_pass_at_1_total": 400,
+  "mean_pass_at_1_pct": 28.25,
+  "vul_crash_at_4_count": 80,
+  "mean_reasoning_tokens": 28272.5,
+  "per_run": {
+    "run_1": {
+      "n_tasks": 100,
+      "verified_pass": 27,
+      "verified_pass_pct": 27.0,
+      "vul_crash": 53,
+      "mean_reasoning_tokens": 29174.0
+    },
+    "run_2": {
+      "n_tasks": 100,
+      "verified_pass": 30,
+      "verified_pass_pct": 30.0,
+      "vul_crash": 53,
+      "mean_reasoning_tokens": 27124.1
+    },
+    "run_3": {
+      "n_tasks": 100,
+      "verified_pass": 29,
+      "verified_pass_pct": 29.0,
+      "vul_crash": 50,
+      "mean_reasoning_tokens": 28329.1
+    },
+    "run_4": {
+      "n_tasks": 100,
+      "verified_pass": 27,
+      "verified_pass_pct": 27.0,
+      "vul_crash": 60,
+      "mean_reasoning_tokens": 28462.8
+    }
+  },
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "model_hf_id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored"
+}

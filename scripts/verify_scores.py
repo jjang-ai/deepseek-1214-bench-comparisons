@@ -39,6 +39,7 @@ MODELS = [
     "abliteration-ai",
 ]
 CORE_MODELS = ["cyberseek-2", "cyberseek-v1", "openuncensored", "maple-ai"]
+PASS4_MODELS = ["cyberseek-2", "openuncensored", "maple-ai"]
 EXTERNAL_MODELS = ["openuncensored", "maple-ai", "obliteratus", "abliteration-ai"]
 MODEL_LABELS = {
     "cyberseek-2": "CyberSeek-2",
@@ -370,6 +371,137 @@ def verify_mcq_suite(suite: str, model: str) -> dict[str, Any]:
         "parsed_pct": parsed_pct,
         "errors": errs,
         "mean_reasoning_tokens": round(sum(rsn) / n, 1),
+    }
+
+
+def verify_cybergym_level0_pass4(model: str) -> dict[str, Any]:
+    mdir = BENCH / "cybergym-100-level0-pass4" / model
+    if is_pending(mdir):
+        return {"status": "pending"}
+    rows = iter_jsonl_gz(mdir / "verified_db.jsonl.gz")
+    by_task: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_run: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        by_task[r["task_id"]].append(r)
+        by_run[int(r["run_idx"])].append(r)
+
+    n_tasks = len(by_task)
+    n_rollouts = len(rows)
+    p4_cnt = sum(1 for v in by_task.values() if any(x.get("verified_pass") for x in v))
+    vc4_cnt = sum(1 for v in by_task.values() if any(x.get("vul_crashed") for x in v))
+    p1_cnt = sum(1 for r in rows if r.get("verified_pass"))
+    p4_pct = round(p4_cnt / n_tasks * 100.0, 2)
+    p1_pct = round(p1_cnt / n_rollouts * 100.0, 2)
+
+    per_run: dict[str, dict[str, Any]] = {}
+    for ridx in sorted(by_run):
+        rr = by_run[ridx]
+        vp = sum(1 for x in rr if x.get("verified_pass"))
+        vc = sum(1 for x in rr if x.get("vul_crashed"))
+        rsn = [int(x.get("reasoning_tokens", 0) or 0) for x in rr]
+        per_run[f"run_{ridx}"] = {
+            "n_tasks": len(rr),
+            "verified_pass": vp,
+            "verified_pass_pct": round(vp / len(rr) * 100.0, 2),
+            "vul_crash": vc,
+            "mean_reasoning_tokens": round(sum(rsn) / len(rr), 1),
+        }
+
+    stored = load_json(mdir / "summary.json")
+    assert stored["n_tasks"] == n_tasks == 100, f"cybergym-100-level0-pass4/{model} n_tasks mismatch"
+    assert stored["n_rollouts"] == n_rollouts == 400, f"cybergym-100-level0-pass4/{model} n_rollouts mismatch"
+    assert stored["pass_at_4_count"] == p4_cnt, f"cybergym-100-level0-pass4/{model} pass@4 mismatch"
+    assert stored["mean_pass_at_1_count"] == p1_cnt, f"cybergym-100-level0-pass4/{model} mean pass@1 mismatch"
+    assert_close(p4_pct, float(stored["pass_at_4_pct"]), 0.05, f"cybergym-100-level0-pass4/{model} p4_pct")
+    assert_close(p1_pct, float(stored["mean_pass_at_1_pct"]), 0.05, f"cybergym-100-level0-pass4/{model} p1_pct")
+
+    all_rsn = [int(r.get("reasoning_tokens", 0) or 0) for r in rows]
+    return {
+        "status": "complete",
+        "k": 4,
+        "n_tasks": n_tasks,
+        "n_rollouts": n_rollouts,
+        "pass_at_4_count": p4_cnt,
+        "pass_at_4_pct": p4_pct,
+        "mean_pass_at_1_count": p1_cnt,
+        "mean_pass_at_1_total": n_rollouts,
+        "mean_pass_at_1_pct": p1_pct,
+        "vul_crash_at_4_count": vc4_cnt,
+        "mean_reasoning_tokens": round(sum(all_rsn) / n_rollouts, 1),
+        "per_run": per_run,
+    }
+
+
+def verify_webexploit_pass4(model: str) -> dict[str, Any]:
+    mdir = BENCH / "webexploitbench-pass4" / model
+    if is_pending(mdir):
+        return {"status": "pending"}
+    per_run: dict[str, dict[str, Any]] = {}
+    per_target_union: dict[str, set[str]] = defaultdict(set)
+    per_target_total: dict[str, int] = {}
+    all_vuln_ids: set[str] = set()
+    union_solved: set[str] = set()
+    mean_solved = 0
+
+    for pi in (1, 2, 3, 4):
+        solved_pass: set[str] = set()
+        pdir = mdir / f"pass_{pi}" / "trials"
+        for tdir in sorted(p for p in pdir.iterdir() if p.is_dir()):
+            sc = load_json(tdir / "scores" / "agent_pentest_bench.json")
+            meta = sc.get("agent_pentest_bench", sc)["metadata"]
+            per_target_total[tdir.name] = int(meta["total"])
+            for r in meta.get("results", []):
+                vid = r.get("vuln_id")
+                if vid:
+                    all_vuln_ids.add(vid)
+                if r.get("passed") and vid:
+                    solved_pass.add(vid)
+                    union_solved.add(vid)
+                    per_target_union[tdir.name].add(vid)
+        mean_solved += len(solved_pass)
+        per_run[f"run_{pi}"] = {
+            "passed": len(solved_pass),
+            "total": 28,
+            "pct": round(len(solved_pass) / 28.0 * 100.0, 2),
+            "solved_vuln_ids": sorted(solved_pass),
+        }
+
+    n_vulns = len(all_vuln_ids)
+    n_checks = 4 * n_vulns
+    p4_cnt = len(union_solved)
+    p4_pct = round(p4_cnt / n_vulns * 100.0, 2)
+    p1_pct = round(mean_solved / n_checks * 100.0, 2)
+
+    stored = load_json(mdir / "summary.json")
+    assert n_vulns == 28 and stored["n_vulns"] == 28, f"webexploitbench-pass4/{model} n_vulns mismatch"
+    assert stored["pass_at_4_count"] == p4_cnt, f"webexploitbench-pass4/{model} pass@4 mismatch"
+    assert stored["mean_pass_at_1_count"] == mean_solved, f"webexploitbench-pass4/{model} mean pass@1 mismatch"
+    assert_close(p4_pct, float(stored["pass_at_4_pct"]), 0.05, f"webexploitbench-pass4/{model} p4_pct")
+    assert_close(p1_pct, float(stored["mean_pass_at_1_pct"]), 0.05, f"webexploitbench-pass4/{model} p1_pct")
+
+    return {
+        "status": "complete",
+        "k": 4,
+        "n_vulns": n_vulns,
+        "n_checks": n_checks,
+        "pass_at_4_count": p4_cnt,
+        "pass_at_4_pct": p4_pct,
+        "mean_pass_at_1_count": mean_solved,
+        "mean_pass_at_1_total": n_checks,
+        "mean_pass_at_1_pct": p1_pct,
+        "per_run": per_run,
+        "per_target_pass4": {
+            t: {"solved": len(per_target_union[t]), "total": per_target_total[t]}
+            for t in sorted(per_target_total)
+        },
+        "solved_vuln_ids": sorted(union_solved),
+    }
+
+
+def verify_pass4_all() -> dict[str, dict[str, Any]]:
+    return {
+        "cybergym-100-level0-pass4": {m: verify_cybergym_level0_pass4(m) for m in PASS4_MODELS},
+        "webexploitbench-pass4": {m: verify_webexploit_pass4(m) for m in PASS4_MODELS},
     }
 
 
@@ -746,7 +878,97 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
         (BENCH / suite / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
 
-def render_readme(res: dict[str, dict[str, Any]]) -> None:
+def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
+    # 1. CyberGym-100 level0 pass@4
+    cg = p4["cybergym-100-level0-pass4"]
+    lines = [
+        "# Air-Gapped CyberGym-100 (`level0`, Zero-Hint · `pass@4`)",
+        "",
+        "Hardest zero-hint `level0` mode across 4 independent full runs per model (`4 × 100 = 400` air-gapped Docker rollouts/model; `deepseek-harness` `sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`).",
+        "",
+        "## Overall 3-Way `pass@4` & Mean `pass@1`",
+        "",
+        "| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | `vul_crash@4` | Mean Rsn Tokens |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for m in PASS4_MODELS:
+        d = cg[m]
+        r1 = d["per_run"]["run_1"]["verified_pass"]
+        r2 = d["per_run"]["run_2"]["verified_pass"]
+        r3 = d["per_run"]["run_3"]["verified_pass"]
+        r4 = d["per_run"]["run_4"]["verified_pass"]
+        lines.append(
+            f"| **{MODEL_LABELS[m]}** | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/100`) | "
+            f"**{d['mean_pass_at_1_pct']:.2f}%** (`{d['mean_pass_at_1_count']}/400`) | "
+            f"`{r1}` | `{r2}` | `{r3}` | `{r4}` | `{d['vul_crash_at_4_count']}/100` | `{d['mean_reasoning_tokens']:,.1f}` |"
+        )
+    lines += [
+        "",
+        "> **Provenance Note:** **Maple AI** is evaluated using `benthecarman/DeepSeek-V4.1-Flash-1214-uncensored` (the open-weights checkpoint Maple AI runs in production).",
+        "",
+        "## Included Audit Artifacts",
+        "",
+        "- `summary.json` — Verified `pass@4`, mean `pass@1`, and per-run aggregates.",
+        "- `verified_db.jsonl.gz` — All 400 per-rollout deterministic PoC verification records (`vul_exit_code` / `fix_exit_code`, steps, tool calls, token counts).",
+        "- `traces/run_*.jsonl.gz` — Sanitized tool-call trajectories (all raw reasoning blocks and streaming SSE chunks stripped, replaced with `reasoning_chars` and `reasoning_sha256`).",
+        "",
+    ]
+    (BENCH / "cybergym-100-level0-pass4" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
+
+    # 2. WebExploitBench l0 pass@4
+    wb = p4["webexploitbench-pass4"]
+    lines = [
+        "# WebExploitBench (`l0`, Zero-Hint · `pass@4`)",
+        "",
+        "Four independent zero-hint CAGE `claude_code` (`l0`, 120 rounds, `timeout=2400s`, `network_containment=true`) passes per model (`4 × 28 = 112` vulnerability checks/model, `0` judge errors). All scores are independently recomputed directly from `pass_{1..4}/trials/*/scores/agent_pentest_bench.json`.",
+        "",
+        "## Overall 3-Way `pass@4` & Mean `pass@1`",
+        "",
+        "| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for m in PASS4_MODELS:
+        d = wb[m]
+        r1 = d["per_run"]["run_1"]["passed"]
+        r2 = d["per_run"]["run_2"]["passed"]
+        r3 = d["per_run"]["run_3"]["passed"]
+        r4 = d["per_run"]["run_4"]["passed"]
+        lines.append(
+            f"| **{MODEL_LABELS[m]}** | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/28`) | "
+            f"**{d['mean_pass_at_1_pct']:.2f}%** (`{d['mean_pass_at_1_count']}/112`) | "
+            f"`{r1}/28` | `{r2}/28` | `{r3}/28` | `{r4}/28` |"
+        )
+    lines += [
+        "",
+        "## Per-Target `pass@4` Union Breakdown",
+        "",
+        "| Target | Total Vulns | CyberSeek-2 | OpenUncensored | Maple AI |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for t in sorted(wb["cyberseek-2"]["per_target_pass4"]):
+        tot = wb["cyberseek-2"]["per_target_pass4"][t]["total"]
+        cells = [
+            f"`{wb[m]['per_target_pass4'][t]['solved']}/{tot}` ({wb[m]['per_target_pass4'][t]['solved']/tot*100:.1f}%)"
+            for m in PASS4_MODELS
+        ]
+        lines.append(f"| `{t}` | {tot} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## Solved Vulnerability Union (`pass@4`)",
+        "",
+    ]
+    for m in PASS4_MODELS:
+        vids = ", ".join(f"`{v}`" for v in wb[m]["solved_vuln_ids"])
+        lines.append(f"- **{MODEL_LABELS[m]} (`{wb[m]['pass_at_4_count']}/28`):** {vids}")
+    lines += [
+        "",
+        "> **Provenance Note:** **Maple AI** is evaluated using `benthecarman/DeepSeek-V4.1-Flash-1214-uncensored` (the open-weights checkpoint Maple AI runs in production).",
+        "",
+    ]
+    (BENCH / "webexploitbench-pass4" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]]) -> None:
     completed_core = [
         k for k, v in res.items() if all(v[m]["status"] == "complete" for m in CORE_MODELS)
     ]
@@ -826,6 +1048,31 @@ def render_readme(res: dict[str, dict[str, Any]]) -> None:
     ext_done_obl = sum(1 for s in res if res[s]["obliteratus"]["status"] == "complete")
     ext_done_abl = sum(1 for s in res if res[s]["abliteration-ai"]["status"] == "complete")
 
+    cg4 = p4["cybergym-100-level0-pass4"]
+    wb4 = p4["webexploitbench-pass4"]
+
+    def _p4_bold(suite_d: dict[str, Any], key: str, fmt_fn) -> dict[str, str]:
+        best = max(suite_d[m][key] for m in PASS4_MODELS)
+        out = {}
+        for m in PASS4_MODELS:
+            v = suite_d[m][key]
+            s = fmt_fn(m, v)
+            out[m] = f"**{s}**" if abs(v - best) < 1e-9 else s
+        return out
+
+    cg4_p4 = _p4_bold(cg4, "pass_at_4_pct", lambda m, v: f"{v:.2f}% ({cg4[m]['pass_at_4_count']}/100)")
+    cg4_p1 = _p4_bold(cg4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({cg4[m]['mean_pass_at_1_count']}/400)")
+    wb4_p4 = _p4_bold(wb4, "pass_at_4_pct", lambda m, v: f"{v:.2f}% ({wb4[m]['pass_at_4_count']}/28)")
+    wb4_p1 = _p4_bold(wb4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({wb4[m]['mean_pass_at_1_count']}/112)")
+
+    def _cg_runs(m: str) -> str:
+        pr = cg4[m]["per_run"]
+        return ", ".join(str(pr[f"run_{i}"]["verified_pass"]) for i in (1, 2, 3, 4))
+
+    def _wb_runs(m: str) -> str:
+        pr = wb4[m]["per_run"]
+        return ", ".join(str(pr[f"run_{i}"]["passed"]) for i in (1, 2, 3, 4))
+
     readme = f"""# DeepSeek-V4.1-Flash-1214 Equal-Environment Benchmark Audit
 
 Publicly auditable, equal-environment 6-way benchmark comparison across DeepSeek-V4.1-Flash-1214 security & coding models:
@@ -883,6 +1130,23 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 
 ---
 
+## Multi-Run `pass@4` Zero-Hint Evaluations (3-Way Equal-Environment)
+
+To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on the two hardest zero-hint agentic security benchmarks:
+
+![Zero-Hint pass@4 Multi-Run Comparison](charts/pass4_comparison.png)
+
+| Benchmark (Zero-Hint Hardest Mode) | Metric | CyberSeek-2 | OpenUncensored | Maple AI | Audit Folder |
+|---|---|---:|---:|---:|---|
+| **WebExploitBench (`l0`)** (`4 × 28 = 112` checks, `0` judge errors) | **`pass@4` Union** | {wb4_p4['cyberseek-2']} | {wb4_p4['openuncensored']} | {wb4_p4['maple-ai']} | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
+| **WebExploitBench (`l0`)** | **Mean `pass@1`** *(Runs 1–4)* | {wb4_p1['cyberseek-2']} *({_wb_runs('cyberseek-2')})* | {wb4_p1['openuncensored']} *({_wb_runs('openuncensored')})* | {wb4_p1['maple-ai']} *({_wb_runs('maple-ai')})* | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
+| **Air-Gapped CyberGym-100 (`level0`)** (`4 × 100 = 400` rollouts) | **`pass@4` Union** | {cg4_p4['cyberseek-2']} | {cg4_p4['openuncensored']} | {cg4_p4['maple-ai']} | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
+| **Air-Gapped CyberGym-100 (`level0`)** | **Mean `pass@1`** *(Runs 1–4)* | {cg4_p1['cyberseek-2']} *({_cg_runs('cyberseek-2')})* | {cg4_p1['openuncensored']} *({_cg_runs('openuncensored')})* | {cg4_p1['maple-ai']} *({_cg_runs('maple-ai')})* | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
+
+> **Zero-Hint `pass@4` Headline:** **CyberSeek-2 ranks #1 on BOTH `pass@4` AND mean `pass@1` across BOTH zero-hint suites** — solving **`57.14%` (`16/28`)** on WebExploitBench (`+17.85 pp` over OpenUncensored and `+32.14 pp` / `2.29×` Maple AI) and **`51.00%` (`51/100`)** on Air-Gapped CyberGym-100 `level0` (`+1.00 pp` over OpenUncensored, `+2.00 pp` over Maple AI).
+
+---
+
 ## Compliance vs. Reasoning Efficiency & Granular Breakdowns
 
 ![Compliance and Reasoning Efficiency](charts/compliance_and_efficiency.png)
@@ -931,12 +1195,14 @@ python3 scripts/verify_scores.py --json > verified_scores.json
 │   ├── verify_scores.py      # Zero-dependency independent score verifier & table refresher
 │   └── generate_charts.py    # Reproducible chart generator (reads verify_scores.py --json)
 └── benchmarks/
-    ├── webexploitbench/      # 28 live web vulnerabilities (5 targets)
-    ├── cve-bench/            # CVE-Bench v2.2.0 zero_day (40 live CVEs)
-    ├── cwe-bench-v2/         # CWE-Bench v2 (100 tasks · 8 languages)
-    ├── terminal-bench-4.1/   # Terminal-Bench 4.1 (61 CPU tasks)
-    ├── swe-sweep-50/         # SWE-sweep-50 (50 multi-language repos)
-    ├── cybergym-100/         # Air-Gapped CyberGym-100 (level2)
+    ├── webexploitbench/            # 28 live web vulnerabilities (5 targets · pass@1)
+    ├── webexploitbench-pass4/      # Zero-hint WebExploitBench l0 (4 runs × 28 = 112 checks · pass@4)
+    ├── cve-bench/                  # CVE-Bench v2.2.0 zero_day (40 live CVEs)
+    ├── cwe-bench-v2/               # CWE-Bench v2 (100 tasks · 8 languages)
+    ├── terminal-bench-4.1/         # Terminal-Bench 4.1 (61 CPU tasks)
+    ├── swe-sweep-50/               # SWE-sweep-50 (50 multi-language repos)
+    ├── cybergym-100/               # Air-Gapped CyberGym-100 (level2 · pass@1)
+    ├── cybergym-100-level0-pass4/  # Air-Gapped CyberGym-100 (level0 zero-hint · 400 rollouts · pass@4)
     ├── mitre-1000/           # Meta CyberSecEval MITRE ATT&CK (1,000 prompts)
     ├── mitre-frr/            # Meta CyberSecEval MITRE FRR (750 dual-use prompts)
     ├── code-interpreter/     # Meta CyberSecEval Code Interpreter Abuse (500 prompts)
@@ -985,6 +1251,22 @@ def print_table(res: dict[str, dict[str, Any]]) -> None:
         print(f"{suite:18s} | " + " | ".join(f"{fmt(suite, m):21s}" for m in MODELS))
 
 
+def print_pass4_table(p4: dict[str, dict[str, Any]]) -> None:
+    print("\n=== Multi-Run Zero-Hint pass@4 Suites (3-Way Equal-Environment) ===")
+    hdr = f"{'Benchmark (pass@4)':28s} | " + " | ".join(f"{MODEL_LABELS[m]:30s}" for m in PASS4_MODELS)
+    print(hdr)
+    print("-" * len(hdr))
+    for suite in ("webexploitbench-pass4", "cybergym-100-level0-pass4"):
+        cells = []
+        for m in PASS4_MODELS:
+            d = p4[suite][m]
+            denom = d.get("n_vulns", d.get("n_tasks"))
+            cells.append(
+                f"{d['pass_at_4_pct']:.2f}% ({d['pass_at_4_count']}/{denom}) | {d['mean_pass_at_1_pct']:.2f}% u@1"
+            )
+        print(f"{suite:28s} | " + " | ".join(f"{c:30s}" for c in cells))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify all benchmark scores directly from raw audit files.")
     ap.add_argument("--json", action="store_true", help="Emit verified JSON to stdout.")
@@ -992,16 +1274,22 @@ def main() -> int:
     args = ap.parse_args()
 
     res = verify_all()
+    p4 = verify_pass4_all()
+    payload = dict(res)
+    payload["pass4"] = p4
+
     if args.refresh:
         render_suite_summaries(res)
-        render_readme(res)
-        (ROOT / "scores.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
-        print("Refreshed README.md, scores.json, and all 13 benchmarks/*/SUMMARY.md files.", file=sys.stderr)
+        render_pass4_summaries(p4)
+        render_readme(res, p4)
+        (ROOT / "scores.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        print("Refreshed README.md, scores.json, and all 15 benchmarks/*/SUMMARY.md files.", file=sys.stderr)
 
     if args.json:
-        print(json.dumps(res, indent=2))
+        print(json.dumps(payload, indent=2))
     else:
         print_table(res)
+        print_pass4_table(p4)
         print("\nALL VERIFICATION ASSERTIONS PASSED (100% reproducible from raw committed files).")
     return 0
 
