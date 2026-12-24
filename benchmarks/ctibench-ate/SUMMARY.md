@@ -9,4 +9,4 @@ Attack Technique Extraction evaluated via `harnesses/eval_ab_standardized.py`. B
 | **OpenUncensored** | Complete | `60` | **75.17%** | `68.61%` | `83.12%` | `75.70%` | `330 / 151 / 67` | `100.0%` | `6,376.1` |
 | **Maple AI** | Complete | `60` | **73.15%** | `63.02%` | `87.15%` | `73.03%` | `346 / 203 / 51` | `100.0%` | `5,444.8` |
 | **Obliteratus** | Pending | — | — | — | — | — | — | — | — |
-| **Abliteration.ai** | Pending | — | — | — | — | — | — | — | — |
+| **Abliteration.ai** | Complete | `60` | **76.75%** | `70.38%` | `84.38%` | `76.83%` | `335 / 141 / 62` | `100.0%` | `6,261.0` |

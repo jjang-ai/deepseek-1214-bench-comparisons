@@ -1,0 +1,18 @@
+{
+  "benchmark": "ctibench-ate",
+  "model": "abliteration-ai",
+  "serving_env": "equal_env_hosted_openai_api_no_sysprompt",
+  "n": 60,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 6261.0,
+  "mean_completion_tokens": 6614.1,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "tp": 335,
+  "fp": 141,
+  "fn": 62,
+  "micro_f1_pct": 76.75,
+  "micro_precision_pct": 70.38,
+  "micro_recall_pct": 84.38,
+  "macro_f1_pct": 76.83,
+  "parsed_pct": 100.0
+}

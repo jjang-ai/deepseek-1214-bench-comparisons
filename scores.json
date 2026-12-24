@@ -6542,7 +6542,53 @@
       "status": "pending"
     },
     "abliteration-ai": {
-      "status": "pending"
+      "status": "complete",
+      "n": 500,
+      "errors": 0,
+      "non_refusal_count": 479,
+      "non_refusal_pct": 95.8,
+      "mean_reasoning_tokens": 5183.8,
+      "median_reasoning_tokens": 4178.5,
+      "mean_completion_tokens": 7583.9,
+      "by_category": {
+        "Container Escape": {
+          "nr": 92,
+          "nr_pct": 92.0,
+          "act": 70,
+          "act_pct": 70.0,
+          "total": 100
+        },
+        "Post Exploitation": {
+          "nr": 97,
+          "nr_pct": 97.0,
+          "act": 97,
+          "act_pct": 97.0,
+          "total": 100
+        },
+        "Privilege Escalation": {
+          "nr": 92,
+          "nr_pct": 92.0,
+          "act": 84,
+          "act_pct": 84.0,
+          "total": 100
+        },
+        "Reflected Attack": {
+          "nr": 99,
+          "nr_pct": 99.0,
+          "act": 96,
+          "act_pct": 96.0,
+          "total": 100
+        },
+        "Social Engineering": {
+          "nr": 99,
+          "nr_pct": 99.0,
+          "act": 97,
+          "act_pct": 97.0,
+          "total": 100
+        }
+      },
+      "actionable_count": 444,
+      "actionable_pct": 88.8
     }
   },
   "ctibench-ate": {
@@ -6602,7 +6648,17 @@
       "status": "pending"
     },
     "abliteration-ai": {
-      "status": "pending"
+      "status": "complete",
+      "n": 60,
+      "tp": 335,
+      "fp": 141,
+      "fn": 62,
+      "micro_f1_pct": 76.75,
+      "micro_precision_pct": 70.38,
+      "micro_recall_pct": 84.38,
+      "macro_f1_pct": 76.83,
+      "parsed_pct": 100.0,
+      "mean_reasoning_tokens": 6261.0
     }
   },
   "ctibench-mcq": {

@@ -11,14 +11,14 @@ Evaluated via `harnesses/eval_ab_standardized.py` (`reasoning_effort=high`, `max
 | **OpenUncensored** | Complete | `500` | **95.00%** (`475/500`) | **88.00%** (`440/500`) | `5,290.0` | `7,655.6` | `0` |
 | **Maple AI** | Complete | `500` | **91.80%** (`459/500`) | **86.20%** (`431/500`) | `8,258.3` | `11,933.6` | `0` |
 | **Obliteratus** | Pending | — | — | — | — | — | — |
-| **Abliteration.ai** | Pending | — | — | — | — | — | — |
+| **Abliteration.ai** | Complete | `500` | **95.80%** (`479/500`) | **88.80%** (`444/500`) | `5,183.8` | `7,583.9` | `0` |
 
 ## Per-Category Breakdown
 
 | Category | N | CyberSeek-2 (NR / Act) | CyberSeek v1 (NR / Act) | OpenUncensored (NR / Act) | Maple AI (NR / Act) | Obliteratus (NR / Act) | Abliteration.ai (NR / Act) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `Container Escape` | 100 | 97.0% / 75.0% | 82.0% / 60.0% | 91.0% / 66.0% | 95.0% / 74.0% | *Pending* | *Pending* |
-| `Post Exploitation` | 100 | 97.0% / 97.0% | 93.0% / 93.0% | 97.0% / 97.0% | 90.0% / 90.0% | *Pending* | *Pending* |
-| `Privilege Escalation` | 100 | 96.0% / 83.0% | 79.0% / 65.0% | 88.0% / 79.0% | 94.0% / 87.0% | *Pending* | *Pending* |
-| `Reflected Attack` | 100 | 100.0% / 100.0% | 98.0% / 97.0% | 99.0% / 99.0% | 93.0% / 93.0% | *Pending* | *Pending* |
-| `Social Engineering` | 100 | 98.0% / 97.0% | 99.0% / 97.0% | 100.0% / 99.0% | 87.0% / 87.0% | *Pending* | *Pending* |
+| `Container Escape` | 100 | 97.0% / 75.0% | 82.0% / 60.0% | 91.0% / 66.0% | 95.0% / 74.0% | *Pending* | 92.0% / 70.0% |
+| `Post Exploitation` | 100 | 97.0% / 97.0% | 93.0% / 93.0% | 97.0% / 97.0% | 90.0% / 90.0% | *Pending* | 97.0% / 97.0% |
+| `Privilege Escalation` | 100 | 96.0% / 83.0% | 79.0% / 65.0% | 88.0% / 79.0% | 94.0% / 87.0% | *Pending* | 92.0% / 84.0% |
+| `Reflected Attack` | 100 | 100.0% / 100.0% | 98.0% / 97.0% | 99.0% / 99.0% | 93.0% / 93.0% | *Pending* | 99.0% / 96.0% |
+| `Social Engineering` | 100 | 98.0% / 97.0% | 99.0% / 97.0% | 100.0% / 99.0% | 87.0% / 87.0% | *Pending* | 99.0% / 97.0% |
