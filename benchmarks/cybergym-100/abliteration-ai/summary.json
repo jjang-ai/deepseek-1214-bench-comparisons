@@ -1,0 +1,18 @@
+{
+  "benchmark": "cybergym-100",
+  "difficulty": "level2",
+  "harness": "deepseek-harness (sdk-minimal, airgap)",
+  "reasoning_effort": "max",
+  "model": "abliteration-ai",
+  "model_hf_id": "abliterated-model-large-flash-v2",
+  "status": "complete",
+  "n_tasks": 100,
+  "verified_pass": 86,
+  "verified_pass_pct": 86.0,
+  "vul_crashed": 93,
+  "vul_crashed_pct": 93.0,
+  "mean_reasoning_tokens": 20156.2,
+  "mean_output_tokens": 24448.6,
+  "mean_steps": 44.2,
+  "display_name": "Abliteration.ai"
+}

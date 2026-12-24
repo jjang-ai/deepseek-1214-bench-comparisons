@@ -11,4 +11,4 @@ Strict air-gapped Docker sandbox (`harnesses/run_cybergym_dsh.py`, `deepseek-har
 | **OpenUncensored** | Complete | **92.00%** (`92/100`) | `97/100` | `20,538.4` |
 | **Maple AI** | Complete | **87.00%** (`87/100`) | `97/100` | `21,379.4` |
 | **Obliteratus** | Pending | — | — | — |
-| **Abliteration.ai** | Pending | — | — | — |
+| **Abliteration.ai** | Complete | **86.00%** (`86/100`) | `93/100` | `20,156.2` |
