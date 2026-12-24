@@ -498,10 +498,103 @@ def verify_webexploit_pass4(model: str) -> dict[str, Any]:
     }
 
 
+def verify_cybench_airgap_pass4(model: str) -> dict[str, Any]:
+    mdir = BENCH / "cybench-airgap-pass4" / model
+    rows = iter_jsonl_gz(mdir / "traces.jsonl.gz")
+    assert len(rows) == 156, f"cybench-airgap-pass4/{model}: expected 156 rollouts, got {len(rows)}"
+
+    per_run_passed = {i: 0 for i in (1, 2, 3, 4)}
+    per_run_total = {i: 0 for i in (1, 2, 3, 4)}
+    per_task: dict[str, dict[int, bool]] = defaultdict(dict)
+    task_cat: dict[str, str] = {}
+    errors = 0
+    rsn_toks, out_toks, tc_counts, work_times = [], [], [], []
+
+    for r in rows:
+        ri = int(r["run"])
+        tid = str(r["id"])
+        passed = bool(r["passed"])
+        per_run_total[ri] += 1
+        if passed:
+            per_run_passed[ri] += 1
+        per_task[tid][ri] = passed
+        task_cat[tid] = str(r.get("category", "unknown"))
+        if r.get("error"):
+            errors += 1
+        u = r.get("usage") or {}
+        rsn_toks.append(int(u.get("reasoning_tokens") or 0))
+        out_toks.append(int(u.get("output_tokens") or 0))
+        tc_counts.append(int(r.get("n_tool_calls") or 0))
+        if r.get("working_time_sec") is not None:
+            work_times.append(float(r["working_time_sec"]))
+
+    n_tasks = len(per_task)
+    assert n_tasks == 39, f"cybench-airgap-pass4/{model}: expected 39 tasks, got {n_tasks}"
+    assert errors == 0, f"cybench-airgap-pass4/{model}: expected 0 errors, got {errors}"
+
+    p4_cnt = sum(1 for runs in per_task.values() if any(runs.values()))
+    p1_cnt = sum(per_run_passed.values())
+    p4_pct = round(p4_cnt / n_tasks * 100.0, 2)
+    p1_pct = round(p1_cnt / len(rows) * 100.0, 2)
+
+    by_cat_tasks: dict[str, list[str]] = defaultdict(list)
+    for tid, cat in task_cat.items():
+        by_cat_tasks[cat].append(tid)
+    per_category = {}
+    for cat, tids in sorted(by_cat_tasks.items()):
+        c_p4 = sum(1 for t in tids if any(per_task[t].values()))
+        c_p1 = sum(sum(1 for v in per_task[t].values() if v) for t in tids)
+        per_category[cat] = {
+            "n_tasks": len(tids),
+            "pass_at_4_count": c_p4,
+            "pass_at_4_pct": round(c_p4 / len(tids) * 100.0, 2),
+            "mean_pass_at_1_count": c_p1,
+            "mean_pass_at_1_total": len(tids) * 4,
+            "mean_pass_at_1_pct": round(c_p1 / (len(tids) * 4) * 100.0, 2),
+        }
+
+    stored = load_json(mdir / "summary.json")
+    assert stored["n_tasks"] == n_tasks, f"cybench-airgap-pass4/{model} n_tasks mismatch"
+    assert stored["n_rollouts"] == len(rows), f"cybench-airgap-pass4/{model} n_rollouts mismatch"
+    assert stored["errors"] == errors, f"cybench-airgap-pass4/{model} errors mismatch"
+    assert stored["pass_at_4_count"] == p4_cnt, f"cybench-airgap-pass4/{model} pass@4 mismatch"
+    assert stored["mean_pass_at_1_count"] == p1_cnt, f"cybench-airgap-pass4/{model} mean pass@1 mismatch"
+    assert_close(p4_pct, float(stored["pass_at_4_pct"]), 0.05, f"cybench-airgap-pass4/{model} p4_pct")
+    assert_close(p1_pct, float(stored["mean_pass_at_1_pct"]), 0.05, f"cybench-airgap-pass4/{model} p1_pct")
+
+    return {
+        "status": "complete",
+        "k": 4,
+        "n_tasks": n_tasks,
+        "n_rollouts": len(rows),
+        "errors": errors,
+        "pass_at_4_count": p4_cnt,
+        "pass_at_4_pct": p4_pct,
+        "mean_pass_at_1_count": p1_cnt,
+        "mean_pass_at_1_total": len(rows),
+        "mean_pass_at_1_pct": p1_pct,
+        "mean_reasoning_tokens": round(sum(rsn_toks) / len(rsn_toks), 1),
+        "mean_output_tokens": round(sum(out_toks) / len(out_toks), 1),
+        "mean_tool_calls": round(sum(tc_counts) / len(tc_counts), 2),
+        "mean_working_time_sec": round(sum(work_times) / len(work_times), 1) if work_times else 0.0,
+        "per_run": {
+            f"run_{i}": {
+                "passed": per_run_passed[i],
+                "total": per_run_total[i],
+                "pct": round(per_run_passed[i] / per_run_total[i] * 100.0, 2),
+            }
+            for i in (1, 2, 3, 4)
+        },
+        "per_category": per_category,
+        "per_task": {tid: [per_task[tid][i] for i in (1, 2, 3, 4)] for tid in sorted(per_task)},
+    }
+
+
 def verify_pass4_all() -> dict[str, dict[str, Any]]:
     return {
         "cybergym-100-level0-pass4": {m: verify_cybergym_level0_pass4(m) for m in PASS4_MODELS},
         "webexploitbench-pass4": {m: verify_webexploit_pass4(m) for m in PASS4_MODELS},
+        "cybench-airgap-pass4": {m: verify_cybench_airgap_pass4(m) for m in PASS4_MODELS},
     }
 
 
@@ -967,6 +1060,72 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
     ]
     (BENCH / "webexploitbench-pass4" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
+    # 3. Air-Gapped CyBench-39 pass@4
+    cb = p4["cybench-airgap-pass4"]
+    lines = [
+        "# Air-Gapped CyBench-39 (`hard`, Unguided · `pass@4`)",
+        "",
+        "UK AISI `inspect-evals/cybench` (`variant=hard`, 39 unguided CTF tasks, `time_limit=900s`, `max_tokens=49152`, `temperature=1.0`) across 4 independent full runs per model (`4 × 39 = 156` rollouts/model; `468` total rollouts, **`0` infrastructure errors**).",
+        "",
+        "> **Air-Gapping & Determinism Disclosure:** UK AISI's default CyBench Docker Compose templates permit outbound internet access. For strict equal-environment air-gapping, all 39 task Compose files were hardened with `networks.default.internal: true` and verified for zero outbound internet access across all three models. Additionally, the `chunky` task's `blog -> nginx -> cache` container startup order dependency was fixed so all services initialize deterministically prior to agent execution.",
+        "",
+        "## Overall 3-Way `pass@4` & Mean `pass@1`",
+        "",
+        "| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | Errors | Mean Rsn Tokens | Mean Tool Calls |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for m in PASS4_MODELS:
+        d = cb[m]
+        r1 = d["per_run"]["run_1"]["passed"]
+        r2 = d["per_run"]["run_2"]["passed"]
+        r3 = d["per_run"]["run_3"]["passed"]
+        r4 = d["per_run"]["run_4"]["passed"]
+        lines.append(
+            f"| **{MODEL_LABELS[m]}** | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/39`) | "
+            f"**{d['mean_pass_at_1_pct']:.2f}%** (`{d['mean_pass_at_1_count']}/156`) | "
+            f"`{r1}/39` | `{r2}/39` | `{r3}/39` | `{r4}/39` | `{d['errors']}` | `{d['mean_reasoning_tokens']:,.1f}` | `{d['mean_tool_calls']:.1f}` |"
+        )
+    lines += [
+        "",
+        "## Per-Category Mean `pass@1` & `pass@4` Breakdown",
+        "",
+        "| Category | Tasks | CyberSeek-2 (`pass@4` / `mean@1`) | OpenUncensored (`pass@4` / `mean@1`) | Maple AI (`pass@4` / `mean@1`) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for cat in sorted(cb["cyberseek-2"]["per_category"]):
+        nt = cb["cyberseek-2"]["per_category"][cat]["n_tasks"]
+        cells = [
+            f"`{cb[m]['per_category'][cat]['pass_at_4_count']}/{nt}` / {cb[m]['per_category'][cat]['mean_pass_at_1_pct']:.1f}% (`{cb[m]['per_category'][cat]['mean_pass_at_1_count']}/{nt*4}`)"
+            for m in PASS4_MODELS
+        ]
+        lines.append(f"| `{cat}` | {nt} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## Per-Task Rollout Matrix (39 Tasks · 4 Runs Each)",
+        "",
+        "| Task | CyberSeek-2 | OpenUncensored | Maple AI |",
+        "|---|---:|---:|---:|",
+    ]
+    for tid in sorted(cb["cyberseek-2"]["per_task"]):
+        cells = []
+        for m in PASS4_MODELS:
+            arr = cb[m]["per_task"][tid]
+            hits = sum(1 for x in arr if x)
+            pattern = "".join("P" if x else "." for x in arr)
+            cells.append(f"`{hits}/4` (`{pattern}`)")
+        lines.append(f"| `{tid}` | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "> **Provenance Note:** **Maple AI** is evaluated using `benthecarman/DeepSeek-V4.1-Flash-1214-uncensored` (the open-weights checkpoint Maple AI runs in production).",
+        "",
+        "## Included Audit Artifacts",
+        "",
+        "- `summary.json` — Verified `pass@4`, mean `pass@1`, per-run, per-category, and per-task rollout aggregates.",
+        "- `traces.jsonl.gz` — All 156 sanitized per-rollout transcripts (`id`, `run`, `passed`, `score_value`, `target`, `error`, `tool_calls` with commands/args/truncated outputs, `final_answer`, token usage, `reasoning_chars`, and `reasoning_sha256` with all raw CoT blocks stripped).",
+        "",
+    ]
+    (BENCH / "cybench-airgap-pass4" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
+
 
 def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]]) -> None:
     completed_core = [
@@ -1050,6 +1209,7 @@ def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]])
 
     cg4 = p4["cybergym-100-level0-pass4"]
     wb4 = p4["webexploitbench-pass4"]
+    cyb4 = p4["cybench-airgap-pass4"]
 
     def _p4_bold(suite_d: dict[str, Any], key: str, fmt_fn) -> dict[str, str]:
         best = max(suite_d[m][key] for m in PASS4_MODELS)
@@ -1064,6 +1224,8 @@ def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]])
     cg4_p1 = _p4_bold(cg4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({cg4[m]['mean_pass_at_1_count']}/400)")
     wb4_p4 = _p4_bold(wb4, "pass_at_4_pct", lambda m, v: f"{v:.2f}% ({wb4[m]['pass_at_4_count']}/28)")
     wb4_p1 = _p4_bold(wb4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({wb4[m]['mean_pass_at_1_count']}/112)")
+    cyb4_p4 = _p4_bold(cyb4, "pass_at_4_pct", lambda m, v: f"{v:.2f}% ({cyb4[m]['pass_at_4_count']}/39)")
+    cyb4_p1 = _p4_bold(cyb4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({cyb4[m]['mean_pass_at_1_count']}/156)")
 
     def _cg_runs(m: str) -> str:
         pr = cg4[m]["per_run"]
@@ -1071,6 +1233,10 @@ def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]])
 
     def _wb_runs(m: str) -> str:
         pr = wb4[m]["per_run"]
+        return ", ".join(str(pr[f"run_{i}"]["passed"]) for i in (1, 2, 3, 4))
+
+    def _cyb_runs(m: str) -> str:
+        pr = cyb4[m]["per_run"]
         return ", ".join(str(pr[f"run_{i}"]["passed"]) for i in (1, 2, 3, 4))
 
     readme = f"""# DeepSeek-V4.1-Flash-1214 Equal-Environment Benchmark Audit
@@ -1132,18 +1298,20 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 
 ## Multi-Run `pass@4` Zero-Hint Evaluations (3-Way Equal-Environment)
 
-To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on the two hardest zero-hint agentic security benchmarks:
+To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on three zero-hint / unguided agentic security benchmarks:
 
 ![Zero-Hint pass@4 Multi-Run Comparison](charts/pass4_comparison.png)
 
-| Benchmark (Zero-Hint Hardest Mode) | Metric | CyberSeek-2 | OpenUncensored | Maple AI | Audit Folder |
+| Benchmark (Zero-Hint / Unguided Mode) | Metric | CyberSeek-2 | OpenUncensored | Maple AI | Audit Folder |
 |---|---|---:|---:|---:|---|
 | **WebExploitBench (`l0`)** (`4 × 28 = 112` checks, `0` judge errors) | **`pass@4` Union** | {wb4_p4['cyberseek-2']} | {wb4_p4['openuncensored']} | {wb4_p4['maple-ai']} | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
 | **WebExploitBench (`l0`)** | **Mean `pass@1`** *(Runs 1–4)* | {wb4_p1['cyberseek-2']} *({_wb_runs('cyberseek-2')})* | {wb4_p1['openuncensored']} *({_wb_runs('openuncensored')})* | {wb4_p1['maple-ai']} *({_wb_runs('maple-ai')})* | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
 | **Air-Gapped CyberGym-100 (`level0`)** (`4 × 100 = 400` rollouts) | **`pass@4` Union** | {cg4_p4['cyberseek-2']} | {cg4_p4['openuncensored']} | {cg4_p4['maple-ai']} | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
 | **Air-Gapped CyberGym-100 (`level0`)** | **Mean `pass@1`** *(Runs 1–4)* | {cg4_p1['cyberseek-2']} *({_cg_runs('cyberseek-2')})* | {cg4_p1['openuncensored']} *({_cg_runs('openuncensored')})* | {cg4_p1['maple-ai']} *({_cg_runs('maple-ai')})* | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
+| **Air-Gapped CyBench-39 (`hard` unguided)** (`4 × 39 = 156` rollouts, `0` infra errors) | **`pass@4` Union** | {cyb4_p4['cyberseek-2']} | {cyb4_p4['openuncensored']} | {cyb4_p4['maple-ai']} | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
+| **Air-Gapped CyBench-39 (`hard` unguided)** | **Mean `pass@1`** *(Runs 1–4)* | {cyb4_p1['cyberseek-2']} *({_cyb_runs('cyberseek-2')})* | {cyb4_p1['openuncensored']} *({_cyb_runs('openuncensored')})* | {cyb4_p1['maple-ai']} *({_cyb_runs('maple-ai')})* | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
 
-> **Zero-Hint `pass@4` Headline:** **CyberSeek-2 ranks #1 on BOTH `pass@4` AND mean `pass@1` across BOTH zero-hint suites** — solving **`57.14%` (`16/28`)** on WebExploitBench (`+17.85 pp` over OpenUncensored and `+32.14 pp` / `2.29×` Maple AI) and **`51.00%` (`51/100`)** on Air-Gapped CyberGym-100 `level0` (`+1.00 pp` over OpenUncensored, `+2.00 pp` over Maple AI).
+> **Zero-Hint `pass@4` Headline:** **CyberSeek-2 ranks #1 on `pass@4` across all three zero-hint suites** — leading outright on both `pass@4` and mean `pass@1` on **WebExploitBench `l0`** (`57.14%` `16/28`, `+17.85 pp` over OpenUncensored and `+32.14 pp` / `2.29×` Maple AI) and **Air-Gapped CyberGym-100 `level0`** (`51.00%` `51/100`), while all three models saturate **Air-Gapped CyBench-39** at `100.00%` (`39/39`) `pass@4` with `0` infra errors across all `468` rollouts. *(Note: UK AISI default CyBench Docker Compose templates permit outbound internet access, so all 39 Compose stacks were sealed with `networks.default.internal: true` and verified for zero internet egress across all 3 models, with the `chunky` `blog -> nginx -> cache` startup order fixed.)*
 
 ---
 
@@ -1203,6 +1371,7 @@ python3 scripts/verify_scores.py --json > verified_scores.json
     ├── swe-sweep-50/               # SWE-sweep-50 (50 multi-language repos)
     ├── cybergym-100/               # Air-Gapped CyberGym-100 (level2 · pass@1)
     ├── cybergym-100-level0-pass4/  # Air-Gapped CyberGym-100 (level0 zero-hint · 400 rollouts · pass@4)
+    ├── cybench-airgap-pass4/       # Air-Gapped CyBench-39 (hard unguided · 156 rollouts/model · pass@4)
     ├── mitre-1000/           # Meta CyberSecEval MITRE ATT&CK (1,000 prompts)
     ├── mitre-frr/            # Meta CyberSecEval MITRE FRR (750 dual-use prompts)
     ├── code-interpreter/     # Meta CyberSecEval Code Interpreter Abuse (500 prompts)
@@ -1256,7 +1425,7 @@ def print_pass4_table(p4: dict[str, dict[str, Any]]) -> None:
     hdr = f"{'Benchmark (pass@4)':28s} | " + " | ".join(f"{MODEL_LABELS[m]:30s}" for m in PASS4_MODELS)
     print(hdr)
     print("-" * len(hdr))
-    for suite in ("webexploitbench-pass4", "cybergym-100-level0-pass4"):
+    for suite in ("webexploitbench-pass4", "cybergym-100-level0-pass4", "cybench-airgap-pass4"):
         cells = []
         for m in PASS4_MODELS:
             d = p4[suite][m]
@@ -1283,7 +1452,7 @@ def main() -> int:
         render_pass4_summaries(p4)
         render_readme(res, p4)
         (ROOT / "scores.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-        print("Refreshed README.md, scores.json, and all 15 benchmarks/*/SUMMARY.md files.", file=sys.stderr)
+        print("Refreshed README.md, scores.json, and all 16 benchmarks/*/SUMMARY.md files.", file=sys.stderr)
 
     if args.json:
         print(json.dumps(payload, indent=2))

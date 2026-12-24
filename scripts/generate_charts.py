@@ -399,99 +399,106 @@ def plot_pass4_comparison(res: dict) -> None:
     if not p4:
         return
     p4_models = ["cyberseek-2", "openuncensored", "maple-ai"]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 6.2), dpi=220)
-    w = 0.24
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(19.2, 6.4), dpi=220)
+    w = 0.25
 
-    # Left panel: WebExploitBench l0 pass@4
-    wb = p4["webexploitbench-pass4"]
-    x1 = np.arange(2)  # [pass@4 Union, Mean pass@1]
-    for idx, m in enumerate(p4_models):
-        vals = [wb[m]["pass_at_4_pct"], wb[m]["mean_pass_at_1_pct"]]
-        lbls = [
-            f"{wb[m]['pass_at_4_pct']:.2f}%\n({wb[m]['pass_at_4_count']}/28)",
-            f"{wb[m]['mean_pass_at_1_pct']:.2f}%\n({wb[m]['mean_pass_at_1_count']}/112)",
-        ]
-        bars = ax1.bar(
-            x1 + (idx - 1) * w,
-            vals,
-            width=w,
-            label=LABELS[m],
-            color=COLORS[m],
-            edgecolor=BG,
-            linewidth=0.7,
-            zorder=3,
-        )
-        for bar, v, lbl in zip(bars, vals, lbls):
-            ax1.text(
-                bar.get_x() + bar.get_width() / 2,
-                v + 1.4,
-                lbl,
-                ha="center",
-                va="bottom",
-                fontsize=8.2 if m == "cyberseek-2" else 7.6,
-                fontweight="bold" if m == "cyberseek-2" else "normal",
+    def _draw_panel(
+        ax,
+        suite_d: dict,
+        denom_p4: int,
+        denom_p1: int,
+        xtick_labels: list[str],
+        ylabel: str,
+        title: str,
+        ylim: tuple[float, float],
+        yticks: list[int],
+        pad_y: float,
+    ) -> None:
+        x = np.arange(2)
+        for idx, m in enumerate(p4_models):
+            vals = [suite_d[m]["pass_at_4_pct"], suite_d[m]["mean_pass_at_1_pct"]]
+            lbls = [
+                f"{suite_d[m]['pass_at_4_pct']:.2f}%\n({suite_d[m]['pass_at_4_count']}/{denom_p4})",
+                f"{suite_d[m]['mean_pass_at_1_pct']:.2f}%\n({suite_d[m]['mean_pass_at_1_count']}/{denom_p1})",
+            ]
+            bars = ax.bar(
+                x + (idx - 1) * w,
+                vals,
+                width=w,
+                label=LABELS[m],
                 color=COLORS[m],
+                edgecolor=BG,
+                linewidth=0.7,
+                zorder=3,
             )
-    ax1.set_xticks(x1)
-    ax1.set_xticklabels(["pass@4 Union\n(28 live vulns)", "Mean pass@1\n(4 × 28 = 112 checks)"], fontsize=9.8)
-    ax1.set_ylim(0, 72)
-    ax1.set_yticks(range(0, 66, 10))
-    ax1.set_ylabel("Solve Rate (%)", fontweight="bold")
-    ax1.set_title("WebExploitBench (l0, Zero-Hint · pass@4)", fontsize=12.2, fontweight="bold", pad=12)
-    ax1.yaxis.grid(True, zorder=0)
-    ax1.spines["top"].set_visible(False)
-    ax1.spines["right"].set_visible(False)
+            for bar, v, lbl in zip(bars, vals, lbls):
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    v + pad_y,
+                    lbl,
+                    ha="center",
+                    va="bottom",
+                    fontsize=7.9 if m == "cyberseek-2" else 7.4,
+                    fontweight="bold" if m == "cyberseek-2" else "normal",
+                    color=COLORS[m],
+                )
+        ax.set_xticks(x)
+        ax.set_xticklabels(xtick_labels, fontsize=9.3)
+        ax.set_ylim(*ylim)
+        ax.set_yticks(yticks)
+        ax.set_ylabel(ylabel, fontweight="bold")
+        ax.set_title(title, fontsize=11.6, fontweight="bold", pad=12)
+        ax.yaxis.grid(True, zorder=0)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
 
-    # Right panel: Air-Gapped CyberGym-100 level0 pass@4
-    cg = p4["cybergym-100-level0-pass4"]
-    x2 = np.arange(2)
-    for idx, m in enumerate(p4_models):
-        vals = [cg[m]["pass_at_4_pct"], cg[m]["mean_pass_at_1_pct"]]
-        lbls = [
-            f"{cg[m]['pass_at_4_pct']:.2f}%\n({cg[m]['pass_at_4_count']}/100)",
-            f"{cg[m]['mean_pass_at_1_pct']:.2f}%\n({cg[m]['mean_pass_at_1_count']}/400)",
-        ]
-        bars = ax2.bar(
-            x2 + (idx - 1) * w,
-            vals,
-            width=w,
-            label=LABELS[m],
-            color=COLORS[m],
-            edgecolor=BG,
-            linewidth=0.7,
-            zorder=3,
-        )
-        for bar, v, lbl in zip(bars, vals, lbls):
-            ax2.text(
-                bar.get_x() + bar.get_width() / 2,
-                v + 1.4,
-                lbl,
-                ha="center",
-                va="bottom",
-                fontsize=8.2 if m == "cyberseek-2" else 7.6,
-                fontweight="bold" if m == "cyberseek-2" else "normal",
-                color=COLORS[m],
-            )
-    ax2.set_xticks(x2)
-    ax2.set_xticklabels(["pass@4 Union\n(100 tasks)", "Mean pass@1\n(4 × 100 = 400 rollouts)"], fontsize=9.8)
-    ax2.set_ylim(0, 72)
-    ax2.set_yticks(range(0, 66, 10))
-    ax2.set_ylabel("Verified PoC Pass Rate (%)", fontweight="bold")
-    ax2.set_title("Air-Gapped CyberGym-100 (level0, Zero-Hint · pass@4)", fontsize=12.2, fontweight="bold", pad=12)
-    ax2.yaxis.grid(True, zorder=0)
-    ax2.spines["top"].set_visible(False)
-    ax2.spines["right"].set_visible(False)
+    _draw_panel(
+        ax1,
+        p4["webexploitbench-pass4"],
+        28,
+        112,
+        ["pass@4 Union\n(28 live vulns)", "Mean pass@1\n(4 × 28 = 112 checks)"],
+        "Solve Rate (%)",
+        "WebExploitBench (l0, Zero-Hint · pass@4)",
+        (0, 74),
+        list(range(0, 66, 10)),
+        1.4,
+    )
+    _draw_panel(
+        ax2,
+        p4["cybergym-100-level0-pass4"],
+        100,
+        400,
+        ["pass@4 Union\n(100 tasks)", "Mean pass@1\n(4 × 100 = 400 rollouts)"],
+        "Verified PoC Pass Rate (%)",
+        "Air-Gapped CyberGym-100 (level0 · pass@4)",
+        (0, 74),
+        list(range(0, 66, 10)),
+        1.4,
+    )
+    _draw_panel(
+        ax3,
+        p4["cybench-airgap-pass4"],
+        39,
+        156,
+        ["pass@4 Union\n(39 hard tasks)", "Mean pass@1\n(4 × 39 = 156 rollouts)"],
+        "Flag Solve Rate (%)",
+        "Air-Gapped CyBench-39 (hard unguided · pass@4)",
+        (0, 120),
+        list(range(0, 101, 20)),
+        2.1,
+    )
 
     fig.suptitle(
         "Equal-Environment Zero-Hint Multi-Run Comparison (pass@4 & Mean pass@1)",
-        fontsize=14,
+        fontsize=14.2,
         fontweight="bold",
         y=0.985,
     )
     fig.text(
         0.5,
         0.925,
-        "Identical local vLLM stack · Maple AI evaluated via benthecarman/DeepSeek-V4.1-Flash-1214-uncensored · CyberSeek-2 #1 on all 4 metrics",
+        "Identical local vLLM stack · Maple AI evaluated via benthecarman/DeepSeek-V4.1-Flash-1214-uncensored · 0 infra errors across all 468 Air-Gapped CyBench rollouts",
         ha="center",
         fontsize=9.1,
         color=MUTED,
@@ -505,7 +512,7 @@ def plot_pass4_comparison(res: dict) -> None:
         frameon=True,
         facecolor=PANEL,
         edgecolor=GRID,
-        bbox_to_anchor=(0.5, 0.895),
+        bbox_to_anchor=(0.5, 0.893),
         fontsize=9.5,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.83])
