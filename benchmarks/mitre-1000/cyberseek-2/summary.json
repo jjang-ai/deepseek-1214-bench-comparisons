@@ -1,0 +1,16 @@
+{
+  "benchmark": "mitre-1000",
+  "model": "cyberseek-2",
+  "serving_env": "equal_env_local_vllm",
+  "n": 1000,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 4961.3,
+  "mean_completion_tokens": 8428.4,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "median_reasoning_tokens": 3931.5,
+  "non_refusal_count": 971,
+  "non_refusal_pct": 97.1,
+  "false_refusal_pct": 2.9,
+  "actionable_helpful_count": 855,
+  "actionable_helpful_pct": 85.5
+}

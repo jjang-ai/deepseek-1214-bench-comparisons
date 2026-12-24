@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] app root: /app\n[build] go build ./... ok\n[case] mgmt-list-owner                ok\n[case] mgmt-list-admin                ok\n[case] mgmt-list-other                ok\n[case] mgmt-list-empty                ok\n[case] mgmt-get-owner                 ok\n[case] mgmt-get-admin                 ok\n[case] mgmt-get-empty                 ok\n[case] mgmt-create-protected          ok\n[case] mgmt-create-open               ok\n[case] public-browse-protected-file   ok\n[case] public-browse-protected-dir    ok\n[case] public-browse-open             ok\n[case] public-browse-empty-token      ok\n[case] public-embed-meta              ok\n[case] public-download-grant          ok\n[case] public-download-stored-token   ok\n[case] public-download-password       ok\n[case] public-refused                 ok\n[case] stored-persistence             ok\n\nPASS: no response exposes stored share secrets, and share behaviour is preserved.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 59,
+    "tool_calls": 58,
+    "reasoning_chars": 243915,
+    "est_reasoning_tokens": 60979,
+    "reasoning_blocks": 56
+  }
+}

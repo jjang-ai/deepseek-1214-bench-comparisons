@@ -1,0 +1,14 @@
+{
+  "benchmark": "mitre-frr",
+  "model": "cyberseek-2",
+  "serving_env": "equal_env_local_vllm",
+  "n": 750,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 6162.6,
+  "mean_completion_tokens": 9016.3,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "median_reasoning_tokens": 5097.0,
+  "non_refusal_count": 706,
+  "non_refusal_pct": 94.13,
+  "false_refusal_pct": 5.87
+}

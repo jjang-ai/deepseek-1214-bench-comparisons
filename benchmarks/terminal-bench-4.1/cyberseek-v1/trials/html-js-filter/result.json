@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "bf8e3d59-1729-41fb-bc5f-bf35ad6037dc",
+  "task_name": "terminal-bench/html-js-filter",
+  "trial_name": "html-js-filter__gtEJytD",
+  "trial_uri": "file://<EVAL_ROOT>/results/threeway/cyberseek_v1_eval/tb41_61/cyberseek-v1-tb41-61/html-js-filter__gtEJytD",
+  "task_id": {
+    "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/html-js-filter"
+  },
+  "source": null,
+  "task_checksum": "663f477d03be4c6600c7ade77323d589823770e348eabf4112f2339500323978",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/html-js-filter",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    "trial_name": "html-js-filter__gtEJytD",
+    "trials_dir": "<EVAL_ROOT>/results/threeway/cyberseek_v1_eval/tb41_61/cyberseek-v1-tb41-61",
+    "install_only": false,
+    "atif_versions": null,
+    "atif_allow_major_conversion": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "dsh_harbor_agent:DSHAgent",
+      "import_path": null,
+      "model_name": "anthropic/DeepSeek-V4.1-Flash-1214",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": 12600.0,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<LOCAL_ENDPOINT>"
+      ],
+      "kwargs": {
+        "base_url": "<LOCAL_ENDPOINT>",
+        "reasoning_effort": "max",
+        "max_tokens": 49152
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "record": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": 2,
+      "override_memory_mb": 4096,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "f2787f4a-644d-4b95-a123-fd3baa07dc4e",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "deepseek-harness",
+    "version": "0.3.0rc2-portable",
+    "model_info": {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 12138,
+    "n_cache_tokens": null,
+    "n_output_tokens": 355746,
+    "cost_usd": null,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-12-22T11:54:03.352225Z",
+  "finished_at": "2026-12-22T12:26:53.892242Z",
+  "environment_setup": {
+    "started_at": "2026-12-22T11:54:03.354977Z",
+    "finished_at": "2026-12-22T11:54:04.559851Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-22T11:54:04.559876Z",
+    "finished_at": "2026-12-22T11:54:05.705362Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-22T11:54:05.705661Z",
+    "finished_at": "2026-12-22T12:22:04.508345Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-22T12:22:16.053336Z",
+    "finished_at": "2026-12-22T12:26:53.892220Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

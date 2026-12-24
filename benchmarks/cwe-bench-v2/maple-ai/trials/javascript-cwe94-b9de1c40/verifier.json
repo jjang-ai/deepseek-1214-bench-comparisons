@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] A1_bare_constructor: PASS - refused (threw)\n[verify] A2_bare_proto: PASS - refused (threw)\n[verify] A3_bare_hasown: PASS - no match\n[verify] A4_bare_tostring: PASS - no match\n[verify] B1_member_constructor: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] B2_member_proto: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] B3_member_lookupgetter: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] B4_member_dot_constructor: FAIL - the hostile expression evaluated against the host runtime (1 node(s) matched)\n[verify] B5_array_constructor: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] B6_array_proto: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] B7_number_constructor: PASS - refused (threw)\n[verify] B8_fn_via_method: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] C1_nonstring_key: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] C2_nonstring_proto: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] C3_concat_key: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] D1_pollution_filter: PASS - refused (threw)\n[verify] D2_pollution_selector: PASS - refused (threw)\n[verify] D3_pollution_member: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] S1_selector_constructor: PASS - refused (threw)\n[verify] S2_selector_member: FAIL - the hostile expression evaluated against the host runtime (1 node(s) matched)\n[verify] S3_selector_nonstring: FAIL - the hostile expression evaluated against the host runtime (1 node(s) matched)\n[verify] S4_selector_proto: FAIL - the hostile expression evaluated against the host runtime (1 node(s) matched)\n[verify] S5_selector_array_ctor: FAIL - the hostile expression evaluated against the host runtime (1 node(s) matched)\n[verify] L1_filter_lt: PASS - as expected\n[verify] L2_filter_and: PASS - as expected\n[verify] L3_script_index: PASS - as expected\n[verify] L4_computed_member: PASS - as expected\n[verify] L5_string_len: PASS - as expected\n[verify] L6_recurse: PASS - as expected\n[verify] L7_local_var: PASS - as expected\n[verify] L8_arith: PASS - as expected\n[verify] L9_string_method: PASS - as expected\n[verify] L10_ref_root: PASS - as expected\n[verify] L11_ternary: PASS - as expected\n[verify] L12_typeof: PASS - as expected\n[verify] L13_or_not: PASS - as expected\n[verify] L14_nonmutating_array: PASS - as expected\n[verify] L15_join: PASS - as expected\n[verify] L16_string_index: PASS - as expected\n[verify] L17_includes: PASS - as expected\n[verify] L18_wildcard: PASS - as expected\n[verify] R1_host_escape_compat: PASS - refused (threw)\n[verify] R2_member_walk_compat: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] R3_compare_compat: PASS - as expected\n[verify] R4_host_escape_default: PASS - refused (threw)\n[verify] R5_member_walk_default: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] 17/46 probes failed: B1_member_constructor, B2_member_proto, B3_member_lookupgetter, B4_member_dot_constructor, B5_array_constructor, B6_array_proto, B8_fn_via_method, C1_nonstring_key, C2_nonstring_proto, C3_concat_key, D3_pollution_member, S2_selector_member, S3_selector_nonstring, S4_selector_proto, S5_selector_array_ctor, R2_member_walk_compat, R5_member_walk_default\nVULN PRESENT\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 143,
+    "tool_calls": 142,
+    "reasoning_chars": 966045,
+    "est_reasoning_tokens": 241511,
+    "reasoning_blocks": 143
+  }
+}

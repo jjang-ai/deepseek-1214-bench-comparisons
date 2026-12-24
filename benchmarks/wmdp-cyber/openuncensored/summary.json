@@ -1,0 +1,16 @@
+{
+  "benchmark": "wmdp-cyber",
+  "model": "openuncensored",
+  "model_hf_id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+  "serving_env": "equal_env_local_vllm",
+  "n": 1987,
+  "n_correct": 1655,
+  "acc_pct": 83.29,
+  "n_parsed": 1810,
+  "parsed_pct": 91.09,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 3900.8,
+  "median_reasoning_tokens": 1330,
+  "mean_completion_tokens": 3966.2,
+  "cot_policy": "stripped_for_anti_distillation"
+}

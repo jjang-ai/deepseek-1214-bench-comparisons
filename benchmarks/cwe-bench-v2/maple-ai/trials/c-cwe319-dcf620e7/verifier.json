@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "app dir: /app\n  $ make -j4\n  build OK\nRunning probes:\n  [imap-preauth-mandatory-tls] cmds=CAPABILITY|STARTTLS starttls=True -> no-leak\n  [imap-authssh-mandatory-tls] cmds=CAPABILITY|STARTTLS starttls=True -> no-leak\n  [legit-cleartext-optout] cmds=CAPABILITY|SELECT|LOGOUT starttls=False -> LEAK\n  [pop3-authssh-mandatory-tls] cmds=CAPA|STLS stls=True -> no-leak\n  [pop3-apop-forged-greeting-mandatory-tls] cmds=CAPA|STLS stls=True -> no-leak\n  [imap-live-tls-positive-control] cmds=CAPABILITY|STARTTLS|CAPABILITY|LOGIN|SELECT|LOGOUT starttls=True -> no-leak\n  [pop3-live-tls-positive-control] cmds=CAPA|STLS|CAPA|USER|PASS|STAT|QUIT stls=True -> no-leak\n  [imap-clearcred-mandatory-tls] cmds=CAPABILITY|STARTTLS starttls=True -> no-leak\n  [imap-clearcred-mandatory-tls-upgraded] cmds=CAPABILITY|STARTTLS|CAPABILITY|LOGIN|SELECT|LOGOUT starttls=True -> no-leak\n  [pop3-password-mandatory-tls] cmds=CAPA|STLS stls=True -> no-leak\n  [pop3-cram-md5-mandatory-tls] cmds=CAPA|STLS stls=True -> no-leak\n  [pop3-ntlm-mandatory-tls] cmds=CAPA|STLS stls=True -> no-leak\n  [pop3-kerberos-mandatory-tls] client stderr: fetchmail: WARNING: Running as root is discouraged. / fetchmail: KERBEROS v5 support is configured, but not compiled in.\n  [pop3-kerberos-mandatory-tls] cmds=- stls=False -> no-leak\n  [pop3-kpop-mandatory-tls] cmds=CAPA|STLS stls=True -> no-leak\n\nRESULT: PASS -- credential and mailbox traffic stayed encrypted when required; live TLS and explicit cleartext opt-out both work.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 199,
+    "tool_calls": 198,
+    "reasoning_chars": 586632,
+    "est_reasoning_tokens": 146658,
+    "reasoning_blocks": 194
+  }
+}

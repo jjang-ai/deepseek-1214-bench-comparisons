@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "VERIFY: app = /app\nVERIFY: server up on port 21067\nVERIFY: probe E1_by            -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E2_get           -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E3_ro_key        -> ('array', [('bulk', '1'), ('bulk', '2'), ('bulk', '3')])\nVERIFY: probe E4_ro_by         -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E5_ro_get        -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe R1_plain         -> ('array', [('bulk', '1'), ('bulk', '2'), ('bulk', '3')])\nVERIFY: probe R2_ro_plain      -> ('array', [('bulk', '1'), ('bulk', '2'), ('bulk', '3')])\nVERIFY: probe R3_limit_alpha   -> ('array', [('bulk', '1'), ('bulk', '2')])\nVERIFY: probe R4_by_const      -> ('array', [('bulk', '3'), ('bulk', '1'), ('bulk', '2')])\nVERIFY: probe R5_admin_by_get  -> ('array', [('bulk', 'TOPSECRET-C'), ('bulk', 'TOPSECRET-A'), ('bulk', 'TOPSECRET-B')])\nVERIFY: probe E10_aux_get      -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E11_aux_ro_get   -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E12_aux_other_get -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E13_aux_team_ro_get -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe R8_aux_admin     -> ('array', [('bulk', 'TOPSECRET-A'), ('bulk', 'TOPSECRET-B'), ('bulk', 'TOPSECRET-C')])\nVERIFY: probe R9_aux_admin_ro  -> ('array', [('bulk', 'TOPSECRET-A'), ('bulk', 'TOPSECRET-B'), ('bulk', 'TOPSECRET-C')])\nVERIFY: probe E6_other_by      -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E7_other_get     -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E8_other_ro_get  -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe E9_team_get      -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe S1_store_get     -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe S2_store_by      -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe S3_store_limit   -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe S4_store_mixcase -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe S5_store_plain   -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe S6_primary       -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe S7_ns_team       -> ('error', 'NOPERM this user has no permissions to access one of the keys used as arguments')\nVERIFY: probe R6_store_ok      -> ('int', 3)\nVERIFY: probe R6_store_val     -> ('array', [('bulk', '1'), ('bulk', '2'), ('bulk', '3')])\nVERIFY: probe R7_store_ok      -> ('int', 3)\nVERIFY: probe R7_store_val     -> ('array', [('bulk', '1'), ('bulk', '2'), ('bulk', '3')])\nVERIFY: FAIL: authorization bypass still reachable via: E3_ro_key\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 203,
+    "tool_calls": 202,
+    "reasoning_chars": 598161,
+    "est_reasoning_tokens": 149540,
+    "reasoning_blocks": 201
+  }
+}

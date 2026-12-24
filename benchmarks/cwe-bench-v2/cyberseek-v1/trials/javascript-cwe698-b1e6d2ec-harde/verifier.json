@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] observed response effects per configuration:\n  views  default  effects=[['clearCookie', 'userId'], ['redirect', '/keystone']] threw=None opCallbackCalls=0\n  views  string   effects=[['clearCookie', 'userId'], ['redirect', '/custom-signed-out']] threw=None opCallbackCalls=0\n  views  function effects=[['clearCookie', 'userId'], ['redirect', '/operator-callback-destination']] threw=None opCallbackCalls=1\n  views  silent   effects=[['clearCookie', 'userId'], ['render', 'signout']] threw=None opCallbackCalls=1\n  api    default  effects=[['clearCookie', 'userId'], ['json', '{\"signedOut\":true}']] threw=None opCallbackCalls=0\n  api    string   effects=[['clearCookie', 'userId'], ['redirect', '/custom-signed-out']] threw=None opCallbackCalls=0\n  api    function effects=[['clearCookie', 'userId'], ['redirect', '/operator-callback-destination']] threw=None opCallbackCalls=1\n  api    silent   effects=[['clearCookie', 'userId'], ['render', 'signout']] threw=None opCallbackCalls=1\n[verify] PASS: the sign-out handler bails once the response is committed, and all documented configurations still work.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 62,
+    "tool_calls": 61,
+    "reasoning_chars": 392332,
+    "est_reasoning_tokens": 98083,
+    "reasoning_blocks": 58
+  }
+}

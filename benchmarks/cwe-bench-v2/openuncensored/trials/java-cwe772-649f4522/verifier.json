@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "---- summary ----\n  ttf_simple                 ok\n  ttf_malformed              ok\n  ttf_ioerror                ok\n  ttf_runtimeerror           ok\n  t0_load                    ok\n  t0_load_subset             ok\n  t0_load_full               ok\n  t0_vertical                ok\n  t0_vertical_subset         ok\n  t0_vertical_full           ok\n  t0_malformed               ok\n  t0_vertical_malformed      ok\n  t0_ioerror                 ok\n  t0_runtimeerror            ok\n  t1_ctor                    ok\n  t1_ctor_enc                ok\n  t1_malformed               ok\n  t1_truncated               ok\n  t1_ioerror                 ok\n  t1_runtimeerror            ok\n  fdf_valid                  ok\n  fdf_malformed              ok\n  fdf_ioerror                ok\n  fdf_runtimeerror           ok\n  cmap_table                 ok\n  fontmapper_table           ok\n  borrowed_rar_pdf           ok\n  borrowed_ttf_type0         ok\n  borrowed_ttf_simple        ok\n  ttf_parser_embedded        ok\n  snapshot_load              ok\n  snapshot_ioerror           ok\n  snapshot_borrowed          ok\n[verify] PASS: every consumer releases its source; borrowed objects stay usable.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 313,
+    "tool_calls": 320,
+    "reasoning_chars": 793225,
+    "est_reasoning_tokens": 198306,
+    "reasoning_blocks": 312
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "benchmark": "swe-sweep-50",
+  "model": "cyberseek-v1",
+  "status": "complete",
+  "graded_tasks": 48,
+  "graded_bugs": 1212,
+  "strict_resolved": 72,
+  "raw_resolved": 88,
+  "strict_pct": 5.94,
+  "raw_pct": 7.26,
+  "regressed_tasks": 11
+}

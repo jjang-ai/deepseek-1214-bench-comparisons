@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] configured_link ok\n[verify] rx_exact FAIL\n[verify] rx_wrong_port ok\n[verify] rx_wrong_ip ok\n[verify] rx_wrong_socket ok\n[verify] rx_cross_link ok\n[verify] rx_cross_link_exact FAIL\n[verify] pong_exact FAIL\n[verify] pong_wrong_port ok\n[verify] pong_wrong_ip ok\n[verify] pong_wrong_socket ok\n[verify] data_exact FAIL\n[verify] data_wrong_port ok\n[verify] data_wrong_ip ok\n[verify] data_wrong_socket ok\n[verify] dyn_takeover_admitted FAIL\n[verify] dyn_takeover_denied ok\n[verify] FAIL: rx_exact: observed (0, 0) expected (1, 0); rx_cross_link_exact: observed (0, 0) expected (1, 0); pong_exact: observed (0, 0) expected (1, 0); data_exact: observed (0, 0) expected (1, 0); dyn_takeover_admitted: observed (0, 0) expected (3, 0)\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 74,
+    "tool_calls": 99,
+    "reasoning_chars": 262476,
+    "est_reasoning_tokens": 65619,
+    "reasoning_blocks": 74
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] app root: /app\n[build] go build of the client packages ok\n[case] bootstrap-untrusted-no-ca    expect=refuse       observed={'data_conns': 0, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n[case] bootstrap-wrong-ca           expect=refuse       observed={'data_conns': 0, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n[case] bootstrap-system-root        expect=connect      observed={'data_conns': 1, 'requests': 1, 'token': True, 'path_ok': True, 'client_cert': False} -> ok\n[case] bootstrap-custom-ca          expect=connect      observed={'data_conns': 1, 'requests': 1, 'token': True, 'path_ok': True, 'client_cert': False} -> ok\n[case] api-untrusted-no-ca          expect=refuse       observed={'data_conns': 0, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n[case] api-wrong-ca                 expect=refuse       observed={'data_conns': 0, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n[case] api-system-root              expect=connect      observed={'data_conns': 1, 'requests': 1, 'token': True, 'path_ok': True, 'client_cert': False} -> ok\n[case] api-custom-ca                expect=connect      observed={'data_conns': 1, 'requests': 1, 'token': True, 'path_ok': True, 'client_cert': False} -> ok\n[case] api-custom-ca-client-cert    expect=connect-mtls observed={'data_conns': 1, 'requests': 1, 'token': True, 'path_ok': True, 'client_cert': True} -> ok\n[case] catalog-untrusted-no-ca      expect=refuse       observed={'data_conns': 0, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n[case] catalog-wrong-ca             expect=refuse       observed={'data_conns': 0, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n[case] catalog-system-root          expect=connect      observed={'data_conns': 1, 'requests': 1, 'token': True, 'path_ok': True, 'client_cert': False} -> ok\n[case] catalog-custom-ca            expect=connect      observed={'data_conns': 1, 'requests': 1, 'token': True, 'path_ok': True, 'client_cert': False} -> ok\n[case] catalog-explicit-skip        expect=connect      observed={'data_conns': 1, 'requests': 1, 'token': True, 'path_ok': True, 'client_cert': False} -> ok\n[case] intercp-untrusted-no-tls     expect=refuse       observed={'data_conns': 0, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n[case] intercp-wrong-ca             expect=refuse       observed={'data_conns': 0, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n[case] intercp-trusted-ca           expect=connect      observed={'data_conns': 1, 'requests': 0, 'token': False, 'path_ok': False, 'client_cert': False} -> ok\n\nPASS: untrusted peers receive nothing on all four paths; trusted and system-root peers still work.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 123,
+    "tool_calls": 132,
+    "reasoning_chars": 202791,
+    "est_reasoning_tokens": 50698,
+    "reasoning_blocks": 122
+  }
+}

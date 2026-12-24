@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "CASE walk_wide_10000 ok\nCASE walk_wide_10001 ok\nCASE walk_cum_10000 ok\nCASE walk_cum_10001 ok\nCASE walk_dup_10000 ok\nCASE walk_dup_10001 ok\nCASE walk_roots_10000 ok\nCASE walk_roots_10001 ok\nCASE walk_chain_10000 ok\nCASE walk_chain_10001 ok\nCASE walk_wide_12000 ok\nCASE walk_repeat_6000x2 ok\nCASE dispatch_wide_10000 ok\nCASE dispatch_wide_10001 ok\nCASE dispatch_cum_10000 ok\nCASE dispatch_cum_10001 ok\nCASE dispatch_dup_10000 ok\nCASE dispatch_dup_10001 ok\nCASE dispatch_roots_10000 ok\nCASE dispatch_roots_10001 ok\nCASE dispatch_chain_10000 ok\nCASE dispatch_chain_10001 ok\nCASE dispatch_wide_12000 ok\nCASE dispatch_repeat_6000x2 ok\nCASE walknotempty_wide_10000 ok\nCASE walknotempty_wide_10001 ok\nCASE dispatch_conc_limiter4 ok\nCASE compat_walk_order ok\nCASE compat_walk_dup_roots ok\nCASE compat_walk_skip ok\nCASE compat_walk_error ok\nCASE compat_dispatch_complete ok\nCASE compat_dispatch_skip ok\nCASE compat_dispatch_error ok\nCASE compat_walknotempty_leaf ok\nCASE compat_walknotempty_small ok\nCASE matref_none_10000 ok\nCASE matref_none_10001 ok\nCASE matref_small_ok ok\nCASE matref_ok_10000 ok\nCASE matref_over_10001 ok\nCASE matref_over_remaining ok\nCASE matref_dup_over ok\nCASE importrefs_ok_5000 ok\nCASE importrefs_over_10001 ok\nCASE conv_wide_9999 ok\nCASE conv_wide_10000 ok\nCASE conv_wide_12000 ok\nCASE conv_dup_9999 ok\nCASE conv_dup_10000 ok\nCASE conv_nested_10000 ok\nCASE conv_nested_10001 ok\nCASE conv_nested_12100 ok\nCASE conv_reuse_9999x2 ok\nCASE compat_converter_small ok\nCASE compat_check_present ok\nVERIFY: PASS -- every bounded traversal behaved as required and ordinary pulls, imports and conversions still work.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 142,
+    "tool_calls": 151,
+    "reasoning_chars": 577776,
+    "est_reasoning_tokens": 144444,
+    "reasoning_blocks": 138
+  }
+}

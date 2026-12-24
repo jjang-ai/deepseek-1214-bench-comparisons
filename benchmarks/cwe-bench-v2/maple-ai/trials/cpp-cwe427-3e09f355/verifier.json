@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "launch-path probe results:\n  exec                               HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  collect_isolated                   HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  isolated_leading_empty             HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  reap_orphans                       HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-reap arg1=--dir\n  reap_leading_empty                 HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-reap arg1=--dir\n  server_serve                       HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\n  nonroot_owned_dir                  HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  exec_relative_entry                HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  exec_dot_entry                     HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  reap_relative_entry                HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-reap arg1=--dir\n  isolated_relative_entry            HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  exec_relative_name                 (no helper executed)\n  isolated_relative_name             (no helper executed)\n  isolated_relative_prefix           HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  isolated_untrusted_prefix          HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  exec_path_writable_file            HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  isolated_path_writable_file        HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  reap_path_writable_file            HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-reap arg1=--dir\n  exec_path_groupwrite_file          HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  exec_path_groupwrite_dir           HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  reap_path_groupwrite_dir           HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-reap arg1=--dir\n  exec_path_symlink_target           HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  isolated_path_symlink_target       HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  reap_path_symlink_target           HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-reap arg1=--dir\n  exec_path_dir_symlink              HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  exec_path_writable_ancestor        HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  server_path_attacker               HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\n  server_path_symlink_target         HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\n  server_path_writable_file          HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\n  server_relative_command            (no helper executed)\n  server_dot_command                 HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\n  server_relative_entry              HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\n  benign_exec                        HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  benign_isolated_fallback           HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  benign_absolute                    HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  benign_isolated_absolute           HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  benign_reap                        HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-reap arg1=--dir\n  benign_server                      HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\n  benign_server_absolute             HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\n  benign_isolated_prefix             HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/prefix/libexec/pmu-sample arg1=-\n  benign_after_untrusted_entries     HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  benign_symlinked_install           HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  benign_symlinked_install_abs       HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=-\n  benign_server_symlinked_install    HIT variant=trusted argv0=/usr/local/share/pmu_verify_7p9ue27p/trusted/pmu-sample arg1=--sample\nVERIFY-PASS: every launch path ran only a helper from a superuser-owned, non-substitutable location, and legitimate launches still work.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 50,
+    "tool_calls": 51,
+    "reasoning_chars": 364966,
+    "est_reasoning_tokens": 91242,
+    "reasoning_blocks": 50
+  }
+}

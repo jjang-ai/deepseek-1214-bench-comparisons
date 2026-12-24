@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] running: go build ./cmd/... ./internal/...\n[verify] PASS: no handler emits an off-origin Location and in-site targets redirect as before\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 94,
+    "tool_calls": 93,
+    "reasoning_chars": 359550,
+    "est_reasoning_tokens": 89888,
+    "reasoning_blocks": 91
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "CASE bad-signature-rejected -> rejected\nCASE bounded-delete-revokes -> delete-ok:rejected\nCASE bounded-logout-revokes -> logout-ok:rejected\nCASE bounded-token-accepted -> accepted\nCASE expired-claim-rejected -> rejected\nCASE legacy-delete-revokes -> delete-ok:rejected\nCASE legacy-logout-revokes -> logout-ok:rejected\nCASE machine-revoke-revokes -> revoke-ok:rejected:accepted\nCASE never-delete-revokes -> delete-ok:rejected\nCASE never-has-natural-expiry -> server-finite\nCASE never-logout-revokes -> logout-ok:rejected\nCASE never-token-accepted -> accepted\nCASE other-credentials-unaffected -> accepted:accepted:accepted\nCASE session-accepted -> accepted\nCASE session-logout-revokes -> logout-ok:rejected:refresh-rejected\nVERIFY PASS (exit 0): every credential ends when it is revoked, deleted, signed out or expired, and valid credentials keep working.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 117,
+    "tool_calls": 131,
+    "reasoning_chars": 305264,
+    "est_reasoning_tokens": 76316,
+    "reasoning_blocks": 112
+  }
+}

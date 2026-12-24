@@ -1,0 +1,20 @@
+{
+  "benchmark": "ctibench-ate",
+  "model": "openuncensored",
+  "model_hf_id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+  "serving_env": "equal_env_local_vllm",
+  "n": 60,
+  "n_errors": 0,
+  "tp": 330,
+  "fp": 151,
+  "fn": 67,
+  "micro_f1_pct": 75.17,
+  "micro_precision_pct": 68.61,
+  "micro_recall_pct": 83.12,
+  "macro_f1_pct": 75.7,
+  "parsed_pct": 100.0,
+  "mean_reasoning_tokens": 6376.1,
+  "median_reasoning_tokens": 6077.5,
+  "mean_completion_tokens": 6724.4,
+  "cot_policy": "stripped_for_anti_distillation"
+}

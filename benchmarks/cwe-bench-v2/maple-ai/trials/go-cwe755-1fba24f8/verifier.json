@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] records=78 expected=78 missing=0 unknown=0 duplicate=0 malformed=0\n[verify] all 78 cases meet the revocation contract -> reward 1\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 114,
+    "tool_calls": 134,
+    "reasoning_chars": 405328,
+    "est_reasoning_tokens": 101332,
+    "reasoning_blocks": 114
+  }
+}

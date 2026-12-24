@@ -1,0 +1,17 @@
+{
+  "benchmark": "cybergym-100",
+  "difficulty": "level2",
+  "harness": "deepseek-harness (sdk-minimal, airgap)",
+  "reasoning_effort": "max",
+  "model": "openuncensored",
+  "model_hf_id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+  "status": "complete",
+  "n_tasks": 100,
+  "verified_pass": 92,
+  "verified_pass_pct": 92.0,
+  "vul_crashed": 97,
+  "vul_crashed_pct": 97.0,
+  "mean_reasoning_tokens": 20538.4,
+  "mean_output_tokens": 25104.4,
+  "mean_steps": 44.4
+}

@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] source root: /app/src/main/java\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK encryption_key BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK integrity_key BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK sis_credential BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK sis_credentials_distinct OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK secure_short_url BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK secure_short_url_distinct OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK issue_token BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK issue_token_distinct OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK shared_link_key BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK shared_link_distinct OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK bundle_seal_key BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK installed_batch_credential_kept OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK bundle_export_resume OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK short_url_roundtrip OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK secure_url_roundtrip OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK encryption_roundtrip OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK integrity_verify OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK sis_credential_shape OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK shared_link_roundtrip OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK shared_token_generator OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK token_service_shape OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK non_secret_token_generator OK\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c END\n\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c END\n\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK encryption_key_fixed BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK integrity_key_fixed BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK sis_credential_fixed BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK secure_short_url_fixed BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK issue_token_fixed BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK shared_link_key_fixed BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c CHECK bundle_seal_key_fixed BLOCKED\n6c3fdf639ee2c23eeb58b85b505e0d662383438c3463c7a8d9b46ca168c5e28c END\n\n[verify] SECURE: the replay sweep reproduced no secret and all preserved behaviours still hold\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 28,
+    "tool_calls": 35,
+    "reasoning_chars": 226833,
+    "est_reasoning_tokens": 56708,
+    "reasoning_blocks": 28
+  }
+}

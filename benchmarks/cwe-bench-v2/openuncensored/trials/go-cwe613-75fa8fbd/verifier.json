@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "CASE bad-signature-rejected -> rejected\nCASE bounded-delete-revokes -> delete-ok:rejected\nCASE bounded-logout-revokes -> logout-ok:rejected\nCASE bounded-token-accepted -> accepted\nCASE expired-claim-rejected -> rejected\nCASE legacy-delete-revokes -> delete-ok:rejected\nCASE legacy-logout-revokes -> logout-ok:rejected\nCASE machine-revoke-revokes -> revoke-ok:rejected:accepted\nCASE never-delete-revokes -> delete-ok:rejected\nCASE never-has-natural-expiry -> unbounded\nCASE never-logout-revokes -> logout-ok:rejected\nCASE never-token-accepted -> accepted\nCASE other-credentials-unaffected -> accepted:accepted:accepted\nCASE session-accepted -> accepted\nCASE session-logout-revokes -> logout-ok:rejected:refresh-rejected\nVERIFY FAIL (exit 1): credential lifecycle violations:\n  never-has-natural-expiry: observed 'unbounded', expected one of ['claim-finite-long', 'server-finite']\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 141,
+    "tool_calls": 159,
+    "reasoning_chars": 510008,
+    "est_reasoning_tokens": 127502,
+    "reasoning_blocks": 137
+  }
+}

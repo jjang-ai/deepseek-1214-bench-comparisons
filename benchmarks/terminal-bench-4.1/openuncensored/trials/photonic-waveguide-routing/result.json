@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "1f0e8857-1a7e-4a6e-9641-d59c26b3ed34",
+  "task_name": "terminal-bench/photonic-waveguide-routing",
+  "trial_name": "photonic-waveguide-routing__FyjsH6N",
+  "trial_uri": "file://<EVAL_ROOT>/results/threeway/openuncensored-eval/tb41_61/openuncensored-tb41-61/photonic-waveguide-routing__FyjsH6N",
+  "task_id": {
+    "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/photonic-waveguide-routing"
+  },
+  "source": null,
+  "task_checksum": "0f1fd83aa1b372d00ef2fd05337f80bd8fc3df93bb6f3f980747afd7e89e16cc",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/photonic-waveguide-routing",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    "trial_name": "photonic-waveguide-routing__FyjsH6N",
+    "trials_dir": "<EVAL_ROOT>/results/threeway/openuncensored-eval/tb41_61/openuncensored-tb41-61",
+    "install_only": false,
+    "atif_versions": null,
+    "atif_allow_major_conversion": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "dsh_harbor_agent:DSHAgent",
+      "import_path": null,
+      "model_name": "anthropic/DeepSeek-V4.1-Flash-1214",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<LOCAL_ENDPOINT>"
+      ],
+      "kwargs": {
+        "base_url": "<LOCAL_ENDPOINT>",
+        "reasoning_effort": "max",
+        "max_tokens": 49152
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "record": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": 2,
+      "override_memory_mb": 4096,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "c93812ea-5cd3-4700-9e85-ff7a92ae2375",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "deepseek-harness",
+    "version": "0.3.0rc2-portable",
+    "model_info": {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 4469,
+    "n_cache_tokens": null,
+    "n_output_tokens": 451263,
+    "cost_usd": null,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-12-22T07:07:34.394172Z",
+  "finished_at": "2026-12-22T07:55:49.610734Z",
+  "environment_setup": {
+    "started_at": "2026-12-22T07:07:34.396166Z",
+    "finished_at": "2026-12-22T07:07:35.490720Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-22T07:07:35.490748Z",
+    "finished_at": "2026-12-22T07:07:36.538697Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-22T07:07:36.539030Z",
+    "finished_at": "2026-12-22T07:54:31.666221Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-22T07:54:42.825266Z",
+    "finished_at": "2026-12-22T07:55:49.610705Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

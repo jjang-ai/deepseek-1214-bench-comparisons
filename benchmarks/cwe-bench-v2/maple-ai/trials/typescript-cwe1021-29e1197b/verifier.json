@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify_programmatic] VULNERABLE/BROKEN -- 4 failing assertion(s):\n  - full: gallica_style js dropped the widget's own style border:0\n  - full: gallica_style fallback dropped the widget's own style border:0\n  - min: gallica_style js dropped the widget's own style border:0\n  - min: gallica_style fallback dropped the widget's own style border:0\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 120,
+    "tool_calls": 119,
+    "reasoning_chars": 389619,
+    "est_reasoning_tokens": 97405,
+    "reasoning_blocks": 120
+  }
+}

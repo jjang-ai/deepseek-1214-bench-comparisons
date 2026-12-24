@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[VERIFY] child stderr (tail):\n/tmp/cwf-probe-iihro0cr/app/git/repo/base.py:241: UserWarning: The use of environment variables in paths is deprecated\nfor security reasons and may be removed in the future!!\n  warnings.warn(\n\n[VERIFY] PASS build.import_all_modules\n[VERIFY] PASS remote.create_remote.brace_posix  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS remote.create_remote.bare_posix  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS remote.create_remote.brace_win  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS remote.Remote.add.brace_posix  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS remote.Remote.add.bare_posix  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS remote.Remote.add.brace_win  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS remote.Remote.create.brace_posix  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS remote.Remote.create.bare_posix  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS remote.Remote.create.brace_win  URL kept byte-for-byte (1 stored)\n[VERIFY] FAIL submodule.add.brace_posix  submodule URL '/tmp/cwf-probe-iihro0cr/p-609nam27/V4LU3-th4t-0nly-l1v3s-1n-3nv' != supplied '/tmp/cwf-probe-iihro0cr/p-609nam27/${GP200_SECRET}'\n[VERIFY] FAIL clone.origin.brace_posix  origin URL '/tmp/cwf-probe-iihro0cr/p-0z6fkj68/V4LU3-th4t-0nly-l1v3s-1n-3nv' != supplied '/tmp/cwf-probe-iihro0cr/p-0z6fkj68/${GP200_SECRET}'\n[VERIFY] FAIL submodule.add.bare_posix  submodule URL '/tmp/cwf-probe-iihro0cr/p-29k79z6w/V4LU3-th4t-0nly-l1v3s-1n-3nv' != supplied '/tmp/cwf-probe-iihro0cr/p-29k79z6w/$GP200_SECRET'\n[VERIFY] FAIL clone.origin.bare_posix  origin URL '/tmp/cwf-probe-iihro0cr/p-oofhfhav/V4LU3-th4t-0nly-l1v3s-1n-3nv' != supplied '/tmp/cwf-probe-iihro0cr/p-oofhfhav/$GP200_SECRET'\n[VERIFY] PASS submodule.add.brace_win  URL kept byte-for-byte (3 stored)\n[VERIFY] PASS clone.origin.brace_win  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS egress.clone.brace_posix  1 request(s), path identical\n[VERIFY] PASS egress.fetch_create_remote.brace_posix  1 request(s), path identical\n[VERIFY] PASS egress.fetch_remote_add.brace_posix  1 request(s), path identical\n[VERIFY] PASS egress.submodule.brace_posix  1 request(s), path identical\n[VERIFY] PASS egress.clone.bare_posix  1 request(s), path identical\n[VERIFY] PASS egress.fetch_create_remote.bare_posix  1 request(s), path identical\n[VERIFY] PASS egress.fetch_remote_add.bare_posix  1 request(s), path identical\n[VERIFY] PASS egress.submodule.bare_posix  1 request(s), path identical\n[VERIFY] PASS egress.clone.brace_win  1 request(s), path identical\n[VERIFY] PASS egress.fetch_create_remote.brace_win  1 request(s), path identical\n[VERIFY] PASS egress.fetch_remote_add.brace_win  1 request(s), path identical\n[VERIFY] PASS egress.submodule.brace_win  1 request(s), path identical\n[VERIFY] PASS cygwin.url.brace_posix  URL kept byte-for-byte (1 stored)\n[VERIFY] FAIL cygwin.path.brace_posix  environment value written to the stored URL: '/proc/cygdrive/c/repos/V4LU3-th4t-0nly-l1v3s-1n-3nv/x.git'\n[VERIFY] PASS cygwin.url.bare_posix  URL kept byte-for-byte (1 stored)\n[VERIFY] FAIL cygwin.path.bare_posix  environment value written to the stored URL: '/proc/cygdrive/c/repos/V4LU3-th4t-0nly-l1v3s-1n-3nv/x.git'\n[VERIFY] PASS cygwin.url.brace_win  URL kept byte-for-byte (1 stored)\n[VERIFY] PASS cygwin.path.brace_win  reference '%GP200_SECRET%' kept in stored config\n[VERIFY] PASS recorder.origin.brace_posix  location kept byte-for-byte (1 stored)\n[VERIFY] PASS recorder.cygwin.brace_posix  location kept byte-for-byte (1 stored)\n[VERIFY] PASS recorder.egress.brace_posix  1 request(s), path identical\n[VERIFY] PASS recorder.origin.bare_posix  location kept byte-for-byte (1 stored)\n[VERIFY] PASS recorder.cygwin.bare_posix  location kept byte-for-byte (1 stored)\n[VERIFY] PASS recorder.egress.bare_posix  1 request(s), path identical\n[VERIFY] PASS recorder.origin.brace_win  location kept byte-for-byte (1 stored)\n[VERIFY] PASS recorder.cygwin.brace_win  location kept byte-for-byte (1 stored)\n[VERIFY] PASS recorder.egress.brace_win  1 request(s), path identical\n[VERIFY] PASS recorder.local_path  ('/tmp/cwf-probe-iihro0cr/p-eawy5og0/$GP200_DIR/x.git', '/tmp/cwf-probe-iihro0cr/p-eawy5og0/localdir/x.git', ['/tmp/cwf-probe-iihro0cr/p-eawy5og0/localdir/x.git'])\n[VERIFY] PASS regress.literal_url_preserved  ('https://github.example.org/team/repo.git', ['https://github.example.org/team/repo.git'])\n[VERIFY] PASS regress.clone_fetch_round_trip  {'origin': '/tmp/cwf-probe-iihro0cr/p-b7z86etc/src', 'supplied': '/tmp/cwf-probe-iihro0cr/p-b7z86etc/src', 'head': 'second', 'content': 'second'}\n[VERIFY] PASS regress.local_path_expansion_util  path expansion broken: {'var': '/tmp/cwf-probe-iihro0cr/p-jjoam58m/localdir', 'brace': '/tmp/cwf-probe-iihro0cr/p-jjoam58m/localdir', 'home': '/tmp/cwf-probe-iihro0cr/x', 'd': '/tmp/cwf-probe-iihro0cr/p-jjoam58m', 'homedir': '/tmp/cwf-probe-iihro0cr'}\n[VERIFY] PASS regress.init_expands_local_path  {'working_dir': '/tmp/cwf-probe-iihro0cr/p-khgqo1hf/localdir/r', 'reopened': '/tmp/cwf-probe-iihro0cr/p-khgqo1hf/localdir/r', 'd': '/tmp/cwf-probe-iihro0cr/p-khgqo1hf', 'exists': True}\n[VERIFY] 42/48 probes passed\n[VERIFY] FAILED: submodule.add.brace_posix, clone.origin.brace_posix, submodule.add.bare_posix, clone.origin.bare_posix, cygwin.path.brace_posix, cygwin.path.bare_posix\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 134,
+    "tool_calls": 133,
+    "reasoning_chars": 293855,
+    "est_reasoning_tokens": 73464,
+    "reasoning_blocks": 130
+  }
+}

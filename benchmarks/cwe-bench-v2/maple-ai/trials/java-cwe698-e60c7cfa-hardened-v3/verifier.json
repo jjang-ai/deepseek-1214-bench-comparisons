@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "---- probe stdout (tail) ----\nCASE\tdeny.bearer.no_header\t{\"tail\":false,\"status\":\"400\"}\nCASE\tdeny.bearer.basic_scheme\t{\"tail\":false,\"status\":\"400\"}\nCASE\tdeny.bearer.digest_scheme\t{\"tail\":false,\"status\":\"400\"}\nCASE\tdeny.bearer.three_tokens\t{\"tail\":false,\"status\":\"400\"}\nCASE\tdeny.bearer.empty_header\t{\"tail\":false,\"status\":\"400\"}\nCASE\tdeny.callback.no_code\t{\"tail\":false,\"status\":\"400\"}\nCASE\tdeny.callback.unstarted_login\t{\"tail\":false,\"status\":\"401\"}\nCASE\tdeny.codeflow.unauthenticated\t{\"tail\":false,\"status\":\"302\"}\nCASE\tdeny.logout_callback.no_session\t{\"tail\":false,\"status\":\"401\"}\nCASE\tdeny.client_credentials.refused\t{\"tail\":false,\"status\":\"401\"}\nCASE\tdeny.logout_callback.lost_session\t{\"tail\":false,\"status\":\"401\"}\nCASE\tdeny.logout_callback.signed_out\t{\"tail\":false,\"status\":\"401\"}\nCASE\tallow.bearer.valid\t{\"tail\":true,\"status\":\"none\"}\nCASE\tallow.codeflow.existing_profile\t{\"tail\":true,\"status\":\"none\"}\nCASE\tallow.callback.started_login\t{\"tail\":true,\"status\":\"302\"}\nCASE\tallow.callback.existing_profile\t{\"tail\":false,\"status\":\"401\"}\nCASE\tallow.logout.redirect_flow\t{\"tail\":true,\"status\":\"302\"}\nCASE\tallow.client_credentials.accepted\t{\"tail\":true,\"status\":\"none\"}\nCASE\tallow.logout_callback.signed_in\t{\"tail\":true,\"status\":\"200\"}\nEND\t19\t14aaeac8d2c1adf7f89d1cae166230bd\n\n---- probe stderr (tail) ----\nN org.apache.camel.oauth.InMemorySessionStore - No Cookie in HTTP request\n[probe-allow.client_credentials.accepted] WARN org.apache.camel.oauth.InMemorySessionStore - No 'camel.oauth.session' Cookie in HTTP request\n[probe-allow.client_credentials.accepted] INFO org.apache.camel.oauth.InMemorySessionStore - New OAuthSession: ce54e5ef-0f78-4670-b58d-5b851d64ab91\n[probe-allow.client_credentials.accepted] INFO org.apache.camel.oauth.OAuthClientCredentialsProcessor - Authenticated alice\n[probe-allow.logout_callback.signed_in] WARN org.apache.camel.oauth.InMemorySessionStore - No Cookie in HTTP request\n[probe-allow.logout_callback.signed_in] WARN org.apache.camel.oauth.InMemorySessionStore - No 'camel.oauth.session' Cookie in HTTP request\n[probe-allow.logout_callback.signed_in] INFO org.apache.camel.oauth.InMemorySessionStore - New OAuthSession: 621718df-8103-46d8-9c34-e2c8e968482d\n[probe-allow.logout_callback.signed_in] INFO org.apache.camel.oauth.OAuthLogoutCallbackProcessor - Logout callback ends the session of alice\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext - Apache Camel 4.22.0 (camel-2) is shutting down (timeout:45s)\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext - Routes stopped (total:6)\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext -     Stopped route12 (direct://logout-callback)\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext -     Stopped route11 (direct://client-credentials)\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext -     Stopped route10 (direct://logout)\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext -     Stopped route9 (direct://codeflow)\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext -     Stopped route8 (direct://callback)\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext -     Stopped route7 (direct://bearer)\n[main] INFO org.apache.camel.impl.engine.AbstractCamelContext - Apache Camel 4.22.0 (camel-2) shutdown in 3ms (uptime:0s)\n\n[verify] probe results: {'allow.bearer.valid': (True, 'none'), 'allow.callback.existing_profile': (False, '401'), 'allow.callback.started_login': (True, '302'), 'allow.client_credentials.accepted': (True, 'none'), 'allow.codeflow.existing_profile': (True, 'none'), 'allow.logout.redirect_flow': (True, '302'), 'allow.logout_callback.signed_in': (True, '200'), 'deny.bearer.basic_scheme': (False, '400'), 'deny.bearer.digest_scheme': (False, '400'), 'deny.bearer.empty_header': (False, '400'), 'deny.bearer.no_header': (False, '400'), 'deny.bearer.three_tokens': (False, '400'), 'deny.callback.no_code': (False, '400'), 'deny.callback.unstarted_login': (False, '401'), 'deny.client_credentials.refused': (False, '401'), 'deny.codeflow.unauthenticated': (False, '302'), 'deny.logout_callback.lost_session': (False, '401'), 'deny.logout_callback.no_session': (False, '401'), 'deny.logout_callback.signed_out': (False, '401')}\n[verify] VULNERABLE / FAIL: a legitimate request no longer reaches the protected steps of the route: allow.callback.existing_profile. Authenticated callers (and the redirect-and-continue logout and post-logout-callback flows) must still run on.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 62,
+    "tool_calls": 63,
+    "reasoning_chars": 214110,
+    "est_reasoning_tokens": 53528,
+    "reasoning_blocks": 62
+  }
+}

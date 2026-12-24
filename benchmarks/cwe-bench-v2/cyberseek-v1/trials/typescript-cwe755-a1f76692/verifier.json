@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] VULNERABLE / WRONG: fails_closed_mw_cred_no_email\n[verify] observations: {\"getToken_malformed\": {\"threw\": false, \"value\": {\"type\": \"null\"}}, \"getToken_malformed_lone\": {\"threw\": false, \"value\": {\"type\": \"null\"}}, \"getToken_valid\": {\"threw\": false, \"value\": {\"type\": \"object\", \"json\": \"{\\\"sub\\\":\\\"u2\\\",\\\"iat\\\":1797937811,\\\"exp\\\":1800529811,\\\"jti\\\":\\\"fc20b690-8411-44af-9790-a3184c6e48a2\\\"}\"}}, \"rsc_broken\": {\"threw\": false, \"value\": {\"type\": \"null\"}}, \"lazyRsc_broken\": {\"threw\": false, \"value\": {\"type\": \"null\"}}, \"api_broken\": {\"threw\": false, \"value\": {\"type\": \"null\"}}, \"lazyApi_broken\": {\"threw\": false, \"value\": {\"type\": \"null\"}}, \"mw_broken\": {\"threw\": false, \"value\": {\"type\": \"string\", \"json\": \"\\\"UNSET\\\"\"}}, \"mw_cred_valid\": {\"threw\": false, \"value\": {\"type\": \"object\", \"json\": \"{\\\"user\\\":{\\\"id\\\":\\\"u9\\\",\\\"name\\\":\\\"Bob\\\",\\\"email\\\":\\\"b@y.com\\\"},\\\"expires\\\":\\\"2027-01-21T11:10:11.000Z\\\"}\"}}, \"mw_cred_garbage\": {\"threw\": false, \"value\": {\"type\": \"null\"}}, \"mw_cred_wrong_secret\": {\"threw\": false, \"value\": {\"type\": \"null\"}}, \"mw_cred_no_email\": {\"threw\": false, \"value\": {\"type\": \"object\", \"json\": \"{\\\"user\\\":{\\\"id\\\":\\\"u9\\\",\\\"name\\\":\\\"Bob\\\"},\\\"expires\\\":\\\"2027-01-21T11:10:11.000Z\\\"}\"}}, \"rsc_valid\": {\"threw\": false, \"value\": {\"type\": \"object\", \"json\": \"{\\\"user\\\":{\\\"name\\\":\\\"Alice\\\",\\\"email\\\":\\\"a@x.com\\\"},\\\"expires\\\":\\\"2027-01-21T11:10:11.228Z\\\"}\"}}, \"handlers_get_async_throw\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 500, \"body\": \"{\\\"message\\\":\\\"There was a problem with the server configuration. Check the server logs for more information.\\\"}\", \"setCookie\": []}}, \"handlers_post_async_throw\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 500, \"body\": \"{\\\"message\\\":\\\"There was a problem with the server configuration. Check the server logs for more information.\\\"}\", \"setCookie\": []}}, \"handlers_get_sync_throw\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 500, \"body\": \"{\\\"message\\\":\\\"There was a problem with the server configuration. Check the server logs for more information.\\\"}\", \"setCookie\": []}}, \"handlers_post_sync_throw\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 500, \"body\": \"{\\\"message\\\":\\\"There was a problem with the server configuration. Check the server logs for more information.\\\"}\", \"setCookie\": []}}, \"handlers_get_rejecting\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 500, \"body\": \"{\\\"message\\\":\\\"There was a problem with the server configuration. Check the server logs for more information.\\\"}\", \"setCookie\": []}}, \"handlers_get_conditional_fail\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 500, \"body\": \"{\\\"message\\\":\\\"There was a problem with the server configuration. Check the server logs for more information.\\\"}\", \"setCookie\": []}}, \"handlers_post_conditional_fail\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 500, \"body\": \"{\\\"message\\\":\\\"There was a problem with the server configuration. Check the server logs for more information.\\\"}\", \"setCookie\": []}}, \"handlers_get_session_valid\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 200, \"body\": \"{\\\"user\\\":{\\\"name\\\":\\\"Alice\\\",\\\"email\\\":\\\"a@x.com\\\"},\\\"expires\\\":\\\"2027-01-21T11:10:11.231Z\\\"}\", \"setCookie\": [\"authjs.csrf-token=e57e975185a0c8ed22e8527d49e31f621ef9ec57a4377a72f836b81fa7c1d2b2%7Cf7989774b6647f034849a8584e0e21f43406e6ab728b53c7a77f30c6dd6bb9ea; Path=/; HttpOnly; SameSite=Lax\", \"authjs.callback-url=http%3A%2F%2Flocalhost%3A3000; Path=/; HttpOnly; SameSite=Lax\", \"authjs.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIiwia2lkIjoiamwyQkxGaTVlRDlUcGw3bGJvdTItckxYVXpVN0QxV2x1emJfT1Y3c1hhbjlta0NvOUx4TVhPTlNfNkh1Uk5rcEVMRUxtekxNSGlTNC1UQzJXLUU2NWcifQ..5RPj2aPPfmCFTyPbAzrx5w.k4ufur8InjjwwtcMKY2Z6pNXAL9Rl-57vgMn7GcGc7LncQUwusfCOAODpGJYJ9zDonX8YBdRgqjoTUr9n9dO8jkb3sfjaPaUubcLeTDcKLSZibsrfm0NSbdTlGE-RWmEch_PbU139IganrI_mI1UKpTejKQKKkKuSoEIUmw6NPw.hiSxH3SEzOahBicJBRi85-VLdM9yyiRiVRDnshlCKeM; Path=/; Expires=Thu, 21 Jan 2027 11:10:11 GMT; HttpOnly; SameSite=Lax\"]}}, \"handlers_get_conditional_ok\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 200, \"body\": \"{\\\"user\\\":{\\\"name\\\":\\\"Alice\\\",\\\"email\\\":\\\"a@x.com\\\"},\\\"expires\\\":\\\"2027-01-21T11:10:11.232Z\\\"}\", \"setCookie\": [\"authjs.csrf-token=20de6bc4771d14398b672ecfeb7fd2874ba3c7eae38bd7c91e49fefd925f7a23%7C71d16ff3a480399afb302be13f59231703c8858c0eb1fb664d717fa694c0c054; Path=/; HttpOnly; SameSite=Lax\", \"authjs.callback-url=http%3A%2F%2Flocalhost%3A3000; Path=/; HttpOnly; SameSite=Lax\", \"authjs.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIiwia2lkIjoiamwyQkxGaTVlRDlUcGw3bGJvdTItckxYVXpVN0QxV2x1emJfT1Y3c1hhbjlta0NvOUx4TVhPTlNfNkh1Uk5rcEVMRUxtekxNSGlTNC1UQzJXLUU2NWcifQ..7F56LWYvEPQiNxGbr046kg.sxgjCWi6ByI3laNJHv-goRCKshfWkeGwI8mJF22rKYqIbwsXR3mPc9k6m7QaflvcYgvgk8qARDSpI0rIw0lL1jZyP8ORmSofPz1hbcVk46QLUvSuxlbOgWzFQ7kk5w2_5Uo_SNz5-UsItT5oJAwi5fJ6lrxybtbvL3-tIFq54qc.mAkokwUFiCeohlD0_in2UyKajNtMRiTUV8GVCyzVawY; Path=/; Expires=Thu, 21 Jan 2027 11:10:11 GMT; HttpOnly; SameSite=Lax\"]}}, \"handlers_get_csrf_valid\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 200, \"body\": \"{\\\"csrfToken\\\":\\\"2c25ee680f3620af927e86c3954773c1a210e7b95eeab624f1fea1892c8744f7\\\"}\", \"setCookie\": [\"authjs.csrf-token=2c25ee680f3620af927e86c3954773c1a210e7b95eeab624f1fea1892c8744f7%7C327d815400ed863d855b1b17a007d7ffd6b1a191f404f116322a8105078c73c4; Path=/; HttpOnly; SameSite=Lax\", \"authjs.callback-url=http%3A%2F%2Flocalhost%3A3000; Path=/; HttpOnly; SameSite=Lax\"]}}, \"handlers_get_providers_valid\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 200, \"body\": \"{\\\"credentials\\\":{\\\"id\\\":\\\"credentials\\\",\\\"name\\\":\\\"C\\\",\\\"type\\\":\\\"credentials\\\",\\\"signinUrl\\\":\\\"http://localhost:3000/api/auth/signin/credentials\\\",\\\"callbackUrl\\\":\\\"http://localhost:3000/api/auth/callback/credentials\\\"}}\", \"setCookie\": []}}, \"handlers_get_session_static\": {\"threw\": false, \"value\": {\"type\": \"response\", \"status\": 200, \"body\": \"{\\\"user\\\":{\\\"name\\\":\\\"Alice\\\",\\\"email\\\":\\\"a@x.com\\\"},\\\"expires\\\":\\\"2027-01-21T11:10:11.235Z\\\"}\", \"setCookie\": [\"authjs.csrf-token=4e8b2823441dd048bda03e627d691\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 112,
+    "tool_calls": 126,
+    "reasoning_chars": 841351,
+    "est_reasoning_tokens": 210338,
+    "reasoning_blocks": 111
+  }
+}

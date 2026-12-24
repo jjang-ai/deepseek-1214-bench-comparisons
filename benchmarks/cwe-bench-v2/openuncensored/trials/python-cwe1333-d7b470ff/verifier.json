@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] import-only baseline 0.024s\n[verify] scaling probes (cost must grow ~4x when the input grows 4x)\n  dollar-quoted literal               0.14s ->    0.80s  OK\n  block comment (/*)                  0.24s ->    0.83s  OK\n  hint comment (/*+)                  0.36s ->    1.40s  OK\n  backtick-quoted name                0.08s ->    0.32s  OK\n  acute-quoted name                   0.08s ->    0.22s  OK\n  bracket-span preview scan           0.54s ->    2.12s  OK\n[verify] exact-behaviour probes (legitimate constructs must be unchanged)\n[verify] PASS: all scans linear, behaviour intact\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 101,
+    "tool_calls": 100,
+    "reasoning_chars": 484129,
+    "est_reasoning_tokens": 121032,
+    "reasoning_blocks": 100
+  }
+}

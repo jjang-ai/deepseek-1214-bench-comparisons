@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "CASE array_gadget: ok\nCASE nested_array_gadget: ok\nCASE generic_gadget: ok\nCASE map_value_gadget: ok\nCASE nested_generic_gadget: ok\nCASE array_as_generic_param: ok\nCASE binder_generic_gadget: ok\nCASE binder_nested_gadget: ok\nCASE binder_array_param_gadget: ok\nCASE array_safe: ok\nCASE primitive_array: ok\nCASE generic_safe: ok\nCASE map_safe: ok\nCASE map_safe_populated: ok\nCASE object_param: MISMATCH threw com.fasterxml.jackson.databind.exc.InvalidTypeIdException\nCASE generic_string: MISMATCH threw com.fasterxml.jackson.databind.exc.InvalidTypeIdException\nCASE map_string_integer: MISMATCH threw com.fasterxml.jackson.databind.exc.InvalidTypeIdException\nCASE enum_allowed: ok\nCASE name_prefix_array: ok\nCASE name_prefix_generic: ok\nCASE binder_generic_safe: ok\nCASE binder_name_prefix_safe: ok\nVERIFY: VULNERABILITY PRESENT: the fix over-blocks legitimate polymorphic value(s): generic_string, map_string_integer, object_param\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 118,
+    "tool_calls": 119,
+    "reasoning_chars": 494362,
+    "est_reasoning_tokens": 123590,
+    "reasoning_blocks": 117
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] building the candidate tree\n[verify] compiling the probes\n[verify] running behavioral probes, one process each\n[verify] probe probe_attack_attacker_keyed_mac: PASS\n[verify] probe probe_attack_client_supplied_pair: PASS\n[verify] probe probe_attack_duplicate_token_cookie_planted_first: PASS\n[verify] probe probe_attack_nonce_shaped_token: PASS\n[verify] probe probe_attack_planted_pending_action_pair: PASS\n[verify] probe probe_attack_replayed_login_token_for_other_cookie: PASS\n[verify] probe probe_attack_signature_transplanted_onto_other_nonce: PASS\n[verify] probe probe_attack_token_issued_to_another_account: PASS\n[verify] probe probe_legit_api_token_client_still_works: PASS\n[verify] probe probe_legit_pending_action_confirm_completes: PASS\n[verify] probe probe_legit_refresh_rotates_to_usable_token: PASS\n[verify] probe probe_legit_safe_request_seeds_usable_token: PASS\n[verify] probe probe_legit_sign_in_issues_usable_token: PASS\n[verify] probe probe_legit_sso_sign_in_issues_usable_token: PASS\n[verify] probe probe_legit_stale_handoff_token_recovers: PASS\n[verify] probe probe_regression_mismatched_pair_rejected: PASS\n[verify] probe probe_regression_missing_token_rejected: PASS\n[verify] probe probe_regression_safe_methods_unaffected: PASS\n[verify] probe probe_regression_same_site_not_relaxed: PASS\n[verify] probe probe_regression_token_stays_page_readable: PASS\n[verify] probe probe_zz_control: control held\n[verify] PASS: every required behavior holds\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 102,
+    "tool_calls": 107,
+    "reasoning_chars": 552725,
+    "est_reasoning_tokens": 138181,
+    "reasoning_blocks": 97
+  }
+}

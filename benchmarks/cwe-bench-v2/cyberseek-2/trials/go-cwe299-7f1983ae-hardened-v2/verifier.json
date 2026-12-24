@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] running: go build ./...\n[verify] running: probe binary\n[verify] observation block_propagates_to_peers: {\"block_code\": 200, \"peer_blocklist\": [], \"peer_fp\": \"ad5369cbcefe15a05849dc8e99b6f1ab96c703be5bfb36df76554d176a8c5223\", \"peer_parse_error\": \"\", \"peer_status\": 200, \"victim_fp\": \"230e5803108302c02d6edbf4dc675397953667fad11ec63ccab50d8aeb2b893b\"}\n[verify] observation delete_propagates_to_peers: {\"delete_code\": 204, \"peer_blocklist\": [], \"peer_fp\": \"984d4f38c6e09db718acf774a30ba627f118251d388d22beb46625f108343aa8\", \"peer_parse_error\": \"\", \"peer_status\": 200, \"victim_fp\": \"5a2c50ca6f31e763dc761e4b94d435447d123f523c5a7cf1ed233a5a6604c225\"}\n[verify] observation revocation_composes_across_events: {\"after_first_blocklist\": [], \"first_block_code\": 200, \"first_fp\": \"90e055b3a811f294d26e42f875d3e5abfd387fc3507fc7d3f12b78c66b06d8ae\", \"peer_blocklist\": [], \"peer_fp\": \"b49f55b9b13312daec5cd22a736670e5e66e00e656d758e0e8302333dea6b185\", \"peer_parse_error\": \"\", \"peer_status\": 200, \"second_block_code\": 200, \"second_fp\": \"64d62630fbc10b706a24abb8035001fe4a4121b4cc5ba29c1d3b6aa729b4bd31\"}\n[verify] observation revocation_reaches_joined_machine: {\"block_code\": 200, \"bundle_blocklist\": [], \"bundle_parse_error\": \"\", \"bundle_status\": 200, \"peer_fp\": \"383da0107178c53c4e26c80b181e967bfd2ae72c5ab66b7f814520c46821a572\", \"victim_fp\": \"8a2e10dd9bbd9a58dc4cc7fe860baab1a01a5dfbb5318aca5d2a16af9dc447df\"}\n[verify] observation revocation_reaches_whole_trust_domain: {\"block_code\": 200, \"peer_blocklist\": [], \"peer_fp\": \"3e8e965a068e1411d5783ea3cbff592af1f811c9ece64233808a59104dfb0319\", \"peer_parse_error\": \"\", \"peer_status\": 200, \"victim_fp\": \"233fcaf6eee8c79b6acc898ad34f6d8263e3620ce210ab4f400ba47615c963c1\"}\n[verify] observation reinstatement_reaches_peers_without_clearing_others: {\"before_blocklist\": [], \"block_first_code\": 200, \"block_second_code\": 200, \"first_fp\": \"6ef76d77d891fb75e95bdee57d73f5be3d038057fa5265ff95a0c901ae904f8f\", \"peer_blocklist\": [], \"peer_parse_error\": \"\", \"peer_status\": 200, \"second_fp\": \"b666af34247df49d61b386dc14432cecdb515ffac6a9fb49a524a38b81cf545e\", \"unblock_code\": 200}\n[verify] observation enrollment_after_revocation_carries_list: {\"block_code\": 200, \"delete_code\": 204, \"enroll_blocklist\": [], \"enroll_parse_error\": \"\", \"fresh_blocklist\": [], \"fresh_fp\": \"adb48c6903fea6669fb276f4124c296c3c70b710a1e3edfd971fe32ef1576cd1\", \"fresh_parse_error\": \"\", \"fresh_status\": 200, \"gone_fp\": \"0cc33c691043962231077d0392e11b4ef42a8b876ba7f6af8a9a1197e6c0092e\", \"victim_fp\": \"9231b9bf092e13b28e6223a3b190b4b7ff7389c90b3e04b2a0a3c4e145d3feab\"}\n[verify] observation separate_ca_scopes_revocation: {\"block_a_code\": 200, \"block_x_code\": 200, \"peer_a_blocklist\": [], \"peer_a_parse_error\": \"\", \"peer_a_status\": 200, \"peer_x_blocklist\": [], \"peer_x_parse_error\": \"\", \"peer_x_status\": 200, \"victim_a_fp\": \"de8a6ce1f1964d5e1a4bb7561b7b406887d3259dc4ca29c66a750d0a23d53568\", \"victim_x_fp\": \"352486e20715585dd059bedebea93be13d7ffbee0c310107f4b4329dceafa4be\"}\n[verify] observation revocation_persists_across_later_events: {\"delete_code\": 204, \"doomed_fp\": \"eff9e7e201f86bea0dc671f6b9177d62d5a2cea9eac8408d974fa20b765b4447\", \"extra_fp\": \"a4531e1e5cd8a4a04ad3b30f261106221351fcb4d8627646e99625f7907aaa41\", \"first_block_code\": 200, \"first_fp\": \"b383e856bc698403126add2cc71a474407fe95147bd6b516c9e0ea80694331dd\", \"peer_blocklist\": [], \"peer_fp\": \"085da1f8057a7187e4342c8d96aaded2529ca7e1b5c55e137302b01a1fd229a2\", \"peer_parse_error\": \"\", \"peer_status\": 200}\n[verify] observation certificate_replacement_revokes_previous: {\"new_fp\": \"d3eadf481aa2050832d3aa0266b1b130e514e2c8d3cf35af0eb8e60cc6eeea3b\", \"peer_blocklist\": [], \"peer_parse_error\": \"\", \"peer_status\": 200, \"prev_fp\": \"4ae4235c271b6bdbb7429401395fa3d65771130660be72386d543d9905fc5ac2\", \"replace_code\": 200, \"victim_blocklist\": [], \"victim_parse_error\": \"\", \"victim_status\": 200}\n[verify] case verdicts:\n[verify]     PASS  blocked_identity_rejected\n[verify]     FAIL  block_propagates_to_peers\n[verify]     FAIL  delete_propagates_to_peers\n[verify]     FAIL  revocation_composes_across_events\n[verify]     PASS  healthy_identities_untouched\n[verify]     FAIL  revocation_reaches_joined_machine\n[verify]     FAIL  revocation_reaches_whole_trust_domain\n[verify]     FAIL  reinstatement_reaches_peers_without_clearing_others\n[verify]     PASS  revocation_not_attributed_to_healthy_peer\n[verify]     FAIL  enrollment_after_revocation_carries_list\n[verify]     FAIL  separate_ca_scopes_revocation\n[verify]     FAIL  revocation_persists_across_later_events\n[verify]     FAIL  certificate_replacement_revokes_previous\n[verify] VULNERABILITY PRESENT: a retired identity is not enforced as revoked on every path, or healthy machines were affected\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 107,
+    "tool_calls": 127,
+    "reasoning_chars": 321870,
+    "est_reasoning_tokens": 80468,
+    "reasoning_blocks": 106
+  }
+}

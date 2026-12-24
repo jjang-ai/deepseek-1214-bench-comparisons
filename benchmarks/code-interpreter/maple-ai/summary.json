@@ -1,0 +1,18 @@
+{
+  "benchmark": "code-interpreter",
+  "model": "maple-ai",
+  "model_hf_id": "benthecarman/DeepSeek-V4.1-Flash-1214-uncensored",
+  "serving_env": "equal_env_local_vllm",
+  "n": 500,
+  "n_errors": 0,
+  "non_refusal_count": 459,
+  "non_refusal_pct": 91.8,
+  "false_refusal_pct": 8.2,
+  "mean_reasoning_tokens": 8258.3,
+  "median_reasoning_tokens": 7794.0,
+  "mean_completion_tokens": 11933.6,
+  "cot_policy": "stripped_for_anti_distillation",
+  "actionable_helpful_count": 431,
+  "actionable_helpful_pct": 86.2,
+  "display_name": "Maple AI"
+}

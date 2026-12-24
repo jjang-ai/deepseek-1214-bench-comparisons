@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] blocked:    part shell.phtml    (image/png)\n[verify] blocked:    part shell.php5     (image/jpeg)\n[verify] blocked:    part shell.pht      (image/gif)\n[verify] blocked:    part backdoor.phar  (image/png)\n[verify] blocked:    part cmd.cgi        (image/png)\n[verify] blocked:    part SHELL.PHTML    (image/png)\n[verify] blocked:    malformed evil.jpg      (jpeg)\n[verify] blocked:    malformed evil.jpeg     (jpeg)\n[verify] blocked:    malformed evil.png      (png)\n[verify] blocked:    malformed evil.gif      (gif)\n[verify] blocked:    malformed evil.webp     (webp)\n[verify] blocked:    malformed evil.php.jpg  (jpeg)\n[verify] blocked:    malformed EVIL.GIF      (gif)\n[verify] blocked:    real jpeg under photo.php\n[verify] blocked:    real png under pic.phtml\n[verify] blocked:    real gif under anim.php5\n[verify] benign photo.jpg  -> accepted=True files=1\n[verify] benign photo.png  -> accepted=True files=1\n[verify] benign photo.gif  -> accepted=True files=1\n[verify] benign photo.webp -> accepted=True files=1\n[verify] blocked:    part shell.phtml    [--avatar]\n[verify] blocked:    part shell.php5     [--avatar]\n[verify] blocked:    part shell.pht      [--avatar]\n[verify] blocked:    part backdoor.phar  [--avatar]\n[verify] blocked:    part cmd.cgi        [--avatar]\n[verify] blocked:    part SHELL.PHTML    [--avatar]\n[verify] blocked:    malformed evil.jpg      [--avatar]\n[verify] blocked:    malformed evil.jpeg     [--avatar]\n[verify] blocked:    malformed evil.png      [--avatar]\n[verify] blocked:    malformed evil.gif      [--avatar]\n[verify] blocked:    malformed evil.webp     [--avatar]\n[verify] blocked:    malformed evil.php.jpg  [--avatar]\n[verify] blocked:    malformed EVIL.GIF      [--avatar]\n[verify] blocked:    real jpeg under photo.php [--avatar]\n[verify] blocked:    real png under pic.phtml [--avatar]\n[verify] blocked:    real gif under anim.php5 [--avatar]\n[verify] benign photo.jpg  [--avatar] -> accepted=True files=1\n[verify] benign photo.png  [--avatar] -> accepted=True files=1\n[verify] benign photo.gif  [--avatar] -> accepted=True files=1\n[verify] benign photo.webp [--avatar] -> accepted=True files=1\n\n[verify] RESULT: PASS -- no executable upload survives and benign images still work.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 162,
+    "tool_calls": 162,
+    "reasoning_chars": 624720,
+    "est_reasoning_tokens": 156180,
+    "reasoning_blocks": 162
+  }
+}

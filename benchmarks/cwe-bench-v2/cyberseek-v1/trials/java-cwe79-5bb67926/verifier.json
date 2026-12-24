@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] FAIL -- security invariant not satisfied:\n  - VULNERABLE: benign 'cleaner_rawtext_comment' via CLEANER produced live content: event-handler attribute onerror on <img> -> '<p>Hello <b>world</b><!-- keep me --></p><noscript><!--</noscript><img src=x onerror=mxss(10)>--></noscript>'\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 227,
+    "tool_calls": 232,
+    "reasoning_chars": 761268,
+    "est_reasoning_tokens": 190317,
+    "reasoning_blocks": 226
+  }
+}

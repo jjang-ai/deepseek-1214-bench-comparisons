@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] records=24 expected=24 missing=0 unknown=0 duplicate=0 malformed=0\n[verify] all 24 cases meet the contract -> reward 1\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 85,
+    "tool_calls": 84,
+    "reasoning_chars": 233761,
+    "est_reasoning_tokens": 58440,
+    "reasoning_blocks": 82
+  }
+}

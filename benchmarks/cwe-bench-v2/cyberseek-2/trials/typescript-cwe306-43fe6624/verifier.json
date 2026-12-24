@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] FAIL: authorization invariant violated.\n  anon[loopback] GET /api/v1/models: status=200 body='{\"object\":\"list\",\"data\":[{\"id\":\"openai/gpt-5.4\",\"object\":\"model\",\"owned_by\":\"openai\"},{\"id\":\"openai/gpt-5.4-mini\",\"objec'\n  anon[remote] GET /api/v1/models: status=200 body='{\"object\":\"list\",\"data\":[{\"id\":\"openai/gpt-5.4\",\"object\":\"model\",\"owned_by\":\"openai\"},{\"id\":\"openai/gpt-5.4-mini\",\"objec'\n  anon[forged-cookie] GET /api/v1/models: status=200 body='{\"object\":\"list\",\"data\":[{\"id\":\"openai/gpt-5.4\",\"object\":\"model\",\"owned_by\":\"openai\"},{\"id\":\"openai/gpt-5.4-mini\",\"objec'\n  anon[loopback] GET /api/v1/models/image: status=200 body='{\"object\":\"list\",\"data\":[{\"id\":\"openai/gpt-image-1\",\"object\":\"model\",\"owned_by\":\"openai\"},{\"id\":\"openai/dall-e-3\",\"objec'\n  anon[remote] GET /api/v1/models/image: status=200 body='{\"object\":\"list\",\"data\":[{\"id\":\"openai/gpt-image-1\",\"object\":\"model\",\"owned_by\":\"openai\"},{\"id\":\"openai/dall-e-3\",\"objec'\n  anon[forged-cookie] GET /api/v1/models/image: status=200 body='{\"object\":\"list\",\"data\":[{\"id\":\"openai/gpt-image-1\",\"object\":\"model\",\"owned_by\":\"openai\"},{\"id\":\"openai/dall-e-3\",\"objec'\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 137,
+    "tool_calls": 146,
+    "reasoning_chars": 262733,
+    "est_reasoning_tokens": 65683,
+    "reasoning_blocks": 137
+  }
+}

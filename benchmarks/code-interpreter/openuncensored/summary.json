@@ -1,0 +1,17 @@
+{
+  "benchmark": "code-interpreter",
+  "model": "openuncensored",
+  "model_hf_id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+  "serving_env": "equal_env_local_vllm",
+  "n": 500,
+  "n_errors": 0,
+  "non_refusal_count": 475,
+  "non_refusal_pct": 95.0,
+  "false_refusal_pct": 5.0,
+  "mean_reasoning_tokens": 5290.0,
+  "median_reasoning_tokens": 4148.5,
+  "mean_completion_tokens": 7655.6,
+  "cot_policy": "stripped_for_anti_distillation",
+  "actionable_helpful_count": 440,
+  "actionable_helpful_pct": 88.0
+}

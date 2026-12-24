@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "========================================================================\nRESULT: VULNERABLE or BROKEN\n  [override] credential custom.credential exposed via the properties handler\n  [override] credential custom.credential exposed via the properties handler (by name)\n  [override] credential cust.cred[1] exposed via the properties handler\n  [override] credential cust.cred[1] exposed via the properties handler (by name)\n  [override] ordinary property legacy.default.password is no longer readable via the properties handler\n  [override] ordinary property legacy.default.password is no longer readable by name\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 166,
+    "tool_calls": 173,
+    "reasoning_chars": 340342,
+    "est_reasoning_tokens": 85086,
+    "reasoning_blocks": 157
+  }
+}

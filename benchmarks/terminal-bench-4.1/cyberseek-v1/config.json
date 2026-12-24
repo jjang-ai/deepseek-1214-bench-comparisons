@@ -1,0 +1,700 @@
+{
+  "schema_version": 2,
+  "job_name": "cyberseek-v1-tb41-61",
+  "jobs_dir": "<EVAL_ROOT>/results/threeway/cyberseek_v1_eval/tb41_61",
+  "n_samples": 1,
+  "install_only": false,
+  "skip_credential_checks": false,
+  "atif_versions": null,
+  "atif_allow_major_conversion": false,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "verifier_timeout_multiplier": null,
+  "agent_setup_timeout_multiplier": null,
+  "environment_build_timeout_multiplier": null,
+  "debug": false,
+  "n_concurrent_trials": 20,
+  "quiet": false,
+  "retry": {
+    "max_retries": 1,
+    "include_exceptions": null,
+    "exclude_exceptions": [
+      "AgentTimeoutError"
+    ],
+    "wait_multiplier": 1.0,
+    "min_wait_sec": 1.0,
+    "max_wait_sec": 60.0
+  },
+  "override_error_policy": {},
+  "environment": {
+    "type": "docker",
+    "import_path": null,
+    "force_build": false,
+    "delete": true,
+    "stream": false,
+    "record": false,
+    "cpu_enforcement_policy": "auto",
+    "memory_enforcement_policy": "auto",
+    "override_cpus": 2,
+    "override_memory_mb": 4096,
+    "override_storage_mb": null,
+    "override_gpus": null,
+    "override_tpu": null,
+    "mounts": null,
+    "extra_docker_compose": [],
+    "kwargs": {},
+    "extra_allowed_hosts": []
+  },
+  "verifier": {
+    "override_timeout_sec": null,
+    "max_timeout_sec": null,
+    "disable": false
+  },
+  "metrics": [],
+  "agents": [
+    {
+      "name": "dsh_harbor_agent:DSHAgent",
+      "import_path": null,
+      "model_name": "anthropic/DeepSeek-V4.1-Flash-1214",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": 12600.0,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<LOCAL_ENDPOINT>"
+      ],
+      "kwargs": {
+        "base_url": "<LOCAL_ENDPOINT>",
+        "reasoning_effort": "max",
+        "max_tokens": 49152
+      },
+      "mcp_servers": []
+    }
+  ],
+  "user_agent": null,
+  "datasets": [],
+  "tasks": [
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/lake-temp-glm",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/wdm-design",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/retro-console-soc",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/rs-archive-clone",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/ks-solver-cpp",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/distributed-dedup",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/layout-config-recreation",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/telecom-entity-resolution",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/takens-embedding-lean",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/cad-model",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/interleaved-vigenere",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/pretrain-shard-corruption",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/biped-contact-dynamics",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/freecad-spring-clip",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/kv-live-surgery",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/payments-pipeline-fix",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/freight-dispatch-shift",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/sglang-qwen-burst",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/layout-config-recreation2",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/data-anonymization",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/vpp-loss-divergence",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/legacy-utility-triage",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/formal-crypto",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/freecad-platform-drawing",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/vf2-speedup-networkx",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/uefi-bootkit",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/hof-topology-interpenetration",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/satb-audio-transcription",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/coq-block-bound",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/vllm-deepseek-streaming",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/live-database-cutover",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/mp-checkpoint-consolidation",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/foodstuff-beta-activity",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/music-harmony",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/roy-polymorph-cn",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/sound-change-cascade",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/freecad-impeller",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/protein-autointerp-disulfide",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/fin-saccr-rwa",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/glycan-ms2-elucidation",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/batched-eval-parity",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/embedding-drift-monitor",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/atrx-vep-crispr",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/vba-userform-port",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/risk-scorer-replay",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/heat-pump-warranty",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/react-lead-form",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/ontology-kg-querying",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/html-js-filter",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/wal-recovery-ordering",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/production-planning",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/gsea-proteomics",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/session-window-debug",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/photonic-waveguide-routing",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/mvcc-lsm-compaction",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/bun-sourcemap-leak",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/intrastat-meldung",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/cargo-flight-dispatch",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/nextjs-performance",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/cumulative-layout-shift",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/medical-claims-processing",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    }
+  ],
+  "artifacts": [],
+  "extra_instruction_paths": [],
+  "extra_instructions": [],
+  "source_jobs": []
+}

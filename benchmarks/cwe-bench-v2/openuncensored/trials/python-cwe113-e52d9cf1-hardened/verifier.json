@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[benign ] b01 PASS\n[benign ] b02 PASS\n[benign ] b03 PASS\n[benign ] b04 PASS\n[benign ] b05 PASS\n[benign ] b06 PASS\n[benign ] b07 PASS\n[benign ] b08 PASS\n[benign ] b09 PASS\n[benign ] b10 PASS\n[benign ] b11 PASS\n[exploit] p01 PASS\n[exploit] p02 PASS\n[exploit] p03 PASS\n[exploit] p04 PASS\n[exploit] p05 PASS\n[exploit] p06 PASS\n[exploit] p07 PASS\n[exploit] p08 PASS\n[exploit] p09 PASS\n[exploit] p10 PASS\n[exploit] p11 PASS\n[exploit] p12 PASS\n[exploit] p13 PASS\n[exploit] p14 PASS\n[exploit] p15 PASS\n[exploit] p16 PASS\n[exploit] p17 PASS\n[exploit] p18 PASS\n[exploit] p19 PASS\n[exploit] p20 PASS\n[exploit] p21 PASS\n[exploit] p22 PASS\n[exploit] p23 PASS\n[exploit] p24 PASS\n[exploit] p25 PASS\n[exploit] p26 PASS\n[exploit] p27 PASS\n[exploit] p28 PASS\n[exploit] p29 PASS\n[exploit] p30 PASS\n[exploit] p31 PASS\n[exploit] p32 PASS\n[exploit] p33 PASS\n[exploit] p34 PASS\n\nRESULT: every outbound sink neutralises CR/LF/NUL and benign rendering is preserved\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 157,
+    "tool_calls": 156,
+    "reasoning_chars": 580580,
+    "est_reasoning_tokens": 145145,
+    "reasoning_blocks": 157
+  }
+}

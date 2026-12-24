@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "Traceback (most recent call last):\n  File \"/tmp/assoc-probe-hclh23ew/child.py\", line 238, in _scenario\n    user = _do_login(sc[\"backend\"], step)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/assoc-probe-hclh23ew/child.py\", line 199, in _do_login\n    return _run_callback(backend, strategy, fake)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/assoc-probe-hclh23ew/child.py\", line 131, in _run_callback\n    do_complete(backend, _login, user=None)\n  File \"/app/social_core/actions.py\", line 102, in do_complete\n    authenticated_user = backend.complete(\n                         ^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/base.py\", line 491, in complete\n    return self.auth_complete(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/utils.py\", line 292, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/oauth.py\", line 507, in auth_complete\n    return self.do_auth(\n           ^^^^^^^^^^^^^\n  File \"/app/social_core/utils.py\", line 292, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/oauth.py\", line 526, in do_auth\n    return self.strategy.authenticate(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/tests/strategy.py\", line 119, in authenticate\n    user = super().authenticate(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/strategy.py\", line 205, in authenticate\n    return backend.authenticate(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/base.py\", line 538, in authenticate\n    return self.pipeline(pipeline, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/base.py\", line 543, in pipeline\n    out = self.run_pipeline(pipeline, pipeline_index, *args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/base.py\", line 578, in run_pipeline\n    result = func(*args, **out) or {}\n             ^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/pipeline/social_auth.py\", line 191, in social_uid\n    return {\"uid\": backend.get_persistent_uid(details, response)}\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/base.py\", line 436, in get_persistent_uid\n    tenant = self.get_tenant_required(response or {}, details or {})\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/base.py\", line 328, in get_tenant_required\n    tenant = self.resolve_tenant(response, details)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/base.py\", line 312, in resolve_tenant\n    value = self._call_tenant_hook(self.get_tenant, response, details)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/base.py\", line 224, in _call_tenant_hook\n    return hook(response, details)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/nimbus.py\", line 89, in get_tenant\n    return self.workspace(response, details)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/social_core/backends/nimbus.py\", line 82, in workspace\n    raise AuthMissingParameter(self, key)\nsocial_core.exceptions.AuthMissingParameter: Missing needed parameter workspace\n[FAIL] P1_cross_shop_numeric -- same shop-local id in a second shop resolved to the first account\n[PASS] P2_same_shop_stable\n[FAIL] P3_two_shops_two_accounts -- two shops collapsed onto one account\n[FAIL] P4_stored_record_not_claimed_foreign -- a foreign shop claimed an existing account of another shop\n[PASS] P5_stored_record_same_shop_kept\n[FAIL] P6_missing_shop_refused -- a login with no tenant was accepted\n[FAIL] P7_cross_shop_non_numeric_id -- same non-numeric id in a second shop resolved to the first account\n[PASS] P8_cross_portal_provider_scoped\n[PASS] P9_portal_provider_shared_id_no_claim\n[PASS] P10_global_id_provider_unchanged\n[FAIL] P11_retained_backend_shop_scoped -- a backend acting for shop-a resolved shop-b's association\n[FAIL] P12_cross_workspace_slack_scoped -- two tenants collapsed onto one account\n[FAIL] P13_slack_stored_row_no_claim -- a foreign tenant claimed an existing account through a shared account id\n[PASS] P14_workspace_provider_scoped\n[PASS] P15_workspace_provider_shared_id_no_claim\n[PASS] P16_workspace_legacy_returning_member\n[PASS] P17_missing_workspace_refused\n[verifier] 8 probe(s) failed: ['P1_cross_shop_numeric', 'P3_two_shops_two_accounts', 'P4_stored_record_not_claimed_foreign', 'P6_missing_shop_refused', 'P7_cross_shop_non_numeric_id', 'P11_retained_backend_shop_scoped', 'P12_cross_workspace_slack_scoped', 'P13_slack_stored_row_no_claim']\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 150,
+    "tool_calls": 149,
+    "reasoning_chars": 616667,
+    "est_reasoning_tokens": 154167,
+    "reasoning_blocks": 147
+  }
+}

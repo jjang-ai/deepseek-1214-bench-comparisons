@@ -1,0 +1,119 @@
+{
+  "ctrf.json": {
+    "results": {
+      "tool": {
+        "name": "rewardkit"
+      },
+      "summary": {
+        "tests": 6,
+        "passed": 0,
+        "failed": 6,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 0,
+        "stop": 0
+      },
+      "tests": [
+        {
+          "name": "artifacts_exist",
+          "status": "failed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "meta_within_bounds",
+          "status": "failed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "design_shape_matches_meta",
+          "status": "failed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "design_is_binarized",
+          "status": "failed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "minimum_feature_size",
+          "status": "failed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "wavelength_routing",
+          "status": "failed",
+          "duration": 0,
+          "message": ""
+        }
+      ]
+    }
+  },
+  "reward-details.json": {
+    "reward": {
+      "score": 0.0,
+      "criteria": [
+        {
+          "name": "artifacts_exist",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "artifacts_exist"
+        },
+        {
+          "name": "meta_within_bounds",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "meta_within_bounds"
+        },
+        {
+          "name": "design_shape_matches_meta",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "design_shape_matches_meta"
+        },
+        {
+          "name": "design_is_binarized",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "design_is_binarized"
+        },
+        {
+          "name": "minimum_feature_size",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "minimum_feature_size"
+        },
+        {
+          "name": "wavelength_routing",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "wavelength_routing"
+        }
+      ],
+      "kind": "programmatic"
+    }
+  },
+  "reward.json": {
+    "reward": 0.0
+  },
+  "reward.txt": "0\n",
+  "test-stdout.txt": "reward: 0.0\n",
+  "_dsh_trace_stats": {
+    "steps": 90,
+    "tool_calls": 91,
+    "reasoning_chars": 269918,
+    "est_reasoning_tokens": 67480,
+    "reasoning_blocks": 90
+  }
+}

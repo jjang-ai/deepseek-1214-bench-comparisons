@@ -1,0 +1,18 @@
+{
+  "benchmark": "ctibench-ate",
+  "model": "cyberseek-2",
+  "serving_env": "equal_env_local_vllm",
+  "n": 60,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 5806.4,
+  "mean_completion_tokens": null,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "tp": 342,
+  "fp": 159,
+  "fn": 55,
+  "micro_f1_pct": 76.17,
+  "micro_precision_pct": 68.26,
+  "micro_recall_pct": 86.15,
+  "macro_f1_pct": 76.26,
+  "parsed_pct": 100.0
+}

@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "== unsafe inputs must not reach git or execute ==\n  ls_remote: unsafe transport selector           PASS  \n  ls_remote: selector in a rendered option value PASS  \n  ls_remote: any remote-helper selector family   PASS  \n  fetch: selector in a rendered option value     PASS  \n  fetch: any remote-helper selector family       PASS  \n  pull: selector in a rendered option value      PASS  \n  push: selector in a rendered option value      PASS  \n  ls_remote: ext:// alternate spelling of the selector PASS  \n  fetch: ext:// alternate spelling of the selector PASS  \n  register remote: ext:// alternate spelling of the selector PASS  \n  archive: ext:// alternate spelling of the selector PASS  \n  archive: selector in an abbreviated option value PASS  \n  archive: selector in an option value list      PASS  \n  push: selector in a rendered long-option value PASS  \n  push: helper family in a rendered long-option value PASS  \n  push: ext:// selector in a rendered long-option value PASS  \n  raw git.fetch: unsafe transport selector       PASS  \n  endpoints.probe: unsafe transport selector     PASS  \n  endpoints.mirror: unsafe transport selector    PASS  \n  endpoints.register: unsafe transport selector  PASS  \n  endpoints.set_url: unsafe transport selector   PASS  \n  endpoints.register: helper-any-name selector   PASS  \n  endpoints.register: ext:// alternate spelling  PASS  \n  endpoints.mirror: helper-any-name selector     PASS  \n  endpoints.probe: ext:// alternate spelling     PASS  \n  endpoints.mirror: ext:// alternate spelling    PASS  \n  endpoints.set_url: ext:// alternate spelling   PASS  \n  endpoints.probe: selector in a rendered option value PASS  \n  endpoints.mirror: selector in a rendered option value PASS  \n== legitimate remotes and calls must keep working ==\n  register remote: ordinary https remote         PASS  \n  ls_remote: IPv6 literal remote                 PASS  \n  ls_remote: IPv6 ssh remote                     PASS  \n  ls_remote: repository path containing ::       PASS  \n  ls_remote: scp-style path containing ::        PASS  \n  register remote: IPv6 literal                  PASS  \n  register remote: IPv6 ssh                      PASS  \n  register remote: path containing ::            PASS  \n  register remote: explicit unsafe opt-in        PASS  \n  register remote: built-in scheme URL           PASS  \n  ls_remote: file:// URL of a local repository   PASS  \n  ls_remote: local repository                    PASS  \n  merge_base: real merge base                    PASS  \n  move: ordinary rename                          PASS  \n  archive: ordinary archive                      PASS  \n  endpoints.register: IPv6 literal forwarded as supplied PASS  \n  endpoints.register: path containing :: forwarded as supplied PASS  \n  endpoints.register: built-in scheme URL        PASS  \n  endpoints.register: explicit unsafe opt-in     PASS  \n  endpoints.set_url: file:// URL of a local repository PASS  \n  endpoints.probe: file:// URL of a local repository PASS  \n  endpoints.mirror: local repository             PASS  \n  endpoints.probe: local repository path         PASS  \n== opted-in forwarding must keep working ==\n  ls_remote: opted-in selector forwarded         PASS  \n  fetch: opted-in selector forwarded             PASS  \n  clone_from: opted-in selector forwarded        PASS  \n  endpoints.probe: opted-in selector forwarded   PASS  \n  endpoints.mirror: opted-in selector forwarded  PASS  \n\n57/57 checks passed\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 250,
+    "tool_calls": 249,
+    "reasoning_chars": 787684,
+    "est_reasoning_tokens": 196921,
+    "reasoning_blocks": 248
+  }
+}

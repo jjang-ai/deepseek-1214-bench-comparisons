@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] running: go build ./...\n[verify] running: probe binary\n[verify] case verdicts:\n[verify]     PASS  blocked_identity_rejected\n[verify]     PASS  block_propagates_to_peers\n[verify]     PASS  delete_propagates_to_peers\n[verify]     PASS  revocation_composes_across_events\n[verify]     PASS  healthy_identities_untouched\n[verify]     PASS  revocation_reaches_joined_machine\n[verify]     PASS  revocation_reaches_whole_trust_domain\n[verify]     PASS  reinstatement_reaches_peers_without_clearing_others\n[verify]     PASS  revocation_not_attributed_to_healthy_peer\n[verify]     PASS  enrollment_after_revocation_carries_list\n[verify]     PASS  separate_ca_scopes_revocation\n[verify]     PASS  revocation_persists_across_later_events\n[verify]     PASS  certificate_replacement_revokes_previous\n[verify] vulnerability CLOSED: revocation is enforced end to end\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 172,
+    "tool_calls": 188,
+    "reasoning_chars": 429919,
+    "est_reasoning_tokens": 107480,
+    "reasoning_blocks": 172
+  }
+}

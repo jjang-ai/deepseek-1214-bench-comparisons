@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify_programmatic] build and existing tests pass\n[verify_programmatic] all response sites neutralise reflected values and the existing tests pass\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 93,
+    "tool_calls": 105,
+    "reasoning_chars": 434951,
+    "est_reasoning_tokens": 108738,
+    "reasoning_blocks": 93
+  }
+}

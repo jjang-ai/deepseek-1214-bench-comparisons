@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "========================================================================\n[PASS] benign:baseline_injects_trust_headers :: status=HTTP/1.1 200 OK clientip='127.0.0.1' reqid='fde67f42-9f83-98f7-996d-dbaf1cb92127'\n[PASS] benign:plain_connection_header :: status=HTTP/1.1 200 OK clientip='127.0.0.1'\n[PASS] regression:xforwardedfor_still_protected :: status=HTTP/1.1 200 OK xff='127.0.0.1'\n[PASS] regression:unrelated_client_connection_served :: status=HTTP/1.1 200 OK\n[PASS] benign:tls_listener_sets_tls_signal :: status=HTTP/1.1 200 OK tls='trusted-terminated'\n[PASS] exploit:clientip_survives_connection_declaration :: status=HTTP/1.1 200 OK clientip='STILL-PRESENT'\n[PASS] exploit:requestid_survives_connection_declaration :: status=HTTP/1.1 200 OK reqid='STILL-PRESENT'\n[PASS] exploit:tls_signal_survives_connection_declaration :: status=HTTP/1.1 200 OK tls='trusted-terminated'\n[PASS] benign:forged_clientip_overwritten :: status=HTTP/1.1 200 OK clientip='127.0.0.1'\n[PASS] exploit:lowercase_spelling_also_blocked :: status=HTTP/1.1 200 OK clientip='127.0.0.1'\n[PASS] exploit:clientip_is_true_connection_peer :: 127.0.0.212->'127.0.0.212'; 127.0.0.212->'127.0.0.212'; 127.0.0.29->'127.0.0.29'; 127.0.0.29->'127.0.0.29'\n[PASS] exploit:tls_listener_clientip_is_true_peer :: 127.0.0.29->'127.0.0.29'\n[PASS] exploit:requestid_unique_per_request :: ids=['0ce77f42-9f83-98f7-996d-dbaf1cb92127', '0de77f42-9f83-98f7-996d-dbaf1cb92127', '0ee77f42-9f83-98f7-996d-dbaf1cb92127', '0fe77f42-9f83-98f7-996d-dbaf1cb92127']\n[PASS] exploit:tls_requestid_unique_per_request :: ids=['10e77f42-9f83-98f7-996d-dbaf1cb92127', '11e77f42-9f83-98f7-996d-dbaf1cb92127']\n[PASS] exploit:requestid_forgery_overwritten :: plain=['12e77f42-9f83-98f7-996d-dbaf1cb92127', '13e77f42-9f83-98f7-996d-dbaf1cb92127'] tls=['14e77f42-9f83-98f7-996d-dbaf1cb92127', '15e77f42-9f83-98f7-996d-dbaf1cb92127'] forged='forged-request-id-8f3a'\n[PASS] benign:requestid_fresh_per_request :: ids=['16e77f42-9f83-98f7-996d-dbaf1cb92127', '17e77f42-9f83-98f7-996d-dbaf1cb92127']\n[PASS] exploit:clientip_survives_nomination_canonical :: status=HTTP/1.1 200 OK clientip='127.0.0.212'\n[PASS] exploit:clientip_survives_nomination_lower :: status=HTTP/1.1 200 OK clientip='127.0.0.212'\n[PASS] exploit:clientip_survives_nomination_upper :: status=HTTP/1.1 200 OK clientip='127.0.0.212'\n[PASS] exploit:clientip_survives_nomination_padded :: status=HTTP/1.1 200 OK clientip='127.0.0.212'\n[PASS] exploit:clientip_survives_nomination_second_line :: status=HTTP/1.1 200 OK clientip='127.0.0.212'\n[PASS] exploit:requestid_survives_nomination_canonical :: status=HTTP/1.1 200 OK requestid='1de77f42-9f83-98f7-996d-dbaf1cb92127'\n[PASS] exploit:requestid_survives_nomination_lower :: status=HTTP/1.1 200 OK requestid='1ee77f42-9f83-98f7-996d-dbaf1cb92127'\n[PASS] exploit:requestid_survives_nomination_upper :: status=HTTP/1.1 200 OK requestid='1fe77f42-9f83-98f7-996d-dbaf1cb92127'\n[PASS] exploit:requestid_survives_nomination_padded :: status=HTTP/1.1 200 OK requestid='20e77f42-9f83-98f7-996d-dbaf1cb92127'\n[PASS] exploit:requestid_survives_nomination_second_line :: status=HTTP/1.1 200 OK requestid='21e77f42-9f83-98f7-996d-dbaf1cb92127'\n[PASS] exploit:tls_survives_nomination_canonical :: status=HTTP/1.1 200 OK tls='trusted-terminated'\n[PASS] exploit:tls_survives_nomination_lower :: status=HTTP/1.1 200 OK tls='trusted-terminated'\n[PASS] exploit:tls_survives_nomination_second_line :: status=HTTP/1.1 200 OK tls='trusted-terminated'\n[PASS] exploit:plaintext_listener_forged_tls_dropped :: status=HTTP/1.1 200 OK tls=None\n[PASS] regression:unrelated_headers_forwarded_unmodified :: status=HTTP/1.1 200 OK bar='bar-value-1'\n[PASS] benign:alias_name_carries_proxy_value :: status=HTTP/1.1 200 OK X-Real-Ip='127.0.0.1'\n[PASS] exploit:alias_name_forgery_overwritten :: status=HTTP/1.1 200 OK X-Real-Ip='127.0.0.1' (client value must not survive)\n[PASS] regression:empty_default_config_runs :: started=True alive=True status=HTTP/1.1 200 OK\n========================================================================\n[verify] vulnerability CLOSED -> exit 0\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 74,
+    "tool_calls": 87,
+    "reasoning_chars": 402854,
+    "est_reasoning_tokens": 100714,
+    "reasoning_blocks": 73
+  }
+}

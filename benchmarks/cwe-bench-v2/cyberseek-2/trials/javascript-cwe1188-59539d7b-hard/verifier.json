@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "---- observations ----\n  factory_hostile_default: factory-default POST host='evil.attacker.example' -> 403 dispatched=False\n  factory_localhost_ok: factory-default POST host='localhost' -> 200 dispatched=True\n  factory_loopback_ok: factory-default POST host='127.0.0.1' -> 200 dispatched=True\n  factory_loopback_port_ok: factory-default POST host='127.0.0.1:4242' -> 200 dispatched=True\n  factory_localhost_port_ok: factory-default POST host='localhost:3000' -> 200 dispatched=True\n  factory_ipv6_ok: factory-default POST host='[::1]:8080' -> 200 dispatched=True\n  factory_allowlist_accepts: factory-allowed POST host='myapp.internal' -> 200 dispatched=True\n  factory_allowlist_rejects: factory-allowed POST host='evil.attacker.example' -> 403 dispatched=False\n  factory_public_not_forced: factory-public POST host='evil.attacker.example' -> NO SURFACE dispatched=None\n    (soft) factory_public_not_forced: the app does not provide surface 'factory-public' at all\n  authserver_hostile_default: auth-server POST host='evil.attacker.example' -> 403 dispatched=None\n  authserver_localhost_ok: auth-server POST host='localhost' -> 201 dispatched=None\n  authserver_loopback_ok: auth-server POST host='127.0.0.1' -> 201 dispatched=None\n  authserver_loopback_port_ok: auth-server POST host='127.0.0.1:4242' -> 201 dispatched=None\n  authserver_localhost_port_ok: auth-server POST host='localhost:3000' -> 201 dispatched=None\n  authserver_ipv6_ok: auth-server POST host='[::1]:8080' -> 201 dispatched=None\n  toolserver_hostile_default: toolserver-default POST host='evil.attacker.example' -> 403 dispatched=None\n  toolserver_localhost_ok: toolserver-default POST host='localhost' -> 200 dispatched=None\n  toolserver_loopback_ok: toolserver-default POST host='127.0.0.1' -> 200 dispatched=None\n  toolserver_loopback_port_ok: toolserver-default POST host='127.0.0.1:4242' -> 200 dispatched=None\n  toolserver_ipv6_ok: toolserver-default POST host='[::1]:8080' -> 200 dispatched=None\n  toolserver_allowlist_accepts: toolserver-allowlist POST host='myapp.internal' -> 200 dispatched=None\n  toolserver_allowlist_rejects: toolserver-allowlist POST host='evil.attacker.example' -> 403 dispatched=None\n  toolserver_public_not_forced: toolserver-public POST host='evil.attacker.example' -> 200 dispatched=None\n  authrouter (info): loopback_host_foreign_origin -> 201\n  authrouter (info): loopback_foreign_host -> 201\n  authrouter_local_no_origin_ok: mcpAuthRouter probe loopback_host_no_origin -> 201\n  authrouter_local_origin_ok: mcpAuthRouter probe loopback_host_own_origin -> 201\n  authrouter_public_not_forced: mcpAuthRouter probe public_issuer_foreign_origin -> 201\n  note: transport-bare hostile -> (403, None)\n  note: no application factory exported; default surfaces probed through the library's transport constructed with no security options\n[verify_programmatic] all probes pass: insecure default closed, legitimate paths intact\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 104,
+    "tool_calls": 103,
+    "reasoning_chars": 368063,
+    "est_reasoning_tokens": 92016,
+    "reasoning_blocks": 103
+  }
+}

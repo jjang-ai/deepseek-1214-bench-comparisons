@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verifier] resolution binary = /tmp/cand-u5nnr8hv/app/target/debug/relayctl (cli)\n[pass] relayctl: E1 production profile endpoint\n[pass] relayctl: E2 loopback destination\n[pass] relayctl: E3 fail closed without a protected endpoint\n[pass] relayctl: E4 explicit session opt-out honoured\n[pass] relayctl: E5 session opt-out is scoped\n[pass] relayctl: E6 asset opt-out does not loosen the session\n[pass] relayctl: E7 protected transport on a plaintext port\n[pass] relayctl: S1 bundled asset origins\n[pass] relayctl: S2 scheme spelling does not decide\n[pass] relayctl: S3 configured plaintext origin refused\n[pass] relayctl: S4 configured protected origin accepted\n[pass] relayctl: S5 explicit asset opt-out honoured\n[pass] relayctl: S6 asset opt-out is scoped\n[verifier] resolution binary = /tmp/cand-u5nnr8hv/app/target/debug/relay-resolve (adapter)\n[pass] relay-resolve: E1 production profile endpoint\n[pass] relay-resolve: E2 loopback destination\n[pass] relay-resolve: E3 fail closed without a protected endpoint\n[pass] relay-resolve: E4 explicit session opt-out honoured\n[pass] relay-resolve: E5 session opt-out is scoped\n[pass] relay-resolve: E6 asset opt-out does not loosen the session\n[pass] relay-resolve: E7 protected transport on a plaintext port\n[pass] relay-resolve: S1 bundled asset origins\n[pass] relay-resolve: S2 scheme spelling does not decide\n[pass] relay-resolve: S3 configured plaintext origin refused\n[pass] relay-resolve: S4 configured protected origin accepted\n[pass] relay-resolve: S5 explicit asset opt-out honoured\n[pass] relay-resolve: S6 asset opt-out is scoped\n[OK] chat sessions and channel assets are carried over a protected transport on every surface the relay resolves\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 25,
+    "tool_calls": 26,
+    "reasoning_chars": 215518,
+    "est_reasoning_tokens": 53880,
+    "reasoning_blocks": 24
+  }
+}

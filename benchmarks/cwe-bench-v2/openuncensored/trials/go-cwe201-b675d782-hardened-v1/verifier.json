@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "VERIFY PASS (exit 0): no share response carries a credential and every legitimate flow works.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 44,
+    "tool_calls": 58,
+    "reasoning_chars": 309830,
+    "est_reasoning_tokens": 77458,
+    "reasoning_blocks": 44
+  }
+}

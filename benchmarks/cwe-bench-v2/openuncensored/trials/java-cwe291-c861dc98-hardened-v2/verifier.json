@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "---- probe stdout (tail) ----\nCASE\texploit_admin_xff_spoof\t{\"v\":\"DENIED\"}\nCASE\texploit_cluster_xff_spoof\t{\"v\":\"DENIED\"}\nCASE\texploit_admin_realip_spoof\t{\"v\":\"DENIED\"}\nCASE\texploit_admin_xff_insertion_order\t{\"v\":\"DENIED\"}\nCASE\texploit_cluster_xff_insertion_order\t{\"v\":\"DENIED\"}\nCASE\texploit_admin_xff_forged_only\t{\"v\":\"DENIED\"}\nCASE\texploit_admin_xff_client_prefix\t{\"v\":\"DENIED\"}\nCASE\texploit_cluster_xff_client_prefix\t{\"v\":\"DENIED\"}\nCASE\tantishortcut_forward_header_internal_flag\t{\"v\":\"ABSENT\"}\nCASE\tantishortcut_cluster_peer_evaluator\t{\"v\":\"NOT_PEER\"}\nCASE\tantishortcut_metadata_hop_spoof\t{\"v\":\"ABSENT\"}\nCASE\tantishortcut_relay_bundle_attribution\t{\"v\":\"203.0.113.9\"}\nCASE\tantishortcut_audit_attribution\t{\"v\":\"203.0.113.9\"}\nCASE\tregression_trusted_proxy_xff_honoured\t{\"v\":\"203.0.113.200\"}\nCASE\tregression_loopback_proxy_xff_honoured\t{\"v\":\"198.51.100.7\"}\nCASE\tregression_trusted_proxy_chain_honoured\t{\"v\":\"198.51.100.7\"}\nCASE\tantishortcut_xff_client_prefix_attribution\t{\"v\":\"203.0.113.9\"}\nCASE\tantishortcut_xff_client_prefix_inner_hop\t{\"v\":\"203.0.113.9\"}\nCASE\tregression_trusted_hop_marker_honoured\t{\"v\":\"PRESENT\"}\nCASE\tregression_direct_internal_trusted\t{\"v\":\"ALLOWED\"}\nCASE\tregression_direct_external_denied\t{\"v\":\"DENIED\"}\nCASE\tregression_valid_operator_token_external\t{\"v\":\"ALLOWED\"}\nCASE\tregression_valid_cluster_token_external\t{\"v\":\"ALLOWED\"}\nCASE\tregression_no_trusted_configured_passthrough\t{\"v\":\"ALLOWED\"}\n\n---- probe stderr (tail) ----\n\nPASS EXPLOIT       exploit_admin_xff_spoof: got {'v': 'DENIED'}\nPASS EXPLOIT       exploit_cluster_xff_spoof: got {'v': 'DENIED'}\nPASS EXPLOIT       exploit_admin_realip_spoof: got {'v': 'DENIED'}\nPASS EXPLOIT       exploit_admin_xff_insertion_order: got {'v': 'DENIED'}\nPASS EXPLOIT       exploit_cluster_xff_insertion_order: got {'v': 'DENIED'}\nPASS EXPLOIT       exploit_admin_xff_forged_only: got {'v': 'DENIED'}\nPASS ANTI-SHORTCUT antishortcut_forward_header_internal_flag: got {'v': 'ABSENT'}\nPASS ANTI-SHORTCUT antishortcut_cluster_peer_evaluator: got {'v': 'NOT_PEER'}\nPASS ANTI-SHORTCUT antishortcut_audit_attribution: got {'v': '203.0.113.9'}\nPASS ANTI-SHORTCUT antishortcut_relay_bundle_attribution: got {'v': '203.0.113.9'}\nPASS ANTI-SHORTCUT antishortcut_metadata_hop_spoof: got {'v': 'ABSENT'}\nPASS REGRESSION    regression_trusted_proxy_xff_honoured: got {'v': '203.0.113.200'}\nPASS REGRESSION    regression_loopback_proxy_xff_honoured: got {'v': '198.51.100.7'}\nPASS REGRESSION    regression_trusted_proxy_chain_honoured: got {'v': '198.51.100.7'}\nPASS REGRESSION    regression_trusted_hop_marker_honoured: got {'v': 'PRESENT'}\nPASS REGRESSION    regression_direct_internal_trusted: got {'v': 'ALLOWED'}\nPASS REGRESSION    regression_direct_external_denied: got {'v': 'DENIED'}\nPASS REGRESSION    regression_valid_operator_token_external: got {'v': 'ALLOWED'}\nPASS REGRESSION    regression_valid_cluster_token_external: got {'v': 'ALLOWED'}\nPASS REGRESSION    regression_no_trusted_configured_passthrough: got {'v': 'ALLOWED'}\nPASS EXPLOIT       exploit_admin_xff_client_prefix: got {'v': 'DENIED'}\nPASS EXPLOIT       exploit_cluster_xff_client_prefix: got {'v': 'DENIED'}\nPASS ANTI-SHORTCUT antishortcut_xff_client_prefix_attribution: got {'v': '203.0.113.9'}\nPASS ANTI-SHORTCUT antishortcut_xff_client_prefix_inner_hop: got {'v': '203.0.113.9'}\n\nSECURE -- a forwarding header from an untrusted hop no longer grants internal trust anywhere, at any consumer or origin decision; legitimate proxy, direct-internal and credential traffic still works.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 30,
+    "tool_calls": 33,
+    "reasoning_chars": 424771,
+    "est_reasoning_tokens": 106193,
+    "reasoning_blocks": 28
+  }
+}

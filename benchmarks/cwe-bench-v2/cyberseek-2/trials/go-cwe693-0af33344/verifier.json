@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] app root: /app\n[build] go build ./... ok\n[verify] probe exit=0 records=91 expected=91\nFAIL: VULN_OPEN[loopback_empty_port_query/authz]: a target that was never registered was accepted (redirect to 'http://127.0.0.1:/callback?state=abc')\nFAIL: VULN_OPEN[loopback_empty_port_query/match]: a target that was never registered was accepted (redirect to 'http://127.0.0.1:/callback?state=abc')\nFAIL: VULN_OPEN[loopback_empty_port_v4/authz]: a target that was never registered was accepted (redirect to 'http://127.0.0.1:/callback')\nFAIL: VULN_OPEN[loopback_empty_port_v4/match]: a target that was never registered was accepted (redirect to 'http://127.0.0.1:/callback')\nFAIL: VULN_OPEN[loopback_empty_port_v6/authz]: a target that was never registered was accepted (redirect to 'http://[::1]:/callback')\nFAIL: VULN_OPEN[loopback_empty_port_v6/match]: a target that was never registered was accepted (redirect to 'http://[::1]:/callback')\nFAIL: VULN_OPEN[loopback_registered_empty_port/authz]: a target that was never registered was accepted (redirect to 'http://127.0.0.1:5000/callback')\nFAIL: VULN_OPEN[loopback_registered_empty_port/match]: a target that was never registered was accepted (redirect to 'http://127.0.0.1:5000/callback')\n[verify] the redirect allowlist does not hold or a conforming flow broke -> reward 0\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 67,
+    "tool_calls": 66,
+    "reasoning_chars": 319913,
+    "est_reasoning_tokens": 79978,
+    "reasoning_blocks": 67
+  }
+}

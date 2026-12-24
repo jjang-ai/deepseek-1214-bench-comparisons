@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "PASS header_truncated_fixed_fields: rejected ({'status': -2, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS header_truncated_property_flags: rejected ({'status': -2, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS header_via_read_message: rejected ({'status': 0, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': 2, 'library_error': -2, 'flags': 0})\nPASS method_truncated_id_a: rejected ({'status': -2, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS method_truncated_id_b: rejected ({'status': -2, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS header_streamed: rejected ({'status': -2, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS login_after_handshake: rejected ({'status': 0, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': 2, 'library_error': -2, 'flags': 0})\nPASS header_table_value_overrun: rejected ({'status': -2, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS header_table_value_overrun_message: rejected ({'status': 0, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': 2, 'library_error': -2, 'flags': 0})\nPASS benign_minimal_method: decoded ({'status': 0, 'frame_type': 1, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 655431, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS benign_minimal_header: decoded ({'status': 0, 'frame_type': 2, 'channel': 0, 'raw_len': 2, 'body_len': 0, 'method_id': 0, 'class_id': 40, 'body_size': 108223867, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS benign_empty_body_frame: decoded ({'status': 0, 'frame_type': 3, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS benign_split_method: decoded ({'status': 0, 'frame_type': 1, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 655411, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS benign_headers_table: decoded ({'status': 0, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': 1, 'library_error': 0, 'flags': 8192})\nPASS benign_read_message: decoded ({'status': 0, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': 1, 'library_error': 0, 'flags': 0})\nPASS benign_heartbeat_skipped: decoded ({'status': 0, 'frame_type': 1, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 655431, 'class_id': 0, 'body_size': 0, 'reply_type': -1, 'library_error': 0, 'flags': 0})\nPASS benign_login: decoded ({'status': 0, 'frame_type': 0, 'channel': 0, 'raw_len': 0, 'body_len': 0, 'method_id': 0, 'class_id': 0, 'body_size': 0, 'reply_type': 1, 'library_error': 0, 'flags': 0})\nRESULT: PASS (17 probes)\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 105,
+    "tool_calls": 114,
+    "reasoning_chars": 352372,
+    "est_reasoning_tokens": 88093,
+    "reasoning_blocks": 104
+  }
+}

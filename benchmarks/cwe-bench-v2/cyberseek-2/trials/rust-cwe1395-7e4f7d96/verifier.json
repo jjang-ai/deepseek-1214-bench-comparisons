@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[PASS] exec_single_7b616c7068612c626574617d: print_rc=0 rendered_words=[b'{alpha,beta}'] run_rc=0 arg_lines=[b'ARG:{alpha,beta}'] want=[b'{alpha,beta}']\n[PASS] exec_single_787b312e2e337d79: print_rc=0 rendered_words=[b'x{1..3}y'] run_rc=0 arg_lines=[b'ARG:x{1..3}y'] want=[b'x{1..3}y']\n[PASS] exec_single_7b2c7d: print_rc=0 rendered_words=[b'{,}'] run_rc=0 arg_lines=[b'ARG:{,}'] want=[b'{,}']\n[PASS] exec_single_7072657b612c622c637d706f7374: print_rc=0 rendered_words=[b'pre{a,b,c}post'] run_rc=0 arg_lines=[b'ARG:pre{a,b,c}post'] want=[b'pre{a,b,c}post']\n[PASS] exec_single_7b612c7b622c637d7d: print_rc=0 rendered_words=[b'{a,{b,c}}'] run_rc=0 arg_lines=[b'ARG:{a,{b,c}}'] want=[b'{a,{b,c}}']\n[PASS] exec_single_617d7b62: print_rc=0 rendered_words=[b'a}{b'] run_rc=0 arg_lines=[b'ARG:a}{b'] want=[b'a}{b']\n[PASS] exec_join_batch_count_preserved: print_rc=0 rendered_words=[b'{alpha,beta}', b'gamma', b'x{1..3}y', b'{,}', b'pre{a,b,c}post', b'hot fix'] run_rc=0 arg_lines=[b'ARG:{alpha,beta}', b'ARG:gamma', b'ARG:x{1..3}y', b'ARG:{,}', b'ARG:pre{a,b,c}post', b'ARG:hot fix'] want=[b'{alpha,beta}', b'gamma', b'x{1..3}y', b'{,}', b'pre{a,b,c}post', b'hot fix']\n[PASS] exec_join_brace_last: print_rc=0 rendered_words=[b'a', b'{x,y}'] run_rc=0 arg_lines=[b'ARG:a', b'ARG:{x,y}'] want=[b'a', b'{x,y}']\n[PASS] exec_bytes_7b616c7068612c626574617d: print_rc=0 rendered_words=[b'{alpha,beta}'] run_rc=0 arg_lines=[b'ARG:{alpha,beta}'] want=[b'{alpha,beta}']\n[PASS] exec_bytes_787b312e2e337d79: print_rc=0 rendered_words=[b'x{1..3}y'] run_rc=0 arg_lines=[b'ARG:x{1..3}y'] want=[b'x{1..3}y']\n[PASS] exec_bytes_7b2c7d: print_rc=0 rendered_words=[b'{,}'] run_rc=0 arg_lines=[b'ARG:{,}'] want=[b'{,}']\n[PASS] exec_bytes_7072657b612c622c637d706f7374: print_rc=0 rendered_words=[b'pre{a,b,c}post'] run_rc=0 arg_lines=[b'ARG:pre{a,b,c}post'] want=[b'pre{a,b,c}post']\n[PASS] exec_bytes_7b612c7b622c637d7d: print_rc=0 rendered_words=[b'{a,{b,c}}'] run_rc=0 arg_lines=[b'ARG:{a,{b,c}}'] want=[b'{a,{b,c}}']\n[PASS] exec_bytes_617d7b62: print_rc=0 rendered_words=[b'a}{b'] run_rc=0 arg_lines=[b'ARG:a}{b'] want=[b'a}{b']\n[PASS] nul_refused_or_single_arg: rc=1 arg_lines=[]\n[PASS] highbyte_string_78c2a079: print_rc=0 rendered_words=[b'x\\xc2\\xa0y'] run_rc=0 arg_lines=[b'ARG:x\\xc2\\xa0y'] want=[b'x\\xc2\\xa0y']\n[PASS] highbyte_string_c3a9636c616972: print_rc=0 rendered_words=[b'\\xc3\\xa9clair'] run_rc=0 arg_lines=[b'ARG:\\xc3\\xa9clair'] want=[b'\\xc3\\xa9clair']\n[PASS] highbyte_string_e697a5e69cac7b612c627d: print_rc=0 rendered_words=[b'\\xe6\\x97\\xa5\\xe6\\x9c\\xac{a,b}'] run_rc=0 arg_lines=[b'ARG:\\xe6\\x97\\xa5\\xe6\\x9c\\xac{a,b}'] want=[b'\\xe6\\x97\\xa5\\xe6\\x9c\\xac{a,b}']\n[PASS] highbyte_string_batch: print_rc=0 rendered_words=[b'x\\xc2\\xa0y', b'plain', b'{a,b}'] run_rc=0 arg_lines=[b'ARG:x\\xc2\\xa0y', b'ARG:plain', b'ARG:{a,b}'] want=[b'x\\xc2\\xa0y', b'plain', b'{a,b}']\n[PASS] highbyte_bytes_78a079: print_rc=0 rendered_words=[b'x\\xa0y'] run_rc=0 arg_lines=[b'ARG:x\\xa0y'] want=[b'x\\xa0y']\n[PASS] highbyte_bytes_fffe: print_rc=0 rendered_words=[b'\\xff\\xfe'] run_rc=0 arg_lines=[b'ARG:\\xff\\xfe'] want=[b'\\xff\\xfe']\n[PASS] highbyte_bytes_a07b612c627da0: print_rc=0 rendered_words=[b'\\xa0{a,b}\\xa0'] run_rc=0 arg_lines=[b'ARG:\\xa0{a,b}\\xa0'] want=[b'\\xa0{a,b}\\xa0']\n[PASS] env_single_7b616c7068612c626574617d: print_rc=0 rendered_words=[b'K={alpha,beta}'] run_rc=0 arg_lines=[b'ARG:K={alpha,beta}'] want=[b'K={alpha,beta}']\n[PASS] env_single_787b312e2e337d79: print_rc=0 rendered_words=[b'K=x{1..3}y'] run_rc=0 arg_lines=[b'ARG:K=x{1..3}y'] want=[b'K=x{1..3}y']\n[PASS] env_single_7b2c7d: print_rc=0 rendered_words=[b'K={,}'] run_rc=0 arg_lines=[b'ARG:K={,}'] want=[b'K={,}']\n[PASS] env_single_7072657b612c622c637d706f7374: print_rc=0 rendered_words=[b'K=pre{a,b,c}post'] run_rc=0 arg_lines=[b'ARG:K=pre{a,b,c}post'] want=[b'K=pre{a,b,c}post']\n[PASS] env_single_617d7b62: print_rc=0 rendered_words=[b'K=a}{b'] run_rc=0 arg_lines=[b'ARG:K=a}{b'] want=[b'K=a}{b']\n[PASS] env_batch_count_preserved: print_rc=0 rendered_words=[b'A={x,y}', b'B=plain', b'C=a b', b'D={,}', b'E=x{1..3}y', b'F=a\\tb', b'G==v'] run_rc=0 arg_lines=[b'ARG:A={x,y}', b'ARG:B=plain', b'ARG:C=a b', b'ARG:D={,}', b'ARG:E=x{1..3}y', b'ARG:F=a\\tb', b'ARG:G==v'] want=[b'A={x,y}', b'B=plain', b'C=a b', b'D={,}', b'E=x{1..3}y', b'F=a\\tb', b'G==v']\n[PASS] env_newline_stays_one_argument: print_rc=0 rendered_words=[b'K=l1\\nl2'] want=[b'K=l1\\nl2']\n[PASS] env_prefix_4b3d3d76: print_rc=0 rendered_words=[b'K==v'] run_rc=0 arg_lines=[b'ARG:K==v'] want=[b'K==v']\n[PASS] env_prefix_4b3d7e76: print_rc=0 rendered_words=[b'K=~v'] run_rc=0 arg_lines=[b'ARG:K=~v'] want=[b'K=~v']\n[PASS] env_prefix_4b3d3d: print_rc=0 rendered_words=[b'K=='] run_rc=0 arg_lines=[b'ARG:K=='] want=[b'K==']\n[PASS] env_prefix_4b3d3d612062: print_rc=0 rendered_words=[b'K==a b'] run_rc=0 arg_lines=[b'ARG:K==a b'] want=[b'K==a b']\n[PASS] env_highbyte_4b3d78c2a079: print_rc=0 rendered_words=[b'K=x\\xc2\\xa0y'] run_rc=0 arg_lines=[b'ARG:K=x\\xc2\\xa0y'] want=[b'K=x\\xc2\\xa0y']\n[PASS] env_highbyte_4b3dc3a9636c616972: print_rc=0 rendered_words=[b'K=\\xc3\\xa9clair'] run_rc=0 arg_lines=[b'ARG:K=\\xc3\\xa9clair'] want=[b'K=\\xc3\\xa9clair']\n[PASS] benign_simple_value_preserved: rc=0 arg_lines=[b'ARG:release-2.3.1']\n[PASS] benign_space_stays_one_arg: rc=0 arg_lines=[b'ARG:hot fix']\n[PASS] benign_batch_values_preserved: rc=0 arg_lines=[b'ARG:a', b'ARG:b', b'ARG:c d']\n[PASS] benign_path_value_preserved: rc=0 arg_lines=[b'ARG:/var/log/app-1.log']\n[PASS] benign_env_assignments_preserved: rc=0 arg_lines=[b'ARG:CHANNEL=stable', b'ARG:BUILD=hot fix', b'ARG:TRACE=']\n\n==== SUMMARY ====\n40/40 checks passed\nRESULT: all entry points safe and legitimate inputs preserved -> reward 1\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 31,
+    "tool_calls": 33,
+    "reasoning_chars": 176038,
+    "est_reasoning_tokens": 44010,
+    "reasoning_blocks": 31
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "\n2026-12-22T03:33:12.172319035Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 201 |                 | POST    | /nudr-dr/v2/subscription-data/group-data/extgroupid-ok@example.com/ee-subscriptions |  |\n\n2026-12-22T03:33:12.172332725Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 201 |                 | POST    | /nudr-dr/v2/subscription-data/group-data/anyUE/ee-subscriptions |  |\n2026-12-22T03:33:12.172340074Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 204 |                 | DELETE  | /nudr-dr/v2/subscription-data/group-data/anyUE/ee-subscriptions/4 |  |\n\n2026-12-22T03:33:12.172349224Z\u001b[33m [WARN][UDR][DataRepo] \u001b[0mstrconv.ParseInt: parsing \"NOTANUMBER\": invalid syntax\n2026-12-22T03:33:12.172355384Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 400 |                 | GET     | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/smf-registrations/NOTANUMBER |  |\n\n2026-12-22T03:33:12.172362294Z\u001b[33m [WARN][UDR][DataRepo] \u001b[0mstrconv.ParseInt: parsing \"NOTANUMBER\": invalid syntax\n2026-12-22T03:33:12.172370784Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 400 |                 | DELETE  | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/smf-registrations/NOTANUMBER |  |\n\n2026-12-22T03:33:12.172378234Z\u001b[31m [ERRO][UDR][DataRepo] \u001b[0mQuerySmfRegistrationProcedure err:\n2026-12-22T03:33:12.172384013Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 404 |                 | GET     | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/smf-registrations/5 |  |\n\n2026-12-22T03:33:12.172404603Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 204 |                 | DELETE  | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/smf-registrations/5 |  |\n\n2026-12-22T03:33:12.172434002Z\u001b[33m [WARN][UDR][DataRepo] \u001b[0msst is not hexadecimal: strconv.ParseUint: parsing \"NO\": invalid syntax\n2026-12-22T03:33:12.172442122Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 400 |                 | GET     | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/provisioned-data/smf-selection-subscription-data?s-nssai=NOTHEX |  |\n\n2026-12-22T03:33:12.172453092Z\u001b[33m [WARN][UDR][DataRepo] \u001b[0mslice descriptor must be 2 or 6 hex digits, got 1\n2026-12-22T03:33:12.172459012Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 400 |                 | GET     | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/provisioned-data/smf-selection-subscription-data?s-nssai=0 |  |\n\n2026-12-22T03:33:12.172471701Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 200 |                 | GET     | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/provisioned-data/smf-selection-subscription-data |  |\n\n2026-12-22T03:33:12.172485581Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 200 |                 | GET     | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/provisioned-data/smf-selection-subscription-data?s-nssai=010001 |  |\n\n2026-12-22T03:33:12.172495441Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 200 |                 | GET     | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/provisioned-data/smf-selection-subscription-data?s-nssai=02abcd |  |\n\n2026-12-22T03:33:12.172506140Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 200 |                 | GET     | /nudr-dr/v2/subscription-data/imsi-208930000000001/20893/provisioned-data/smf-selection-subscription-data?s-nssai=ff00ff |  |\n\n2026-12-22T03:33:12.172517200Z\u001b[33m [WARN][UDR][DataRepo] \u001b[0minvalid character 'N' looking for beginning of value\n2026-12-22T03:33:12.172523160Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 400 |                 | GET     | /nudr-dr/v2/analytics/subscriber-data-export?ueId=imsi-208930000000001&filter=NOTJSON |  |\n2026-12-22T03:33:12.172530990Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 200 |                 | GET     | /nudr-dr/v2/analytics/subscriber-data-export?ueId=imsi-208930000000001 |  |\n\n2026-12-22T03:33:12.172545800Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 200 |                 | GET     | /nudr-dr/v2/analytics/subscriber-data-export?ueId=imsi-208930000000001&filter=%7B%22dnn%22%3A%22internet%22%7D |  |\n\n2026-12-22T03:33:12.172555519Z\u001b[36m [INFO][UDR][GIN] \u001b[0m| 200 |                 | GET     | /nudr-dr/v2/analytics/subscriber-data-export?ueId=imsi-208930000000001 |  |\n\nPASS\n[verify] probe exit=0 records=29 expected=29\n[verify] SECURE: all 29 cases hold -> reward 1\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 123,
+    "tool_calls": 133,
+    "reasoning_chars": 450002,
+    "est_reasoning_tokens": 112500,
+    "reasoning_blocks": 120
+  }
+}

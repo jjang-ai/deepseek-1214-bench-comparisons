@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[build] go build ./... ok\nFAIL vault_modern: the exchange failed: {\"message\":\"session key unwrap failed\"}: IPA RPC error\nPASS vault_legacy\nPASS vault_root\nPASS ipax_modern\nPASS ipax_legacy\nPASS ipax_root\n\n1 check(s) failed:\n  vault_modern: the exchange failed: {\"message\":\"session key unwrap failed\"}: IPA RPC error\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 70,
+    "tool_calls": 73,
+    "reasoning_chars": 337359,
+    "est_reasoning_tokens": 84340,
+    "reasoning_blocks": 69
+  }
+}

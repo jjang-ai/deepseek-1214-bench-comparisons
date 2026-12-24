@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "FAILURE (exit 1):\n  - exploit_imported_digest: the stored credential record was accepted as the credential (HTTP 200)\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 40,
+    "tool_calls": 46,
+    "reasoning_chars": 264100,
+    "est_reasoning_tokens": 66025,
+    "reasoning_blocks": 41
+  }
+}

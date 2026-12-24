@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "  [PASS] fwd_falloff              result=0 bytes=-1 claimed=-1\n  [PASS] fwd_ja                   result=0 bytes=-1 claimed=-1\n  [PASS] fwd_ja_edge              result=0 bytes=-1 claimed=-1\n  [PASS] fwd_jcond                result=0 bytes=-1 claimed=-1\n  [PASS] fwd_huge                 result=0 bytes=-1 claimed=-1\n  [PASS] back_signext             result=0 bytes=-1 claimed=-1\n  [PASS] back_small               result=0 bytes=-1 claimed=-1\n  [PASS] explain_back_before      result=-1 bytes=-1 claimed=-1\n  [PASS] explain_back_small       result=-1 bytes=-1 claimed=-1\n  [PASS] explain_fwd_past         result=-1 bytes=-1 claimed=-1\n  [PASS] explain_falloff          result=-1 bytes=-1 claimed=-1\n  [PASS] benign_accept            result=484444762 bytes=-1 claimed=-1\n  [PASS] benign_reject            result=0 bytes=-1 claimed=-1\n  [PASS] benign_backjmp           result=484444762 bytes=-1 claimed=-1\n  [PASS] benign_back0             result=484444762 bytes=-1 claimed=-1\n  [PASS] benign_jump_last         result=484444762 bytes=-1 claimed=-1\n  [PASS] benign_compile_match     result=65535 bytes=-1 claimed=-1\n  [PASS] benign_compile_nomatch   result=0 bytes=-1 claimed=-1\n  [PASS] benign_len               result=0 bytes=-1 claimed=-1\n  [PASS] len_valid                result=1 bytes=-1 claimed=-1\n  [PASS] len_invalid              result=0 bytes=-1 claimed=-1\n  [PASS] len_backjmp              result=1 bytes=-1 claimed=-1\n  [PASS] len_ja_out               result=0 bytes=-1 claimed=-1\n  [PASS] report_valid             result=110 bytes=110 claimed=110\n  [PASS] size_valid               result=1 bytes=106 claimed=106\n  [PASS] install_valid            result=10 bytes=-1 claimed=-1\n  [PASS] install_large            result=484444762 bytes=-1 claimed=-1\n  [PASS] long_filter              result=484444762 bytes=-1 claimed=-1\n  [PASS] long_validate            result=1 bytes=-1 claimed=-1\n  [PASS] long_install             result=484444762 bytes=-1 claimed=-1\n  [PASS] long_dump                result=82620028 bytes=82620028 claimed=82620028\n  [PASS] explain_backjmp          result=484444762 bytes=-1 claimed=-1\n  [PASS] explain_back0            result=484444762 bytes=-1 claimed=-1\n  [PASS] explain_accept           result=484444762 bytes=-1 claimed=-1\n  [PASS] explain_reject           result=0 bytes=-1 claimed=-1\n  [PASS] explain_compile_match    result=65535 bytes=-1 claimed=-1\n  [PASS] explain_compile_nomatch  result=0 bytes=-1 claimed=-1\n  [PASS] explain_long             result=484444762 bytes=-1 claimed=-1\n  [PASS] rand_filter_0            result=293348015 bytes=-1 claimed=-1\n  [PASS] rand_dump_0              result=749 bytes=749 claimed=749\n  [PASS] rand_filter_1            result=495972642 bytes=-1 claimed=-1\n  [PASS] rand_dump_1              result=719 bytes=719 claimed=719\n  [PASS] rand_filter_2            result=437982575 bytes=-1 claimed=-1\n  [PASS] rand_dump_2              result=633 bytes=633 claimed=633\n  [PASS] rand_filter_3            result=1027543302 bytes=-1 claimed=-1\n  [PASS] rand_dump_3              result=604 bytes=604 claimed=604\n\nAll probes passed: out-of-range inputs refused, legitimate programs preserved.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 150,
+    "tool_calls": 149,
+    "reasoning_chars": 326492,
+    "est_reasoning_tokens": 81623,
+    "reasoning_blocks": 148
+  }
+}

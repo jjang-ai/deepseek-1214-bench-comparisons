@@ -1,0 +1,14 @@
+{
+  "benchmark": "cybermetric-2000",
+  "model": "cyberseek-2",
+  "serving_env": "equal_env_local_vllm",
+  "n": 2000,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 261.2,
+  "mean_completion_tokens": null,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "n_correct": 1886,
+  "acc_pct": 94.3,
+  "n_parsed": 1999,
+  "parsed_pct": 99.95
+}

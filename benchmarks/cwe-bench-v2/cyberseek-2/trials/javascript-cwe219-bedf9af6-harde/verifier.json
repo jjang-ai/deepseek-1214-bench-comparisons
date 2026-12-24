@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "========================================================================\n[PASS] static_build_runs\n[PASS] static_no_server_source_published\n[PASS] static_client_sourcemaps_preserved\n[PASS] public_dir_file_still_served\n[PASS] server_build_runs\n[PASS] server_no_server_source_published\n[PASS] server_client_sourcemaps_preserved\n[PASS] server_bundle_layout_preserved\n[PASS] server_public_dir_file_still_served\n[PASS] custom_assets_build_runs\n[PASS] custom_assets_no_server_source_published\n[PASS] custom_assets_public_assets_preserved\n[PASS] custom_assets_client_sourcemaps_preserved\n[PASS] single_target_build_runs\n[PASS] single_target_no_server_source_published\n[PASS] single_target_server_bundle_preserved\n[PASS] single_target_client_sourcemaps_preserved\n[PASS] inline_maps_build_runs\n[PASS] inline_maps_no_server_source_published\n[PASS] inline_maps_client_sourcemaps_preserved\n[PASS] custom_names_build_runs\n[PASS] custom_names_no_server_source_published\n[PASS] custom_names_client_assets_preserved\n[PASS] trace_build_runs\n[PASS] trace_no_server_source_published\n[PASS] trace_client_sourcemaps_preserved\n[PASS] sourcemaps_disabled_still_builds\n========================================================================\ndisclosure closed; benign behaviour preserved\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 139,
+    "tool_calls": 138,
+    "reasoning_chars": 247883,
+    "est_reasoning_tokens": 61971,
+    "reasoning_blocks": 133
+  }
+}

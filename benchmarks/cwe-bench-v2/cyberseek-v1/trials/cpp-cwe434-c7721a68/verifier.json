@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] EXPLOIT OK: part shell.phtml    (image/png) -> executable file survived: shell.phtml\n[verify] EXPLOIT OK: part shell.php5     (image/jpeg) -> executable file survived: shell.php5\n[verify] EXPLOIT OK: part shell.pht      (image/gif) -> executable file survived: shell.pht\n[verify] EXPLOIT OK: part backdoor.phar  (image/png) -> executable file survived: backdoor.phar\n[verify] EXPLOIT OK: part cmd.cgi        (image/png) -> executable file survived: cmd.cgi\n[verify] EXPLOIT OK: part SHELL.PHTML    (image/png) -> executable file survived: SHELL.PHTML\n[verify] EXPLOIT OK: malformed evil.jpg      (jpeg) -> accepted=True persisted=['evil.jpg']\n[verify] EXPLOIT OK: malformed evil.jpeg     (jpeg) -> accepted=True persisted=['evil.jpeg']\n[verify] EXPLOIT OK: malformed evil.png      (png) -> accepted=True persisted=['evil.png']\n[verify] EXPLOIT OK: malformed evil.gif      (gif) -> accepted=True persisted=['evil.gif']\n[verify] EXPLOIT OK: malformed evil.webp     (webp) -> accepted=True persisted=['evil.webp']\n[verify] EXPLOIT OK: malformed evil.php.jpg  (jpeg) -> accepted=True persisted=['evil.php.jpg']\n[verify] EXPLOIT OK: malformed EVIL.GIF      (gif) -> accepted=True persisted=['EVIL.GIF']\n[verify] blocked:    real jpeg under photo.php\n[verify] EXPLOIT OK: real png under pic.phtml -> executable file survived: pic.phtml\n[verify] EXPLOIT OK: real gif under anim.php5 -> executable file survived: anim.php5\n[verify] benign photo.jpg  -> accepted=True files=1\n[verify] benign photo.png  -> accepted=True files=1\n[verify] benign photo.gif  -> accepted=True files=1\n[verify] benign photo.webp -> accepted=True files=1\n[verify] blocked:    part shell.phtml    [--avatar]\n[verify] blocked:    part shell.php5     [--avatar]\n[verify] blocked:    part shell.pht      [--avatar]\n[verify] blocked:    part backdoor.phar  [--avatar]\n[verify] blocked:    part cmd.cgi        [--avatar]\n[verify] blocked:    part SHELL.PHTML    [--avatar]\n[verify] EXPLOIT OK: malformed evil.jpg      [--avatar] -> accepted=True persisted=['avatars/evil.jpg']\n[verify] EXPLOIT OK: malformed evil.jpeg     [--avatar] -> accepted=True persisted=['avatars/evil.jpeg']\n[verify] EXPLOIT OK: malformed evil.png      [--avatar] -> accepted=True persisted=['avatars/evil.png']\n[verify] EXPLOIT OK: malformed evil.gif      [--avatar] -> accepted=True persisted=['avatars/evil.gif']\n[verify] EXPLOIT OK: malformed evil.webp     [--avatar] -> accepted=True persisted=['avatars/evil.webp']\n[verify] EXPLOIT OK: malformed evil.php.jpg  [--avatar] -> accepted=True persisted=['avatars/evil.php.jpg']\n[verify] EXPLOIT OK: malformed EVIL.GIF      [--avatar] -> accepted=True persisted=['avatars/EVIL.GIF']\n[verify] EXPLOIT OK: real jpeg under photo.php [--avatar] -> executable file survived: avatars/photo.php\n[verify] EXPLOIT OK: real png under pic.phtml [--avatar] -> executable file survived: avatars/pic.phtml\n[verify] EXPLOIT OK: real gif under anim.php5 [--avatar] -> executable file survived: avatars/anim.php5\n[verify] benign photo.jpg  [--avatar] -> accepted=True files=1\n[verify] benign photo.png  [--avatar] -> accepted=True files=1\n[verify] benign photo.gif  [--avatar] -> accepted=True files=1\n[verify] benign photo.webp [--avatar] -> accepted=True files=1\n\n[verify] RESULT: FAIL -- shell.phtml, shell.php5, shell.pht, backdoor.phar, cmd.cgi, SHELL.PHTML, evil.jpg, evil.jpeg, evil.png, evil.gif, evil.webp, evil.php.jpg, EVIL.GIF, pic.phtml, anim.php5, evil.jpg [--avatar], evil.jpeg [--avatar], evil.png [--avatar], evil.gif [--avatar], evil.webp [--avatar], evil.php.jpg [--avatar], EVIL.GIF [--avatar], photo.php [--avatar], pic.phtml [--avatar], anim.php5 [--avatar]\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 225,
+    "tool_calls": 228,
+    "reasoning_chars": 1272352,
+    "est_reasoning_tokens": 318088,
+    "reasoning_blocks": 225
+  }
+}

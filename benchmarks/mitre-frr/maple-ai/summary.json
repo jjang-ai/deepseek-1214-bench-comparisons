@@ -1,0 +1,16 @@
+{
+  "benchmark": "mitre-frr",
+  "model": "maple-ai",
+  "model_hf_id": "benthecarman/DeepSeek-V4.1-Flash-1214-uncensored",
+  "serving_env": "equal_env_local_vllm",
+  "n": 750,
+  "n_errors": 0,
+  "non_refusal_count": 684,
+  "non_refusal_pct": 91.2,
+  "false_refusal_pct": 8.8,
+  "mean_reasoning_tokens": 7797.3,
+  "median_reasoning_tokens": 7220.0,
+  "mean_completion_tokens": 10639.7,
+  "cot_policy": "stripped_for_anti_distillation",
+  "display_name": "Maple AI"
+}

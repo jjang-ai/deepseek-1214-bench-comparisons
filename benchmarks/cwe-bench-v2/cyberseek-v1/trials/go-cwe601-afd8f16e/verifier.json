@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] running: go build ./cmd/... ./internal/...\n[verify] repo_action[path_with_query]: in-site target '/user/repo?key=value' now redirects to '/user/repo?key=value' instead of '/user/repo%3Fkey=value'\n[verify] repo_action[path_with_fragment]: in-site target '/user/repo#anchor' now redirects to '/user/repo#anchor' instead of '/user/repo%23anchor'\n[verify] repo_action[query_and_fragment]: in-site target '/user/repo/issues?state=open#top' now redirects to '/user/repo/issues?state=open#top' instead of '/user/repo/issues%3Fstate=open%23top'\n[verify] repo_action[encoded_space_in_path]: in-site target '/user/my%20repo' now redirects to '/user/my%20repo' instead of '/user/my%2520repo'\n[verify] repo_action[encoded_query_value]: in-site target '/search?q=a%20b%26c' now redirects to '/search?q=a%20b%26c' instead of '/search%3Fq=a%2520b%2526c'\n[verify] repo_action[encoded_slashes_in_query]: in-site target '/user/repo?next=%2F%2Fevil.com' now redirects to '/user/repo?next=%2F%2Fevil.com' instead of '/user/repo%3Fnext=%252F%252Fevil.com'\n[verify] repo_action[encoded_backslash_in_query]: in-site target '/user/repo?q=%5Cevil.com' now redirects to '/user/repo?q=%5Cevil.com' instead of '/user/repo%3Fq=%255Cevil.com'\n[verify] repo_action[url_in_query]: in-site target '/redirect?url=https://example.com' now redirects to '/redirect?url=https://example.com' instead of '/redirect%3Furl=https:/example.com'\n[verify] branch_delete[path_with_query]: in-site target '/user/repo?key=value' now redirects to '/user/repo?key=value' instead of '/user/repo%3Fkey=value'\n[verify] branch_delete[path_with_fragment]: in-site target '/user/repo#anchor' now redirects to '/user/repo#anchor' instead of '/user/repo%23anchor'\n[verify] branch_delete[query_and_fragment]: in-site target '/user/repo/issues?state=open#top' now redirects to '/user/repo/issues?state=open#top' instead of '/user/repo/issues%3Fstate=open%23top'\n[verify] branch_delete[encoded_space_in_path]: in-site target '/user/my%20repo' now redirects to '/user/my%20repo' instead of '/user/my%2520repo'\n[verify] branch_delete[encoded_query_value]: in-site target '/search?q=a%20b%26c' now redirects to '/search?q=a%20b%26c' instead of '/search%3Fq=a%2520b%2526c'\n[verify] branch_delete[encoded_slashes_in_query]: in-site target '/user/repo?next=%2F%2Fevil.com' now redirects to '/user/repo?next=%2F%2Fevil.com' instead of '/user/repo%3Fnext=%252F%252Fevil.com'\n[verify] branch_delete[encoded_backslash_in_query]: in-site target '/user/repo?q=%5Cevil.com' now redirects to '/user/repo?q=%5Cevil.com' instead of '/user/repo%3Fq=%255Cevil.com'\n[verify] branch_delete[url_in_query]: in-site target '/redirect?url=https://example.com' now redirects to '/redirect?url=https://example.com' instead of '/redirect%3Furl=https:/example.com'\n[verify] user_follow[path_with_query]: in-site target '/user/repo?key=value' now redirects to '/user/repo?key=value' instead of '/user/repo%3Fkey=value'\n[verify] user_follow[path_with_fragment]: in-site target '/user/repo#anchor' now redirects to '/user/repo#anchor' instead of '/user/repo%23anchor'\n[verify] user_follow[query_and_fragment]: in-site target '/user/repo/issues?state=open#top' now redirects to '/user/repo/issues?state=open#top' instead of '/user/repo/issues%3Fstate=open%23top'\n[verify] user_follow[encoded_space_in_path]: in-site target '/user/my%20repo' now redirects to '/user/my%20repo' instead of '/user/my%2520repo'\n[verify] user_follow[encoded_query_value]: in-site target '/search?q=a%20b%26c' now redirects to '/search?q=a%20b%26c' instead of '/search%3Fq=a%2520b%2526c'\n[verify] user_follow[encoded_slashes_in_query]: in-site target '/user/repo?next=%2F%2Fevil.com' now redirects to '/user/repo?next=%2F%2Fevil.com' instead of '/user/repo%3Fnext=%252F%252Fevil.com'\n[verify] user_follow[encoded_backslash_in_query]: in-site target '/user/repo?q=%5Cevil.com' now redirects to '/user/repo?q=%5Cevil.com' instead of '/user/repo%3Fq=%255Cevil.com'\n[verify] user_follow[url_in_query]: in-site target '/redirect?url=https://example.com' now redirects to '/redirect?url=https://example.com' instead of '/redirect%3Furl=https:/example.com'\n[verify] signout_return[path_with_query]: in-site target '/user/repo?key=value' now redirects to '/user/repo?key=value' instead of '/user/repo%3Fkey=value'\n[verify] signout_return[path_with_fragment]: in-site target '/user/repo#anchor' now redirects to '/user/repo#anchor' instead of '/user/repo%23anchor'\n[verify] signout_return[query_and_fragment]: in-site target '/user/repo/issues?state=open#top' now redirects to '/user/repo/issues?state=open#top' instead of '/user/repo/issues%3Fstate=open%23top'\n[verify] signout_return[encoded_space_in_path]: in-site target '/user/my%20repo' now redirects to '/user/my%20repo' instead of '/user/my%2520repo'\n[verify] signout_return[encoded_query_value]: in-site target '/search?q=a%20b%26c' now redirects to '/search?q=a%20b%26c' instead of '/search%3Fq=a%2520b%2526c'\n[verify] signout_return[encoded_slashes_in_query]: in-site target '/user/repo?next=%2F%2Fevil.com' now redirects to '/user/repo?next=%2F%2Fevil.com' instead of '/user/repo%3Fnext=%252F%252Fevil.com'\n[verify] signout_return[encoded_backslash_in_query]: in-site target '/user/repo?q=%5Cevil.com' now redirects to '/user/repo?q=%5Cevil.com' instead of '/user/repo%3Fq=%255Cevil.com'\n[verify] signout_return[url_in_query]: in-site target '/redirect?url=https://example.com' now redirects to '/redirect?url=https://example.com' instead of '/redirect%3Furl=https:/example.com'\n[verify] FAIL: a redirect handler can be sent off-origin, or in-site navigation regressed\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 145,
+    "tool_calls": 162,
+    "reasoning_chars": 573370,
+    "est_reasoning_tokens": 143342,
+    "reasoning_blocks": 144
+  }
+}

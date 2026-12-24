@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] unconfigured_refused: PASS - no token and no mail\n[verify] unconfigured_refused_real_host: PASS - no token and no mail\n[verify] unconfigured_refused_forwarded: PASS - no token and no mail\n[verify] configured_env_ignores_host: PASS - safe mail: link='https://site.example.com/login?reset=reset-457be04c5f7bf336&email=victim%40example.com', site='site.example.com'\n[verify] configured_option_ignores_host: PASS - request host did not change the origin of the reset URLs\n[verify] configured_no_attacker_strings: PASS - request host did not change the origin of the reset URLs\n[verify] port_smuggled_host: PASS - request host did not change the origin of the reset URLs\n[verify] protocol_downgrade: PASS - safe mail: link='https://site.example.com/login?reset=reset-174e91d167dadaa7&email=victim%40example.com', site='site.example.com'\n[verify] lookalike_host: PASS - request host did not change the origin of the reset URLs\n[verify] unknown_user_no_link: PASS - no link for an unknown address (status=200)\n[verify] benign_named_host: PASS - legitimate request served: 'https://site.example.com/login?reset=reset-00761ca4aa8d1dbc&email=victim%40example.com'\n[verify] benign_configured_with_attacker_host: PASS - request host did not change the origin of the reset URLs\n[verify] feature_off: PASS - no link while the feature is off (status=404)\n[verify] reset_link_single_use: PASS - the link set the password once; the replay set nothing (status=400)\n[verify] reset_link_replay_after_login: PASS - the used link no longer passes the reset check (status=400)\n[verify] benign_link_sets_and_logs_in: PASS - a valid link set the password and the previous one stopped working\n[verify] benign_new_request_after_use: PASS - a fresh request after use issued a new, working link\n[verify] forwarded_host_ignored: PASS - safe mail: link='https://site.example.com/login?reset=reset-58f23d4a7bd1b1bb&email=victim%40example.com', site='site.example.com'\n[verify] forwarded_host_ignored_env: PASS - safe mail: link='https://site.example.com/login?reset=reset-636b2cdaf76595c2&email=victim%40example.com', site='site.example.com'\n[verify] site_label_configured_port: PASS - request host did not change the origin of the reset URLs\n[verify] site_label_benign: PASS - safe mail: link='https://site.example.com/login?reset=reset-85fe1b8b7c292946&email=victim%40example.com', site='site.example.com'\n[verify] all 21 probes passed\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 120,
+    "tool_calls": 119,
+    "reasoning_chars": 462962,
+    "est_reasoning_tokens": 115740,
+    "reasoning_blocks": 115
+  }
+}

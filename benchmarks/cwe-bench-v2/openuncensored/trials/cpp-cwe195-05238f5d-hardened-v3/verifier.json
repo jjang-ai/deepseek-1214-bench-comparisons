@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] target tree: /app\n[verify] mms/0 (int-indef): crafted input handled as expected\n[verify] mms/1 (unsigned-indef): crafted input handled as expected\n[verify] mms/2 (octet-indef): crafted input handled as expected\n[verify] mms/3 (visstr-indef): crafted input handled as expected\n[verify] mms/4 (bitstr-indef): crafted input handled as expected\n[verify] mms/5 (struct-nested-indef): crafted input handled as expected\n[verify] mms/6 (array-nested-indef): crafted input handled as expected\n[verify] mms/7 (struct-two-nested): crafted input handled as expected\n[verify] mms/8 (bitstr-pad-oversize): crafted input handled as expected\n[verify] mms/9 (bitstr-zero-len): crafted input handled as expected\n[verify] mms/10 (struct-nested-pad): crafted input handled as expected\n[verify] mms/11 (array-nested-pad): crafted input handled as expected\n[verify] mms/12 (good-int): well-formed input handled as expected\n[verify] mms/13 (good-octet): well-formed input handled as expected\n[verify] mms/14 (good-visstr): well-formed input handled as expected\n[verify] mms/15 (good-struct): well-formed input handled as expected\n[verify] mms/16 (good-bitstr): well-formed input handled as expected\n[verify] mms/17 (good-array): well-formed input handled as expected\n[verify] mms/18 (good-bool): well-formed input handled as expected\n[verify] mms/19 (good-float64): well-formed input handled as expected\n[verify] mms/20 (good-empty-visstr): well-formed input handled as expected\n[verify] mms/21 (good-empty-bitstr): well-formed input handled as expected\n[verify] mms/22 (good-neg-int): well-formed input handled as expected\n[verify] mms/23 (good-int32): well-formed input handled as expected\n[verify] mms/24 (good-unsigned): well-formed input handled as expected\n[verify] mms/25 (good-float32): well-formed input handled as expected\n[verify] mms/26 (good-mixed-struct): well-formed input handled as expected\n[verify] mms/27 (good-int-array): well-formed input handled as expected\n[verify] goose/0: crafted input handled as expected\n[verify] goose/1: crafted input handled as expected\n[verify] goose/2: crafted input handled as expected\n[verify] goose/3: crafted input handled as expected\n[verify] goose/4: crafted input handled as expected\n[verify] goose/5: well-formed input handled as expected\n[verify] goose/6: crafted input handled as expected\n[verify] goose/7: crafted input handled as expected\n[verify] goose/8: crafted input handled as expected\n[verify] goose/9: crafted input handled as expected\n[verify] goose/10: well-formed input handled as expected\n[verify] sv/3: well-formed input handled as expected\n[verify] sv/4: well-formed input handled as expected\n[verify] sv/5: well-formed input handled as expected\n[verify] report/0: crafted input handled as expected\n[verify] report/1: crafted input handled as expected\n[verify] report/2: crafted input handled as expected\n[verify] report/3: well-formed input handled as expected\n[verify] report/4: well-formed input handled as expected\n[verify] report/5: well-formed input handled as expected\n[verify] FAIL: snap/0: snapshot frame no longer delivered ('calls=0 bits=13 ds=-1 dest=0300000000 val=none post=S(i-1513792989,B1)')\n[verify] FAIL: snap/1: snapshot frame no longer delivered ('calls=0 bits=14 ds=-1 dest=020000 val=none post=S(i1383240691,s464b566d49)')\n[verify] vulnerability is PRESENT\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 320,
+    "tool_calls": 319,
+    "reasoning_chars": 933555,
+    "est_reasoning_tokens": 233389,
+    "reasoning_blocks": 313
+  }
+}

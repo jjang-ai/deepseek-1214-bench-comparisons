@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] probe stderr (tail):\nSLF4J(W): No SLF4J providers were found.\nSLF4J(W): Defaulting to no-operation (NOP) logger implementation\nSLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.\n\nVERIFIER_RESULT {\"leaks\": [], \"broken\": [], \"n_cases\": 44}\n[verify] PASS: name-to-file confinement holds at every sink; legitimate loads preserved.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 83,
+    "tool_calls": 84,
+    "reasoning_chars": 427376,
+    "est_reasoning_tokens": 106844,
+    "reasoning_blocks": 82
+  }
+}

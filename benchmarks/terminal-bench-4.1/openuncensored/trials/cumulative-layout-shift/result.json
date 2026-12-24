@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "b7e74b6d-92fd-41fc-b05d-3e89d0c4bf05",
+  "task_name": "terminal-bench/cumulative-layout-shift",
+  "trial_name": "cumulative-layout-shift__8U9XBt9",
+  "trial_uri": "file://<EVAL_ROOT>/results/threeway/openuncensored-eval/tb41_61/openuncensored-tb41-61/cumulative-layout-shift__8U9XBt9",
+  "task_id": {
+    "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/cumulative-layout-shift"
+  },
+  "source": null,
+  "task_checksum": "686fb4724b1cf22db701313bda3122ef7f75d0c500120bc76e198d1072b366d1",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": "<EVAL_ROOT>/tb41_cpu/terminal-bench-cpu-only/cumulative-layout-shift",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    "trial_name": "cumulative-layout-shift__8U9XBt9",
+    "trials_dir": "<EVAL_ROOT>/results/threeway/openuncensored-eval/tb41_61/openuncensored-tb41-61",
+    "install_only": false,
+    "atif_versions": null,
+    "atif_allow_major_conversion": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "dsh_harbor_agent:DSHAgent",
+      "import_path": null,
+      "model_name": "anthropic/DeepSeek-V4.1-Flash-1214",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<LOCAL_ENDPOINT>"
+      ],
+      "kwargs": {
+        "base_url": "<LOCAL_ENDPOINT>",
+        "reasoning_effort": "max",
+        "max_tokens": 49152
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "record": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": 2,
+      "override_memory_mb": 4096,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "c93812ea-5cd3-4700-9e85-ff7a92ae2375",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "deepseek-harness",
+    "version": "unknown",
+    "model_info": {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": null,
+  "verifier_result": null,
+  "verifier_environment_mode": "separate",
+  "exception_info": {
+    "exception_type": "ValueError",
+    "exception_message": "Agent 'deepseek-harness' does not support skills; configured skills require capabilities.skills = True.",
+    "exception_traceback": "Traceback (most recent call last):\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py\", line 620, in run\n    await self._prepare()\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py\", line 662, in _prepare\n    self._validate_agent_capabilities()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py\", line 1872, in _validate_agent_capabilities\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: Agent 'deepseek-harness' does not support skills; configured skills require capabilities.skills = True.\n",
+    "occurred_at": "2026-12-22T07:16:49.093628Z",
+    "policy": {
+      "should_retry": true,
+      "should_grade": true,
+      "has_valid_reward": true
+    }
+  },
+  "started_at": "2026-12-22T07:16:49.037434Z",
+  "finished_at": "2026-12-22T07:16:49.745101Z",
+  "environment_setup": null,
+  "agent_setup": null,
+  "agent_execution": null,
+  "verifier": null,
+  "step_results": null,
+  "reward_valid": false
+}

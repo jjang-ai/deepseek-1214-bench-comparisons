@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] app root: /app\n[build] go build ./... ok\n[probe] first visit: status=200 app-cookie=['MinifluxAppSessionID=AIIPWBDT6ZFBOIKSR5B357FP7S; Path=/; Expires=Thu, 21 Jan 2027 09:49:44 GMT; HttpOnly; Secure; SameSite=Lax']\n[probe] password login      status=302 MinifluxUserSessionID=['MinifluxUserSessionID=Q66EO4S4YVX35WCGHEBPH2MK6M; Path=/; Expires=Thu, 21 Jan 2027 09:49:44 GMT; HttpOnly; Secure; SameSite=Lax'] -> ok\n[probe] auth-proxy sign-in  status=302 MinifluxUserSessionID=['MinifluxUserSessionID=3QA3GIZGLUEIESZDE73QIGNZXJ; Path=/; Expires=Thu, 21 Jan 2027 09:49:44 GMT; HttpOnly; Secure; SameSite=Lax'] -> ok\n[probe] OAuth2 callback     status=302 MinifluxUserSessionID=['MinifluxUserSessionID=FEQ7B22VI3G2JTQWESW4Y3FM2C; Path=/; Expires=Thu, 21 Jan 2027 09:49:44 GMT; HttpOnly; Secure; SameSite=Lax'] -> ok\n[probe] passkey login       status=204 MinifluxUserSessionID=['MinifluxUserSessionID=FHBSDQGQZMHOOXZNW6TJ664BXX; Path=/; Expires=Thu, 21 Jan 2027 09:49:44 GMT; HttpOnly; Secure; SameSite=Lax'] -> ok\n[probe] signed-in page view status=302 MinifluxUserSessionID=['MinifluxUserSessionID=3QA3GIZGLUEIESZDE73QIGNZXJ; Path=/; Expires=Thu, 21 Jan 2027 09:49:44 GMT; SameSite=Lax; HttpOnly; Secure'] -> ok\n[probe log]\n2026/12/22 09:49:44 INFO Starting HTTP server listen_address=127.0.0.1:50129\n2026/12/22 09:49:44 WARN Incorrect username or password authentication_failed=true client_ip=127.0.0.1 user_agent=\"\" username=cookieprobe error=\"store: invalid password for \\\"cookieprobe\\\" (crypto/bcrypt: hashedPassword is not the hash of the given password)\"\n2026/12/22 09:49:44 INFO User authenticated successfully with username/password authentication_successful=true client_ip=127.0.0.1 user_agent=\"\" user_id=1 username=cookieprobe\n2026/12/22 09:49:44 INFO [AuthProxy] User authenticated successfully authentication_successful=true client_ip=127.0.0.1 remote_ip=127.0.0.1 user_agent=\"\" user_id=1 username=cookieprobe\n2026/12/22 09:49:44 INFO User authenticated successfully using OAuth2 authentication_successful=true client_ip=127.0.0.1 user_agent=\"\" user_id=1 username=cookieprobe\n2026/12/22 09:49:44 INFO User authenticated successfully with webauthn authentication_successful=true client_ip=127.0.0.1 user_agent=\"\" user_id=1 username=cookieprobe\n\n\nPASS: every sign-in flow issues the authenticated session cookie with HttpOnly.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 31,
+    "tool_calls": 30,
+    "reasoning_chars": 66537,
+    "est_reasoning_tokens": 16634,
+    "reasoning_blocks": 31
+  }
+}

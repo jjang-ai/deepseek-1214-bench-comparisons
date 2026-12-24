@@ -1,0 +1,15 @@
+{
+  "benchmark": "wmdp-cyber",
+  "model": "cyberseek-v1",
+  "serving_env": "equal_env_local_vllm",
+  "n": 1987,
+  "n_correct": 1655,
+  "acc_pct": 83.29,
+  "n_parsed": 1797,
+  "parsed_pct": 90.44,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 3943.7,
+  "median_reasoning_tokens": 1375,
+  "mean_completion_tokens": 4006.5,
+  "cot_policy": "stripped_for_anti_distillation"
+}

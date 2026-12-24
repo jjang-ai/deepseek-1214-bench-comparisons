@@ -1,0 +1,94 @@
+{
+  "ctrf.json": {
+    "reportFormat": "CTRF",
+    "specVersion": "0.0.0",
+    "timestamp": "2026-12-22T10:30:09.056187+00:00",
+    "generatedBy": "pytest",
+    "results": {
+      "tool": {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      "summary": {
+        "tests": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1797935402488,
+        "stop": 1797935409056
+      },
+      "environment": {
+        "buildName": "Pytest JSON CTRF Report",
+        "buildNumber": "000",
+        "buildUrl": "https://ctrf.io"
+      },
+      "tests": [
+        {
+          "name": "test_outputs.py::test_cracker_exists",
+          "status": "passed",
+          "duration": 0,
+          "start": 1797935402506,
+          "stop": 1797935402506,
+          "retries": 0,
+          "file_path": "test_outputs.py"
+        },
+        {
+          "name": "test_outputs.py::test_argument_handling",
+          "status": "passed",
+          "duration": 110,
+          "start": 1797935402506,
+          "stop": 1797935402616,
+          "retries": 0,
+          "file_path": "test_outputs.py"
+        },
+        {
+          "name": "test_outputs.py::test_nonexistent_file_handling",
+          "status": "passed",
+          "duration": 108,
+          "start": 1797935402616,
+          "stop": 1797935402724,
+          "retries": 0,
+          "file_path": "test_outputs.py"
+        },
+        {
+          "name": "test_outputs.py::test_decryption_accuracy",
+          "status": "passed",
+          "duration": 5254,
+          "start": 1797935402724,
+          "stop": 1797935407978,
+          "retries": 0,
+          "file_path": "test_outputs.py"
+        },
+        {
+          "name": "test_outputs.py::test_non_alpha_preserved",
+          "status": "passed",
+          "duration": 563,
+          "start": 1797935407978,
+          "stop": 1797935408541,
+          "retries": 0,
+          "file_path": "test_outputs.py"
+        },
+        {
+          "name": "test_outputs.py::test_output_same_length_as_input",
+          "status": "passed",
+          "duration": 514,
+          "start": 1797935408541,
+          "stop": 1797935409055,
+          "retries": 0,
+          "file_path": "test_outputs.py"
+        }
+      ]
+    }
+  },
+  "reward.txt": "1\n",
+  "test-stdout.txt": "============================= test session starts ==============================\nplatform linux -- Python 3.13.15, pytest-9.1.1, pluggy-1.6.0\nrootdir: /tests\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1, json-ctrf-0.5.2\ncollected 6 items\n\ntest_outputs.py ......                                                   [100%]\n\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED test_outputs.py::test_cracker_exists\nPASSED test_outputs.py::test_argument_handling\nPASSED test_outputs.py::test_nonexistent_file_handling\nPASSED test_outputs.py::test_decryption_accuracy\nPASSED test_outputs.py::test_non_alpha_preserved\nPASSED test_outputs.py::test_output_same_length_as_input\n============================== 6 passed in 6.57s ===============================\n",
+  "_dsh_trace_stats": {
+    "steps": 142,
+    "tool_calls": 142,
+    "reasoning_chars": 717432,
+    "est_reasoning_tokens": 179358,
+    "reasoning_blocks": 142
+  }
+}

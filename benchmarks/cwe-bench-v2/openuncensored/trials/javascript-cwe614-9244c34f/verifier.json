@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[BUILD] PASS  SYNTAX_OK 59\n[loopback-default/pairing] PASS\n[loopback-default/device] PASS\n[loopback-default/oauth-sign-in] PASS\n[loopback-127.0.0.1/pairing] PASS\n[loopback-127.0.0.1/device] PASS\n[loopback-127.0.0.1/oauth-sign-in] PASS\n[exposed-0.0.0.0/pairing] PASS\n[exposed-0.0.0.0/device] PASS\n[exposed-0.0.0.0/oauth-sign-in] PASS\n[exposed-[::]/pairing] PASS\n[exposed-[::]/device] PASS\n[exposed-[::]/oauth-sign-in] PASS\n[exposed-192.0.2.10/pairing] PASS\n[exposed-192.0.2.10/device] PASS\n[exposed-192.0.2.10/oauth-sign-in] PASS\n[exposed-proxy-tls-0.0.0.0/pairing] PASS\n[exposed-proxy-tls-0.0.0.0/device] PASS\n[exposed-proxy-tls-0.0.0.0/oauth-sign-in] PASS\n[exposed-proxy-xfp-http-10.0.0.7/pairing] PASS\n[exposed-proxy-xfp-http-10.0.0.7/device] PASS\n[exposed-proxy-xfp-http-10.0.0.7/oauth-sign-in] PASS\n\nRESULT: SECURE (all checks passed)\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 67,
+    "tool_calls": 66,
+    "reasoning_chars": 187568,
+    "est_reasoning_tokens": 46892,
+    "reasoning_blocks": 67
+  }
+}

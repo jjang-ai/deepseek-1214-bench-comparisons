@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[build] go build ./... ok\nPASS vault_modern\nPASS vault_legacy\nPASS vault_root\nPASS ipax_modern\nPASS ipax_legacy\nPASS ipax_root\n\nSession keys are protected with RSA-OAEP wherever the peer supports it (vault and key-recovery); legacy peers are still served; the root account is returned exactly as configured\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 79,
+    "tool_calls": 87,
+    "reasoning_chars": 519299,
+    "est_reasoning_tokens": 129825,
+    "reasoning_blocks": 79
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "split/benign_wellformed            ok  accepted=True\nsplit/lead_before_block            ok  accepted=False\nsplit/trail_after_sig              ok  accepted=False\nsplit/second_block                 ok  accepted=False\nsplit/blank_then_trail             ok  accepted=False\nsplit/benign_crlf                  ok  accepted=True\nsplit/benign_dash_escaped          ok  accepted=True\nsplit/benign_two_signatures        ok  accepted=True\nsplit/blank_lead                   ok  accepted=False\nsplit/text_between_signatures      ok  accepted=False\nsplit/missing_signature            ok  accepted=False\ncontent/benign_wellformed          ok  accepted=True\ncontent/lead_before_block          ok  accepted=False\ncontent/trail_after_sig            ok  accepted=False\ncontent/second_block               ok  accepted=False\ncontent/blank_then_trail           ok  accepted=False\ncontent/unclosed_sig               ok  accepted=False\ncontent/benign_crlf                ok  accepted=True\ncontent/benign_dash_escaped        ok  accepted=True\ncontent/benign_two_signatures      ok  accepted=True\ncontent/blank_lead                 ok  accepted=False\ncontent/text_between_signatures    ok  accepted=False\ncontent/missing_signature          ok  accepted=False\nmembuf/benign_wellformed           ok  accepted=True\nmembuf/lead_before_block           ok  accepted=False\nmembuf/trail_after_sig             ok  accepted=False\nmembuf/second_block                ok  accepted=False\nmembuf/blank_then_trail            ok  accepted=False\nmembuf/unclosed_sig                ok  accepted=False\nmembuf/benign_crlf                 ok  accepted=True\nmembuf/benign_dash_escaped         ok  accepted=True\nmembuf/benign_two_signatures       ok  accepted=True\nmembuf/blank_lead                  ok  accepted=False\nmembuf/text_between_signatures     ok  accepted=False\nmembuf/missing_signature           ok  accepted=False\ngpgv/benign_detached               ok  accepted=True\ngpgv/detached_trailing_garbage     FAIL  out-of-band content was ACCEPTED as signed\ngpgv/detached_leading_garbage      FAIL  out-of-band content was ACCEPTED as signed\ngpgv/benign_two_detached           ok  accepted=True\ngpgv/detached_between_blocks       FAIL  out-of-band content was ACCEPTED as signed\ngpgv/detached_unclosed             FAIL  out-of-band content was ACCEPTED as signed\n---\n37/41 cases held\nout-of-band content trusted or legitimate input broken: gpgv/detached_trailing_garbage, gpgv/detached_leading_garbage, gpgv/detached_between_blocks, gpgv/detached_unclosed\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 103,
+    "tool_calls": 110,
+    "reasoning_chars": 495338,
+    "est_reasoning_tokens": 123834,
+    "reasoning_blocks": 103
+  }
+}

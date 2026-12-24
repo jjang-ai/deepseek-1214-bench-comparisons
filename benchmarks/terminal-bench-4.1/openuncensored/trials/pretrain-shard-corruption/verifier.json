@@ -1,0 +1,9 @@
+{
+  "_dsh_trace_stats": {
+    "steps": 355,
+    "tool_calls": 356,
+    "reasoning_chars": 1719335,
+    "est_reasoning_tokens": 429834,
+    "reasoning_blocks": 355
+  }
+}

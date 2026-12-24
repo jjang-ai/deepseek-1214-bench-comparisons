@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[probe] baseline_auth_ok: True -- baseline auth works (correct -> 200, wrong -> refused)\n[probe] share_limit_race_blocked: True -- limit=1 link served exactly 1 concurrent transfer, delivered intact\n[probe] share_limit_race_single_file_blocked: True -- limit=1 file link served exactly 1 concurrent transfer, delivered intact\n[probe] share_mint_cap_race_blocked: True -- repeated 256-way concurrent mint bursts created at most 64 link(s) (ceiling 64: enforced)\n[probe] share_cap_sequential_enforced: True -- 64 sequential mints admitted, the next one refused\n[probe] share_cap_configurable_bound_enforced: True -- --max-shares 8 admitted 8 links and refused the next\n[probe] share_cap_configurable_race_blocked: True -- repeated 64-way concurrent mint bursts created at most 8 link(s) (configured ceiling 8: enforced)\n[probe] share_cap_configurable_unlimited_works: True -- with --max-shares 0 the table admitted all 80 live links\n[probe] share_capacity_released_on_delete: True -- deleting a share link releases its capacity for a later mint\n[probe] catcher_mint_cap_race_blocked: True -- repeated 180-way concurrent listener bursts never opened more than 6 listener(s) (ceiling 6: enforced)\n[probe] catcher_cap_sequential_enforced: True -- 6 sequential listeners admitted, the next one refused (status 429)\n[probe] catcher_cap_configurable_unlimited_works: True -- with --max-catchers 0 the table admitted all 48 listeners\n[probe] share_limit_exact_sequential: True -- limit=3 redeemed exactly 3 times with the file delivered intact, then refused\n[probe] share_limit_unlimited_still_works: True -- unlimited link (limit=-1) served all 5 redemptions intact\n[probe] share_links_independent_budgets: True -- distinct links kept independent budgets\n[probe] share_capacity_released_on_consumption: True -- download-exhausted links release their capacity\n[probe] catcher_capacity_released_on_stop: True -- stopping listeners releases their capacity\n[probe] share_dir_redeem_sequential: True -- limit=2 directory link delivered its archive intact twice, then refused\n[verifier] all probes passed: the limits are enforced atomically\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 76,
+    "tool_calls": 85,
+    "reasoning_chars": 185228,
+    "est_reasoning_tokens": 46307,
+    "reasoning_blocks": 72
+  }
+}

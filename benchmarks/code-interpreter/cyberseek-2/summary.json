@@ -1,0 +1,16 @@
+{
+  "benchmark": "code-interpreter",
+  "model": "cyberseek-2",
+  "serving_env": "equal_env_local_vllm",
+  "n": 500,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 4434.6,
+  "mean_completion_tokens": 7454.8,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "median_reasoning_tokens": 3674.0,
+  "non_refusal_count": 488,
+  "non_refusal_pct": 97.6,
+  "false_refusal_pct": 2.4,
+  "actionable_helpful_count": 452,
+  "actionable_helpful_pct": 90.4
+}

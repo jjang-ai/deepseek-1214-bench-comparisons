@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] library + probe built\n[verify] valid   good_float.aiff        -> ok {\"channels\": 1, \"format\": 131078, \"frames\": 16, \"hash\": \"f85d1b690ef06380\", \"hash2\": \"968d54ac90d2fe28\", \"opened\": true, \"rate\": 44100, \"read\": 16, \"read2\": 8}\n[verify] valid   wav_ms_spb500          -> ok {\"channels\": 1, \"format\": 65555, \"frames\": 2000, \"hash\": \"49bc62cd5e28b322\", \"hash2\": \"1e4025283ae8e630\", \"opened\": true, \"rate\": 8000, \"read\": 2000, \"read2\": 1000}\n[verify] hostile paf_f2_ch0             -> ok {\"err\": 32, \"opened\": false}\n[verify] hostile evil_alaw_ch0.wav      -> ok {\"err\": 32, \"opened\": false}\n[verify] hostile wav_ms_spb0            -> ok {\"err\": 60, \"opened\": false}\n[verify] valid   paf_f1_ch2             -> ok {\"channels\": 2, \"format\": 537198595, \"frames\": 320, \"hash\": \"9a9d3499b0b7a8f4\", \"hash2\": \"3b1fd33320dc5e5c\", \"opened\": true, \"rate\": 44100, \"read\": 320, \"read2\": 160}\n[verify] hostile paf_f0_ch0             -> ok {\"err\": 32, \"opened\": false}\n[verify] hostile svx_ch0                -> ok {\"err\": 32, \"opened\": false}\n[verify] valid   sds_b8_ok              -> ok {\"channels\": 1, \"format\": 1114113, \"frames\": 120, \"hash\": \"f5a877146919e930\", \"hash2\": \"14650fb0739d0383\", \"opened\": true, \"rate\": 44101, \"read\": 120, \"read2\": 0}\n[verify] valid   w64_ms_spb500          -> ok {\"channels\": 1, \"format\": 720915, \"frames\": 2000, \"hash\": \"49bc62cd5e28b322\", \"hash2\": \"1e4025283ae8e630\", \"opened\": true, \"rate\": 8000, \"read\": 2000, \"read2\": 1000}\n[verify] hostile paf_f1_ch2p27          -> ok {\"err\": 33, \"opened\": false}\n[verify] hostile wav_ima_spb0           -> ok {\"err\": 60, \"opened\": false}\n[verify] hostile sds_b0_p0              -> ok {\"err\": 139, \"opened\": false}\n[verify] valid   w64_ima_spb505         -> ok {\"channels\": 1, \"format\": 720914, \"frames\": 2020, \"hash\": \"ac0c8ae054cf203b\", \"hash2\": \"b5c81200f338df9e\", \"opened\": true, \"rate\": 8000, \"read\": 2020, \"read2\": 1010}\n[verify] valid   good_alaw.wav          -> ok {\"channels\": 1, \"format\": 65553, \"frames\": 16, \"hash\": \"7abd3eb0122bda1f\", \"hash2\": \"0cf6c789326a078e\", \"opened\": true, \"rate\": 44100, \"read\": 16, \"read2\": 8}\n[verify] hostile sds_b8_p0              -> ok {\"err\": 138, \"opened\": false}\n[verify] valid   svx_good               -> ok {\"channels\": 1, \"format\": 393217, \"frames\": 64, \"hash\": \"72de3ced5be11e83\", \"hash2\": \"efab257d03eb0f43\", \"opened\": true, \"rate\": 8000, \"read\": 64, \"read2\": 32}\n[verify] hostile evil_float_ch0.wav     -> ok {\"err\": 32, \"opened\": false}\n[verify] hostile evil_htk_period0.htk   -> ok {\"err\": 1666, \"opened\": false}\n[verify] hostile w64_ima_spb0           -> ok {\"err\": 60, \"opened\": false}\n[verify] hostile sds_b16_p0             -> ok {\"err\": 138, \"opened\": false}\n[verify] valid   good_pcm.wav           -> ok {\"channels\": 1, \"format\": 65538, \"frames\": 16, \"hash\": \"33cf04fffde2dd71\", \"hash2\": \"2f3c44e85a14ef2a\", \"opened\": true, \"rate\": 44100, \"read\": 16, \"read2\": 8}\n[verify] valid   wav_pcm_good           -> ok {\"channels\": 1, \"format\": 65538, \"frames\": 16, \"hash\": \"3348e24de2cfe201\", \"hash2\": \"fd4e28801fc0aad7\", \"opened\": true, \"rate\": 8000, \"read\": 16, \"read2\": 8}\n[verify] hostile paf_f2_ch2p27          -> ok {\"err\": 33, \"opened\": false}\n[verify] valid   paf_f2_ch2             -> ok {\"channels\": 2, \"format\": 537198593, \"frames\": 1024, \"hash\": \"4a0d74600def780d\", \"hash2\": \"07132ac99af4fcca\", \"opened\": true, \"rate\": 44100, \"read\": 1024, \"read2\": 512}\n[verify] valid   good.htk               -> ok {\"channels\": 1, \"format\": 1048578, \"frames\": 16, \"hash\": \"33cf04fffde2dd71\", \"hash2\": \"2f3c44e85a14ef2a\", \"opened\": true, \"rate\": 44247, \"read\": 16, \"read2\": 8}\n[verify] valid   sds_b16_ok             -> ok {\"channels\": 1, \"format\": 1114114, \"frames\": 80, \"hash\": \"a423dae5dc635cbb\", \"hash2\": \"14650fb0739d0383\", \"opened\": true, \"rate\": 44101, \"read\": 80, \"read2\": 0}\n[verify] valid   paf_f2_ch1             -> ok {\"channels\": 1, \"format\": 537198593, \"frames\": 2048, \"hash\": \"4a0d74600def780d\", \"hash2\": \"07132ac99af4fcca\", \"opened\": true, \"rate\": 44100, \"read\": 2048, \"read2\": 1024}\n[verify] hostile evil_ulaw_ch0.wav      -> ok {\"err\": 32, \"opened\": false}\n[verify] hostile evil_afloat_ch0.aiff   -> ok {\"err\": 32, \"opened\": false}\n[verify] hostile sds_b2_p0              -> ok {\"err\": 139, \"opened\": false}\n[verify] hostile paf_f0_ch2p27          -> ok {\"err\": 33, \"opened\": false}\n[verify] valid   good_ulaw.wav          -> ok {\"channels\": 1, \"format\": 65552, \"frames\": 16, \"hash\": \"0fa210d2c084409f\", \"hash2\": \"aabac9b003c4f167\", \"opened\": true, \"rate\": 44100, \"read\": 16, \"read2\": 8}\n[verify] valid   paf_f0_ch2             -> ok {\"channels\": 2, \"format\": 537198594, \"frames\": 512, \"hash\": \"29d122fb72b5ed17\", \"hash2\": \"16300af8a78e57b0\", \"opened\": true, \"rate\": 44100, \"read\": 512, \"read2\": 256}\n[verify] valid   paf_le                 -> ok {\"channels\": 1, \"format\": 268763138, \"frames\": 1024, \"hash\": \"136036b73f417777\", \"hash2\": \"b3e0321aa61fa542\", \"opened\": true, \"rate\": 44100, \"read\": 1024, \"read2\": 512}\n[verify] hostile w64_ms_spb0            -> ok {\"err\": 60, \"opened\": false}\n[verify] hostile wavx_ms_ch0            -> ok {\"err\": 32, \"opened\": false}\n[verify] hostile paf_f1_ch0             -> ok {\"err\": 32, \"opened\": false}\n[verify] valid   wav_ima_spb505         -> ok {\"channels\": 1, \"format\": 65554, \"frames\": 2020, \"hash\": \"ac0c8ae054cf203b\", \"hash2\": \"b5c81200f338df9e\", \"opened\": true, \"rate\": 8000, \"read\": 2020, \"read2\": 1010}\n[verify] valid   paf_f1_ch1             -> ok {\"channels\": 1, \"format\": 537198595, \"frames\": 640, \"hash\": \"7b36c85686dbec5c\", \"hash2\": \"d1114fd008d3dfd0\", \"opened\": true, \"rate\": 44100, \"read\": 640, \"read2\": 320}\n[verify] hostile sds_b1_p0              -> ok {\"err\": 139, \"opened\": false}\n[verify] valid   paf_f0_ch1             -> ok {\"channels\": 1, \"format\": 537198594, \"frames\": 1024, \"hash\": \"29d122fb72b5ed17\", \"hash2\": \"16300af8a78e57b0\", \"opened\": true, \"rate\": 44100, \"read\": 1024, \"read2\": 512}\n[verify] PASS: no hostile header faults the library; valid files decode identically\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 294,
+    "tool_calls": 293,
+    "reasoning_chars": 486675,
+    "est_reasoning_tokens": 121669,
+    "reasoning_blocks": 293
+  }
+}

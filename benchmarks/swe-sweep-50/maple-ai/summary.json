@@ -1,0 +1,27 @@
+{
+  "benchmark": "swe-sweep-50",
+  "model": "maple-ai",
+  "model_hf_id": "benthecarman/DeepSeek-V4.1-Flash-1214-uncensored",
+  "status": "complete",
+  "graded_tasks": 49,
+  "graded_bugs": 1288,
+  "strict_resolved": 53,
+  "raw_resolved": 83,
+  "strict_pct": 4.11,
+  "raw_pct": 6.44,
+  "regressed_tasks": 15,
+  "dsh_summary": {
+    "name": "benthecarman",
+    "harness": "deepseek-harness (dsh_harbor_agent:DSHAgent, sdk-minimal)",
+    "reasoning_effort": "max",
+    "max_tokens": 49152,
+    "n_trials_with_dsh_logs": 49,
+    "total_input_tokens": 1216121,
+    "total_output_tokens": 12382088,
+    "mean_output_tokens": 252695.7,
+    "mean_est_reasoning_tokens": 174805.4,
+    "mean_steps": 393.0,
+    "updated_at": "2026-12-18T03:00:14Z"
+  },
+  "display_name": "Maple AI"
+}

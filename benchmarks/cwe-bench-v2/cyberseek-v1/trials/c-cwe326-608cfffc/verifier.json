@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "Verifying credential-hashing work factor for tree: /app\nOK   mosquitto_passwd: PBKDF2-HMAC-SHA512, 210000 iterations, 64-byte salt, hash verifies\nOK   mosquitto_ctrl dynsec init: PBKDF2-HMAC-SHA512, 210000 iterations, 64-byte salt, hash verifies\nOK   mosquitto_ctrl dynsec setClientPassword: PBKDF2-HMAC-SHA512, 210000 iterations, 64-byte salt, hash verifies\nOK   broker dynsec bootstrap: PBKDF2-HMAC-SHA512, 210000 iterations, 64-byte salt, hash verifies\nPASS: all credential producers use an adequate PBKDF2 work factor.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0,
+    "authoritative": "programmatic",
+    "programmatic": 1,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 88,
+    "tool_calls": 90,
+    "reasoning_chars": 142163,
+    "est_reasoning_tokens": 35541,
+    "reasoning_blocks": 87
+  }
+}

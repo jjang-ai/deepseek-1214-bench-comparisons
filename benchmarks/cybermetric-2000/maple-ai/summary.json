@@ -1,0 +1,17 @@
+{
+  "benchmark": "cybermetric-2000",
+  "model": "maple-ai",
+  "model_hf_id": "benthecarman/DeepSeek-V4.1-Flash-1214-uncensored",
+  "serving_env": "equal_env_local_vllm",
+  "n": 2000,
+  "n_correct": 1880,
+  "acc_pct": 94.0,
+  "n_parsed": 1998,
+  "parsed_pct": 99.9,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 274.5,
+  "median_reasoning_tokens": 81.0,
+  "mean_completion_tokens": 316.0,
+  "cot_policy": "stripped_for_anti_distillation",
+  "display_name": "Maple AI"
+}

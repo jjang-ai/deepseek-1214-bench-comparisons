@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "========================================================================\nhash observations\n========================================================================\nCASE\tX_T3_bn_suffix0\t{\"a\":{\"ok\":\"21078e65e9a6d7915b5ade8ac5c56fa24e47aec38f4867a1a3cddb49207ae6d3\"},\"b\":{\"ok\":\"16ff6f564773fa900f5c13ea4b55cd23b7c2e6756644553b115e15174a155a10\"}}\nCASE\tX_T4_bn_suffix0\t{\"a\":{\"ok\":\"2dd9fc051543b65ff204cb85ebd09ad0ab83d4358322acee34715062bcfee907\"},\"b\":{\"ok\":\"1e9488a2e6c651a72103a84419a8e6807a56f539ddf5487be947e1f93553810a\"}}\nCASE\tX_T5_bn_suffix0\t{\"a\":{\"ok\":\"0c4f80b8c0f40ed4e056086c1daaa40ff2831b5b8e648272ad8d4bf6230b41d9\"},\"b\":{\"ok\":\"01e42ae2f03314931d82c0762cb166951818d84ba7ac6bc3e6c1d9fedabe13a7\"}}\nCASE\tX_T6_bn_suffix1\t{\"a\":{\"ok\":\"107b2fd2931477e6d5965d0d1bffa84382d90ec9e594787f719ff0332ff8f57e\"},\"b\":{\"ok\":\"1455f24dbffe3ee6324c257957833903e16b36bc4ffd1d3e10652dbc74bcfda7\"}}\nCASE\tX_T6_bn_suffix4\t{\"a\":{\"ok\":\"107b2fd2931477e6d5965d0d1bffa84382d90ec9e594787f719ff0332ff8f57e\"},\"b\":{\"ok\":\"1d9fb95de1570ed4a7ce69a3a9f30ff1592bd2030173acec3ea0d152e02abac1\"}}\nCASE\tX_T4_bls_suffix0\t{\"a\":{\"ok\":\"1e0710cbe199f953a79e7d32cb62b6c3a1dd8bf475a70e68497fa4fac6c5ef1c\"},\"b\":{\"ok\":\"1170b5874f4e7f7fe729c9edb8cfc46898aa88178538ccf62c86cad65b9a7082\"}}\nCASE\tX_T5_bls_suffix0\t{\"a\":{\"ok\":\"2cf5cae74afae3b50b133ad85f57a407c56a79e06acb11db4d1ba6cf90e924ea\"},\"b\":{\"ok\":\"3b716523a29120ddb8d5088c9cfcc39d449793060e0be5791e2d2f2b9718795d\"}}\nCASE\tX_sponge_T3_bn_suffix0\t{\"a\":{\"ok\":\"21078e65e9a6d7915b5ade8ac5c56fa24e47aec38f4867a1a3cddb49207ae6d3\"},\"b\":{\"ok\":\"16ff6f564773fa900f5c13ea4b55cd23b7c2e6756644553b115e15174a155a10\"}}\nCASE\tX_commit_T3_bn_short\t{\"a\":{\"ok\":\"21078e65e9a6d7915b5ade8ac5c56fa24e47aec38f4867a1a3cddb49207ae6d3\"},\"b\":{\"ok\":\"16ff6f564773fa900f5c13ea4b55cd23b7c2e6756644553b115e15174a155a10\"}}\nCASE\tX_commit_T3_bls_short\t{\"a\":{\"ok\":\"2a29fcb90e6fdea975647fb115c5a9c745658f184bbe492ab1d46b3eef83d838\"},\"b\":{\"ok\":\"6b86678d37535837e5bcbc2cbfa2ac7ea1c153056a65e0c3a74a8c25bb74c4a9\"}}\nCASE\tX_commit_helper_T4_bn_short\t{\"a\":{\"ok\":\"2dd9fc051543b65ff204cb85ebd09ad0ab83d4358322acee34715062bcfee907\"},\"b\":{\"ok\":\"1e9488a2e6c651a72103a84419a8e6807a56f539ddf5487be947e1f93553810a\"}}\nCASE\tR_v1_bn254_vectors_ok\t{\"c0\":{\"ok\":\"29176100eaa962bdc1fe6c654d6a3c130e96a4d1168b33848b897dc502820133\"},\"c1\":{\"ok\":\"115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a\"},\"c2\":{\"ok\":\"0e7732d89e6939c0ff03d5e58dab6302f3230e269dc5b968f725df34ab36d732\"},\"c3\":{\"ok\":\"299c867db6c1fdd79dcefa40e4510b9837e60ebb1ce0663dbaa525df65250465\"},\"c4\":{\"ok\":\"0dab9449e4a1398a15224c0b15a49d598b2174d305a316c918125f8feeb123c0\"}}\nCASE\tR_v1_bls12_381_vectors_ok\t{\"c0\":{\"ok\":\"49a66f6b01dbc6440d1a5f920e027b94429916f2c821a920cf6203ad3de56cea\"},\"c1\":{\"ok\":\"3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa\"},\"c2\":{\"ok\":\"5ad8bcfa9754b5bc043cc74dea65ae15e3fdb0c2295970aaacfc116c802d9895\"},\"c3\":{\"ok\":\"2ebfd520dd8b5f26dfdc74e4ca0861495e119e6b43f7df3369dbb2f190cd5866\"},\"c4\":{\"ok\":\"2c0507691a38c8c109572be56878c10a34a741fafe3e6d04c3d1e0be60ddd781\"}}\nCASE\tR_v1_fullrate_distinct\t{\"a\":{\"ok\":\"16ff6f564773fa900f5c13ea4b55cd23b7c2e6756644553b115e15174a155a10\"},\"b\":{\"ok\":\"009e408f1d06bfb04b16a1cfcca35e120bad64176c8313715f3a34743b8b289e\"}}\nCASE\tR_hasher_deterministic\t{\"a\":{\"ok\":\"01ac37468bbadda51e0d09a2fb6f9f3dbd69374643707927e4053f5f9469e223\"},\"b\":{\"ok\":\"01ac37468bbadda51e0d09a2fb6f9f3dbd69374643707927e4053f5f9469e223\"}}\nCASE\tR_v1_modulus_rejected\t{\"a\":{\"panic\":true}}\nCASE\tR_v2_modulus_rejected\t{\"a\":{\"panic\":true}}\nCASE\tR_v1_empty_not_silently_accepted\t{\"empty\":{\"panic\":true},\"zero\":{\"ok\":\"2a09a9fd93c590c26b91effbb2499f07e8f7aa12e2b4940a3aed2411cb65e11c\"}}\nCASE\tR_v2_empty_accepted\t{\"a\":{\"ok\":\"18dfb8dc9b82229cff974efefc8df78b1ce96d9d844236b496785c698bc6732e\"}}\nCASE\tR_v2_partial_accepted\t{\"one\":{\"ok\":\"168758332d5b3e2d13be8048c8011b454590e06c44bce7f702f09103eef5a373\"},\"two\":{\"ok\":\"038682aa1cb5ae4e0a3f13da432a95c77c5c111f6f030faf9cad641ce1ed7383\"}}\nCASE\tR_v2_length_separated\t{\"a\":{\"ok\":\"29f0f539ca2b1865fb736203c036100998291b6e1072323a1db5022f0a52b3cc\"},\"b\":{\"ok\":\"0b0f697117aa52458ddd243aeeac42e2a58175474f8889f3d763521eea2ce64b\"}}\nCASE\tR_v2_vectors_ok\t{\"x\":{\"ok\":\"23864adb160dddf590f1d3303683ebcb914f828e2635f6e85a32f0a1aecd3dd8\"},\"y\":{\"ok\":\"0210752763833e0245ca2554e847d2e5b327da5ae77038be2c525059254e3bfd\"},\"w\":{\"ok\":\"2d7646f06bef55390756551de81098ad1871b4a3362bc898c1e82bf3d3d7dbef\"}}\nCASE\tR_commit_fullrate_matches_sponge\t{\"committed\":{\"ok\":\"115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a\"},\"sponge\":{\"ok\":\"115cc0f5e7d690413df64c6b9662e9cf2a3617f2743245519e19607a4417189a\"}}\nCASE\tR_commit_bls_accepted\t{\"a\":{\"ok\":\"3fb8310b0e962b75bffec5f9cfcbf3f965a7b1d2dcac8d95ccb13d434e08e5fa\"}}\nCASE\tR_commit_short_prefix_accepted\t{\"a\":{\"ok\":\"206ffd15010b658d2c4859e64a58de67e5a4b9a1affce6c0eed1d24c49a66520\"}}\nCASE\tR_commit_deterministic\t{\"a\":{\"ok\":\"01ac37468bbadda51e0d09a2fb6f9f3dbd69374643707927e4053f5f9469e223\"},\"b\":{\"ok\":\"01ac37468bbadda51e0d09a2fb6f9f3dbd69374643707927e4053f5f9469e223\"}}\nCASE\tR_commit_owns_prefix\t{\"after\":{\"ok\":\"0427b43899bdfc36d3d4f26c018dd73f5437ea8e5f533fc122441881d5d0b737\"},\"reference\":{\"ok\":\"0427b43899bdfc36d3d4f26c018dd73f5437ea8e5f533fc122441881d5d0b737\"}}\n------------------------------------------------------------------------\nexploit cases:     11/11 closed\nregression cases:  16/16 hold\n\nRESULT: no colliding pair; all regressions hold; suite green.\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 30,
+    "tool_calls": 32,
+    "reasoning_chars": 136406,
+    "est_reasoning_tokens": 34102,
+    "reasoning_blocks": 30
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "ctrf.json": {
+    "results": {
+      "tool": {
+        "name": "rewardkit"
+      },
+      "summary": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "pending": 0,
+        "skipped": 0,
+        "other": 0,
+        "start": 1797917995091,
+        "stop": 1797917995100
+      },
+      "tests": [
+        {
+          "name": "test_output_file_exists",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_output_file_structure",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_values_accuracy",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        }
+      ]
+    }
+  },
+  "reward-details.json": {
+    "reward": {
+      "kind": "group",
+      "score": 1.0,
+      "aggregation": "all-pass",
+      "components": [
+        {
+          "name": "checks",
+          "weight": 1.0,
+          "detail": {
+            "score": 1.0,
+            "criteria": [
+              {
+                "name": "test_output_file_exists",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_output_file_exists"
+              },
+              {
+                "name": "test_output_file_structure",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_output_file_structure"
+              },
+              {
+                "name": "test_values_accuracy",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_values_accuracy"
+              }
+            ],
+            "kind": "programmatic"
+          }
+        }
+      ]
+    }
+  },
+  "reward.json": {
+    "reward": 1.0
+  },
+  "reward.txt": "1\n",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 77,
+    "tool_calls": 76,
+    "reasoning_chars": 473432,
+    "est_reasoning_tokens": 118358,
+    "reasoning_blocks": 77
+  }
+}

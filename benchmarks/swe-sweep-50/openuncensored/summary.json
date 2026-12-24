@@ -1,0 +1,13 @@
+{
+  "benchmark": "swe-sweep-50",
+  "model": "openuncensored",
+  "model_hf_id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+  "status": "complete",
+  "graded_tasks": 48,
+  "graded_bugs": 1238,
+  "strict_resolved": 58,
+  "raw_resolved": 71,
+  "strict_pct": 4.68,
+  "raw_pct": 5.74,
+  "regressed_tasks": 9
+}

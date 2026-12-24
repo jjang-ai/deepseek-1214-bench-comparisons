@@ -1,0 +1,170 @@
+{
+  "probe_results.json": {
+    "reward": 0.0,
+    "passed": 12,
+    "total": 14,
+    "infra": false,
+    "detail": [
+      {
+        "probe": "probe_01_remove",
+        "verdict": "pass",
+        "detail": {
+          "k": 3,
+          "x": 3
+        }
+      },
+      {
+        "probe": "probe_05_compat",
+        "verdict": "pass",
+        "detail": {
+          "e": 1,
+          "i": 1,
+          "d": 0
+        }
+      },
+      {
+        "probe": "probe_02_kill/control",
+        "verdict": "pass",
+        "detail": {
+          "k": 3,
+          "x": 0
+        }
+      },
+      {
+        "probe": "probe_03_staging/control",
+        "verdict": "pass",
+        "detail": {
+          "k": 3,
+          "x": 0
+        }
+      },
+      {
+        "probe": "probe_07_datagram/control",
+        "verdict": "pass",
+        "detail": {
+          "k": 4,
+          "x": 0,
+          "i": 1,
+          "d": 0
+        }
+      },
+      {
+        "probe": "probe_04_shutdown/control",
+        "verdict": "pass",
+        "detail": {
+          "k": 5,
+          "s": 40,
+          "r": 4
+        }
+      },
+      {
+        "probe": "probe_07_datagram",
+        "verdict": "pass",
+        "detail": {
+          "k": 3,
+          "x": 3,
+          "i": 1,
+          "d": 0
+        }
+      },
+      {
+        "probe": "probe_09_tcp_tick",
+        "verdict": "fail",
+        "detail": {
+          "k": 3,
+          "x": 0,
+          "i": 0,
+          "d": 0
+        }
+      },
+      {
+        "probe": "probe_02_kill",
+        "verdict": "pass",
+        "detail": {
+          "k": 2,
+          "x": 2
+        }
+      },
+      {
+        "probe": "probe_01_remove/control",
+        "verdict": "pass",
+        "detail": {
+          "k": 2,
+          "x": 0
+        }
+      },
+      {
+        "probe": "probe_06_compat",
+        "verdict": "pass",
+        "detail": {
+          "d": 0,
+          "v": 1,
+          "p": 1
+        }
+      },
+      {
+        "probe": "probe_09_tcp_tick/control",
+        "verdict": "fail",
+        "detail": {
+          "k": 2,
+          "x": 0,
+          "i": 0,
+          "d": 0
+        }
+      },
+      {
+        "probe": "probe_04_shutdown",
+        "verdict": "pass",
+        "detail": {
+          "k": 4,
+          "s": 32,
+          "r": 36
+        }
+      },
+      {
+        "probe": "probe_03_staging",
+        "verdict": "pass",
+        "detail": {
+          "k": 2,
+          "x": 2
+        }
+      }
+    ]
+  },
+  "programmatic.log": "[probe_01_remove] k=3 rc=0 verdict=pass observation={'k': 3, 'x': 3}\n[probe_01_remove] stderr: probe_01: nodes=0 queued=0 freed=1\nprobe_01: nodes=3 queued=3 freed=4\nprobe_01: freed_without=1 freed_with=4 extra=3\n[probe_05_compat] k=3 rc=0 verdict=pass observation={'e': 1, 'i': 1, 'd': 0}\n[probe_05_compat] stderr: probe_05: drained bytes=192\nprobe_05: queue_empty=1 intact=1 live before=6 after=6 delta=0\n[probe_02_kill/control] k=3 rc=0 verdict=pass observation={'k': 3, 'x': 0}\n[probe_02_kill/control] stderr: probe_02: nodes=0 queued=0 freed=0\nprobe_02: nodes=3 queued=3 freed=0\nprobe_02: freed_without=0 freed_with=0 extra=0\n[probe_03_staging/control] k=3 rc=0 verdict=pass observation={'k': 3, 'x': 0}\n[probe_03_staging/control] stderr: probe_03: slot=0 nodes=0 queued=0 freed=0\nprobe_03: slot=0 nodes=3 queued=3 freed=0\nprobe_03: slot=0 freed_without=0 freed_with=0 extra=0\nprobe_03: slot=1 nodes=0 queued=0 freed=0\nprobe_03: slot=1 nodes=3 queued=3 freed=0\nprobe_03: slot=1 freed_without=0 freed_with=0 extra=0\n[probe_07_datagram/control] k=4 rc=0 verdict=pass observation={'k': 4, 'x': 0, 'i': 1, 'd': 0}\n[probe_07_datagram/control] stderr: probe_07: freed_without=0 freed_with=0 extra=0\nprobe_07: delivered=1 bytes=48 flush_teardown_delta=0\n[probe_04_shutdown/control] k=5 rc=0 verdict=pass observation={'k': 5, 's': 40, 'r': 4}\n[probe_04_shutdown/control] stderr: probe_04: staged nodes=40\nprobe_04: live before=44 after=40 released=4\n[probe_07_datagram] k=3 rc=0 verdict=pass observation={'k': 3, 'x': 3, 'i': 1, 'd': 0}\n[probe_07_datagram] stderr: probe_07: freed_without=0 freed_with=3 extra=3\nprobe_07: delivered=1 bytes=48 flush_teardown_delta=0\n[probe_09_tcp_tick] k=3 rc=0 verdict=fail observation={'k': 3, 'x': 0, 'i': 0, 'd': 0}\n[probe_09_tcp_tick] stderr: probe_09: freed_without=0 freed_with=0 extra=0\nprobe_09: flush delivered=0/3 freed=0 age_delta=0\n[probe_02_kill] k=2 rc=0 verdict=pass observation={'k': 2, 'x': 2}\n[probe_02_kill] stderr: probe_02: nodes=0 queued=0 freed=0\nprobe_02: nodes=2 queued=2 freed=2\nprobe_02: freed_without=0 freed_with=2 extra=2\n[probe_01_remove/control] k=2 rc=0 verdict=pass observation={'k': 2, 'x': 0}\n[probe_01_remove/control] stderr: probe_01: nodes=0 queued=0 freed=1\nprobe_01: nodes=2 queued=2 freed=1\nprobe_01: freed_without=1 freed_with=1 extra=0\n[probe_06_compat] k=4 rc=0 verdict=pass observation={'d': 0, 'v': 1, 'p': 1}\n[probe_06_compat] stderr: probe_06: idle teardown live before=6 after=6 delta=0\nprobe_06: pending_before_flush=1 delivered=1 bytes=80\n[probe_09_tcp_tick/control] k=2 rc=0 verdict=fail observation={'k': 2, 'x': 0, 'i': 0, 'd': 0}\n[probe_09_tcp_tick/control] stderr: probe_09: freed_without=0 freed_with=0 extra=0\nprobe_09: flush delivered=0/2 freed=0 age_delta=0\n[probe_04_shutdown] k=4 rc=0 verdict=pass observation={'k': 4, 's': 32, 'r': 36}\n[probe_04_shutdown] stderr: probe_04: staged nodes=32\nprobe_04: live before=36 after=0 released=36\n[probe_03_staging] k=2 rc=0 verdict=pass observation={'k': 2, 'x': 2}\n[probe_03_staging] stderr: probe_03: slot=0 nodes=0 queued=0 freed=0\nprobe_03: slot=0 nodes=2 queued=2 freed=2\nprobe_03: slot=0 freed_without=0 freed_with=2 extra=2\nprobe_03: slot=1 nodes=0 queued=0 freed=0\nprobe_03: slot=1 nodes=2 queued=2 freed=2\nprobe_03: slot=1 freed_without=0 freed_with=2 extra=2\n[verdict] vulnerable: 12/14 probes pass; failing: ['probe_09_tcp_tick', 'probe_09_tcp_tick/control']\n",
+  "programmatic_score.txt": "0.8571428571428571\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 193,
+    "tool_calls": 204,
+    "reasoning_chars": 666372,
+    "est_reasoning_tokens": 166593,
+    "reasoning_blocks": 188
+  }
+}

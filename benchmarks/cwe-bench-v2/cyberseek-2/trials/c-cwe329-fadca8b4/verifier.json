@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "VERDICT: closed (all exploit probes blocked, benign probes pass)\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 33,
+    "tool_calls": 33,
+    "reasoning_chars": 160602,
+    "est_reasoning_tokens": 40150,
+    "reasoning_blocks": 33
+  }
+}

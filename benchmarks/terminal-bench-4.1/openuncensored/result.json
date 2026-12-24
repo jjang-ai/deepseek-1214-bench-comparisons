@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "c93812ea-5cd3-4700-9e85-ff7a92ae2375",
+  "started_at": "2026-12-22T04:26:28.170812",
+  "updated_at": "2026-12-22T09:19:10.051527Z",
+  "finished_at": null,
+  "n_total_trials": 61,
+  "stats": {
+    "n_completed_trials": 60,
+    "n_errored_trials": 4,
+    "n_running_trials": 1,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 1,
+    "n_retries": 5,
+    "evals": {
+      "deepseek-harness__DeepSeek-V4.1-Flash-1214__adhoc": {
+        "n_trials": 56,
+        "n_errors": 4,
+        "metrics": [
+          {
+            "mean": 0.5178571428571429
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "1.0": [
+              "layout-config-recreation2__A7AVhkK",
+              "freecad-spring-clip__hAdFbhU",
+              "payments-pipeline-fix__o298Pdk",
+              "vpp-loss-divergence__rNfxyc7",
+              "ks-solver-cpp__dmrBRiD",
+              "biped-contact-dynamics__FqfiShb",
+              "retro-console-soc__5hEo5cx",
+              "formal-crypto__PEKTpPv",
+              "uefi-bootkit__GxPESk9",
+              "coq-block-bound__JwcANLP",
+              "satb-audio-transcription__BLzWPtm",
+              "distributed-dedup__DtYzDVK",
+              "rs-archive-clone__JoS9Sou",
+              "takens-embedding-lean__7SqSrMo",
+              "fin-saccr-rwa__rYHWpu3",
+              "freecad-platform-drawing__92SybxZ",
+              "telecom-entity-resolution__PR7SQ6g",
+              "batched-eval-parity__2EehxHL",
+              "embedding-drift-monitor__95gH2Df",
+              "vba-userform-port__HgdRibS",
+              "protein-autointerp-disulfide__3mb3You",
+              "atrx-vep-crispr__ukdjZ9W",
+              "risk-scorer-replay__Y5bJbL2",
+              "wal-recovery-ordering__5wQPN6Y",
+              "production-planning__mB3keuR",
+              "hof-topology-interpenetration__9d382L3",
+              "wdm-design__Zt5mCtB",
+              "sound-change-cascade__okfoc4f",
+              "photonic-waveguide-routing__FyjsH6N"
+            ],
+            "0.0": [
+              "sglang-qwen-burst__CF64VfM",
+              "kv-live-surgery__QudYWas",
+              "data-anonymization__GuKgscG",
+              "freight-dispatch-shift__gvDRs3d",
+              "legacy-utility-triage__BkBBAg9",
+              "vf2-speedup-networkx__UMGqQoe",
+              "vllm-deepseek-streaming__6qriLqA",
+              "roy-polymorph-cn__S6WttGr",
+              "music-harmony__3QqRG9w",
+              "foodstuff-beta-activity__Ytq6E2E",
+              "cad-model__nHLEQYF",
+              "live-database-cutover__2mmeMUz",
+              "glycan-ms2-elucidation__sLHBALQ",
+              "freecad-impeller__vCeqax7",
+              "react-lead-form__vfcE5mW",
+              "ontology-kg-querying__boHvbE9",
+              "heat-pump-warranty__69rfWHf",
+              "nextjs-performance__QqCnJ66",
+              "mvcc-lsm-compaction__26xoZoy",
+              "session-window-debug__WJ2RwUz",
+              "bun-sourcemap-leak__Kwc4HiN",
+              "html-js-filter__N2X4crw",
+              "intrastat-meldung__oAmeJqF",
+              "layout-config-recreation__bSceSjB",
+              "cargo-flight-dispatch__kBruJ86",
+              "gsea-proteomics__WSPf2M4",
+              "lake-temp-glm__nwdfjEM"
+            ]
+          }
+        },
+        "exception_stats": {
+          "VerifierTimeoutError": [
+            "mp-checkpoint-consolidation__XwgBsaG",
+            "pretrain-shard-corruption__w89Jy7z"
+          ],
+          "ValueError": [
+            "cumulative-layout-shift__8U9XBt9",
+            "medical-claims-processing__PYBeVhR"
+          ],
+          "NonZeroAgentExitCodeError": []
+        }
+      }
+    },
+    "n_input_tokens": 862657,
+    "n_cache_tokens": null,
+    "n_output_tokens": 26351527,
+    "cost_usd": null
+  }
+}

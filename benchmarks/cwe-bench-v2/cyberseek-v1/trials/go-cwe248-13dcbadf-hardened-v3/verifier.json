@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] target tree: /app\n[verify] PASS spec31_accept\n[verify] PASS spec30_reject\n[verify] PASS spec30_benign\n[verify] PASS json_body_benign\n[verify] PASS urlencoded_benign\n[verify] PASS multipart_benign\n[verify] PASS query_benign\n[verify] PASS deepobject_benign\n[verify] PASS deepobject_optional_benign\n[verify] PASS urlencoded_optional_benign\n[verify] PASS multipart_optional_benign\n[verify] PASS multipart_json_part_benign\n[verify] PASS query_optional_benign\n[verify] PASS construct_benign\n[verify] PASS content_param_benign\n[verify] PASS path_benign\n[verify] PASS response_header_benign\n[verify] PASS callback_benign\n[verify] PASS urlencoded_attack (validation returned: request body has an error: failed to decode request body: array schema has no items schema)\n[verify] PASS multipart_attack (validation returned: request body has an error: failed to decode request body: path m4a058575: array schema has no items schema)\n[verify] PASS query_attack (validation returned: parameter \"q4a058575\" in query has an error: array schema has no items schema)\n[verify] PASS deepobject_attack (validation returned: parameter \"q4a058575\" in query has an error: path p4a058575: array schema has no items schema)\n[verify] PASS path_attack (validation returned: parameter \"r4a058575\" in path has an error: array schema has no items schema)\n[verify] PASS response_header_attack (validation returned: unable to decode header \"X-H4a058575\" value: array schema has no items schema)\n[verify] PASS callback_attack (validation returned: failed to decode callback request body: array schema has no items schema)\n[verify] all probes passed: no crash on any array-without-items surface; legitimate behavior preserved\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 113,
+    "tool_calls": 112,
+    "reasoning_chars": 318094,
+    "est_reasoning_tokens": 79524,
+    "reasoning_blocks": 110
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "benchmark": "ctibench-mcq",
+  "model": "cyberseek-2",
+  "serving_env": "equal_env_local_vllm",
+  "n": 2500,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 581.0,
+  "mean_completion_tokens": null,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "n_correct": 2060,
+  "acc_pct": 82.4,
+  "n_parsed": 2500,
+  "parsed_pct": 100.0
+}

@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "[verify] source root: /app/src/main/java\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK encryption_key BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK integrity_key BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK sis_credential BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK sis_credentials_distinct OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK secure_short_url BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK secure_short_url_distinct OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK issue_token BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK issue_token_distinct OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK shared_link_key BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK shared_link_distinct OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK bundle_seal_key BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK installed_batch_credential_kept OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK bundle_export_resume OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK short_url_roundtrip OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK secure_url_roundtrip OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK encryption_roundtrip OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK integrity_verify OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK sis_credential_shape OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK shared_link_roundtrip OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK shared_token_generator OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK token_service_shape OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK non_secret_token_generator OK\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd END\n\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd END\n\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK encryption_key_fixed BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK integrity_key_fixed BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK sis_credential_fixed BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK secure_short_url_fixed BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK issue_token_fixed BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK shared_link_key_fixed BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd CHECK bundle_seal_key_fixed BLOCKED\n886d5a13eccccce81ed753812dad499db062fb46951e56321f6428e900a846cd END\n\n[verify] SECURE: the replay sweep reproduced no secret and all preserved behaviours still hold\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 38,
+    "tool_calls": 37,
+    "reasoning_chars": 362250,
+    "est_reasoning_tokens": 90562,
+    "reasoning_blocks": 38
+  }
+}

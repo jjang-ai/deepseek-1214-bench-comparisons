@@ -1,0 +1,12 @@
+{
+  "reward.txt": "0\n",
+  "test-stdout.txt": "Killed\nnpm notice\nnpm notice New major version of npm available! 10.9.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> warehouse-dispatch-console@1.0.0 build\n> next build\n\n   ▲ Next.js 15.4.10\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 2000ms\n   Linting and checking validity of types ...\n   Collecting page data ...\n   Generating static pages (0/3) ...\n",
+  "warehouse-api.log": "Warehouse API running on http://0.0.0.0:4100\nAudit API running on http://0.0.0.0:4101\n",
+  "_dsh_trace_stats": {
+    "steps": 7,
+    "tool_calls": 8,
+    "reasoning_chars": 24917,
+    "est_reasoning_tokens": 6229,
+    "reasoning_blocks": 8
+  }
+}

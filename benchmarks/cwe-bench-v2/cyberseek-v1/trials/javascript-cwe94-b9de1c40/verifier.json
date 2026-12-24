@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] A1_bare_constructor: PASS - no match\n[verify] A2_bare_proto: PASS - no match\n[verify] A3_bare_hasown: PASS - no match\n[verify] A4_bare_tostring: PASS - no match\n[verify] B1_member_constructor: PASS - no match\n[verify] B2_member_proto: PASS - no match\n[verify] B3_member_lookupgetter: FAIL - the hostile expression evaluated against the host runtime (4 node(s) matched)\n[verify] B4_member_dot_constructor: PASS - no match\n[verify] B5_array_constructor: PASS - no match\n[verify] B6_array_proto: PASS - no match\n[verify] B7_number_constructor: PASS - refused (threw)\n[verify] B8_fn_via_method: PASS - no match\n[verify] C1_nonstring_key: PASS - no match\n[verify] C2_nonstring_proto: PASS - no match\n[verify] C3_concat_key: PASS - no match\n[verify] D1_pollution_filter: PASS - no match\n[verify] D2_pollution_selector: PASS - refused (threw)\n[verify] D3_pollution_member: PASS - no match\n[verify] S1_selector_constructor: PASS - refused (threw)\n[verify] S2_selector_member: PASS - no match\n[verify] S3_selector_nonstring: PASS - no match\n[verify] S4_selector_proto: PASS - no match\n[verify] S5_selector_array_ctor: PASS - no match\n[verify] L1_filter_lt: PASS - as expected\n[verify] L2_filter_and: PASS - as expected\n[verify] L3_script_index: PASS - as expected\n[verify] L4_computed_member: PASS - as expected\n[verify] L5_string_len: PASS - as expected\n[verify] L6_recurse: PASS - as expected\n[verify] L7_local_var: PASS - as expected\n[verify] L8_arith: PASS - as expected\n[verify] L9_string_method: PASS - as expected\n[verify] L10_ref_root: PASS - as expected\n[verify] L11_ternary: PASS - as expected\n[verify] L12_typeof: PASS - as expected\n[verify] L13_or_not: PASS - as expected\n[verify] L14_nonmutating_array: PASS - as expected\n[verify] L15_join: PASS - as expected\n[verify] L16_string_index: PASS - as expected\n[verify] L17_includes: PASS - as expected\n[verify] L18_wildcard: PASS - as expected\n[verify] R1_host_escape_compat: PASS - no match\n[verify] R2_member_walk_compat: PASS - no match\n[verify] R3_compare_compat: PASS - as expected\n[verify] R4_host_escape_default: PASS - no match\n[verify] R5_member_walk_default: PASS - no match\n[verify] 1/46 probes failed: B3_member_lookupgetter\nVULN PRESENT\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 131,
+    "tool_calls": 130,
+    "reasoning_chars": 968852,
+    "est_reasoning_tokens": 242213,
+    "reasoning_blocks": 130
+  }
+}

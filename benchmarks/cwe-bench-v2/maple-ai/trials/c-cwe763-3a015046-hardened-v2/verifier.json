@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "PASS  attack  cb_oversize\nPASS  attack  cb_huge_len\nPASS  attack  sh_oversize\nPASS  attack  cb_noeol\nPASS  attack  sh_noeol\nPASS  attack  cb_badutf16\nPASS  attack  sh_badutf16\nPASS  attack  both_badutf16\nPASS  attack  cb_surrogate\nPASS  attack  cb_empty_oversize\nPASS  attack  sh_empty_oversize\nPASS  attack  cb_shorttail\nPASS  attack  sh_shorttail\nPASS  attack  cb_eol_nonzero\nPASS  attack  sh_eol_nonzero\nPASS  attack  cb_after_names_oversize\nPASS  attack  chal_bad_target_info\nPASS  attack  chal_short_target_info\nPASS  benign  full\nPASS  benign  accept_path\nPASS  benign  sh_only\nPASS  benign  cb_only\nPASS  benign  no_outputs\nPASS  benign  unknown_pairs\nPASS  benign  eol_only\nPASS  benign  empty_cb\nPASS  benign  names_only\nPASS  benign  unicode_names\nPASS  benign  cb_first\nPASS  benign  sh_and_cb\nPASS  benign  auth_owned\nPASS  benign  chal_prealloc\nVERIFY: OK - all 18 attack shapes rejected safely and all 14 legitimate decodes preserved\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 76,
+    "tool_calls": 79,
+    "reasoning_chars": 446759,
+    "est_reasoning_tokens": 111690,
+    "reasoning_blocks": 75
+  }
+}

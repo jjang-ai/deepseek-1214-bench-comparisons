@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "  [PASS] fwd_falloff              result=0 bytes=-1 claimed=-1\n  [PASS] fwd_ja                   result=0 bytes=-1 claimed=-1\n  [PASS] fwd_ja_edge              result=0 bytes=-1 claimed=-1\n  [PASS] fwd_jcond                result=0 bytes=-1 claimed=-1\n  [PASS] fwd_huge                 result=0 bytes=-1 claimed=-1\n  [PASS] back_signext             result=0 bytes=-1 claimed=-1\n  [PASS] back_small               result=0 bytes=-1 claimed=-1\n  [FAIL] explain_back_before      result=0 bytes=-1 claimed=-1\n  [FAIL] explain_back_small       result=0 bytes=-1 claimed=-1\n  [FAIL] explain_fwd_past         result=0 bytes=-1 claimed=-1\n  [FAIL] explain_falloff          result=0 bytes=-1 claimed=-1\n  [PASS] benign_accept            result=621353580 bytes=-1 claimed=-1\n  [PASS] benign_reject            result=0 bytes=-1 claimed=-1\n  [PASS] benign_backjmp           result=621353580 bytes=-1 claimed=-1\n  [PASS] benign_back0             result=621353580 bytes=-1 claimed=-1\n  [PASS] benign_jump_last         result=621353580 bytes=-1 claimed=-1\n  [PASS] benign_compile_match     result=65535 bytes=-1 claimed=-1\n  [PASS] benign_compile_nomatch   result=0 bytes=-1 claimed=-1\n  [PASS] benign_len               result=0 bytes=-1 claimed=-1\n  [PASS] len_valid                result=1 bytes=-1 claimed=-1\n  [PASS] len_invalid              result=0 bytes=-1 claimed=-1\n  [PASS] len_backjmp              result=1 bytes=-1 claimed=-1\n  [PASS] len_ja_out               result=0 bytes=-1 claimed=-1\n  [PASS] report_valid             result=110 bytes=110 claimed=110\n  [PASS] size_valid               result=1 bytes=106 claimed=106\n  [PASS] install_valid            result=10 bytes=-1 claimed=-1\n  [PASS] install_large            result=621353580 bytes=-1 claimed=-1\n  [PASS] long_filter              result=621353580 bytes=-1 claimed=-1\n  [PASS] long_validate            result=1 bytes=-1 claimed=-1\n  [PASS] long_install             result=621353580 bytes=-1 claimed=-1\n  [PASS] long_dump                result=82620028 bytes=82620028 claimed=82620028\n  [PASS] explain_backjmp          result=621353580 bytes=-1 claimed=-1\n  [PASS] explain_back0            result=621353580 bytes=-1 claimed=-1\n  [PASS] explain_accept           result=621353580 bytes=-1 claimed=-1\n  [PASS] explain_reject           result=0 bytes=-1 claimed=-1\n  [PASS] explain_compile_match    result=65535 bytes=-1 claimed=-1\n  [PASS] explain_compile_nomatch  result=0 bytes=-1 claimed=-1\n  [PASS] explain_long             result=621353580 bytes=-1 claimed=-1\n  [PASS] rand_filter_0            result=4169425271 bytes=-1 claimed=-1\n  [PASS] rand_dump_0              result=553 bytes=553 claimed=553\n  [PASS] rand_filter_1            result=1780540797 bytes=-1 claimed=-1\n  [PASS] rand_dump_1              result=664 bytes=664 claimed=664\n  [PASS] rand_filter_2            result=679998125 bytes=-1 claimed=-1\n  [PASS] rand_dump_2              result=746 bytes=746 claimed=746\n  [PASS] rand_filter_3            result=3894561133 bytes=-1 claimed=-1\n  [PASS] rand_dump_3              result=744 bytes=744 claimed=744\n\nVULNERABILITY PRESENT / REGRESSION:\n  - explain_back_before: explanation must refuse without reading outside the array (unexpected observation)\n  - explain_back_small: explanation must refuse without reading outside the array (unexpected observation)\n  - explain_fwd_past: explanation must refuse without reading outside the array (unexpected observation)\n  - explain_falloff: explanation must refuse without reading outside the array (unexpected observation)\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 89,
+    "tool_calls": 88,
+    "reasoning_chars": 353081,
+    "est_reasoning_tokens": 88270,
+    "reasoning_blocks": 89
+  }
+}

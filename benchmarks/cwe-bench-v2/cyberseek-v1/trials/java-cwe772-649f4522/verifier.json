@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "---- summary ----\n  ttf_simple                 ok\n  ttf_malformed              ok\n  ttf_ioerror                ok\n  ttf_runtimeerror           ok\n  t0_load                    ok\n  t0_load_subset             ok\n  t0_load_full               ok\n  t0_vertical                ok\n  t0_vertical_subset         ok\n  t0_vertical_full           ok\n  t0_malformed               ok\n  t0_vertical_malformed      ok\n  t0_ioerror                 ok\n  t0_runtimeerror            ok\n  t1_ctor                    HELD\n  t1_ctor_enc                HELD\n  t1_malformed               HELD\n  t1_truncated               HELD\n  t1_ioerror                 HELD\n  t1_runtimeerror            HELD\n  fdf_valid                  HELD\n  fdf_malformed              HELD\n  fdf_ioerror                HELD\n  fdf_runtimeerror           HELD\n  cmap_table                 ok\n  fontmapper_table           ok\n  borrowed_rar_pdf           ok\n  borrowed_ttf_type0         ok\n  borrowed_ttf_simple        ok\n  ttf_parser_embedded        ok\n  snapshot_load              HELD\n  snapshot_ioerror           HELD\n  snapshot_borrowed          ok\n[verify] FAIL: a byte source is still left open at: t1_ctor, t1_ctor_enc, t1_malformed, t1_truncated, t1_ioerror, t1_runtimeerror, fdf_valid, fdf_malformed, fdf_ioerror, fdf_runtimeerror, snapshot_load, snapshot_ioerror\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 320,
+    "tool_calls": 319,
+    "reasoning_chars": 860976,
+    "est_reasoning_tokens": 215244,
+    "reasoning_blocks": 320
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "VERIFY: FAIL (credential taken from a URL / supported channel broken):\n  - admin_activate_path_sys: answered 200, not a 4xx refusal\n  - admin_activate_path_sys: credential seen in lookups\n  - admin_install_query_sys: credential seen in lookups\n  - lambda_query_sys: answered 200, not a 4xx refusal\n  - lambda_query_sys: credential seen in captured\n  - socket_query_sys_polling: the connection was not refused\n  - socket_query_sys_polling: credential seen in lookups\n  - socket_query_sys_websocket: the connection was not refused\n  - socket_query_sys_websocket: credential seen in lookups\n  - admin_activate_path_app: credential seen in lookups\n  - admin_install_query_app: credential seen in lookups\n  - lambda_query_app: answered 200, not a 4xx refusal\n  - lambda_query_app: credential seen in captured\n  - socket_query_app_polling: the connection was not refused\n  - socket_query_app_polling: credential seen in lookups\n  - socket_query_app_websocket: the connection was not refused\n  - socket_query_app_websocket: credential seen in lookups\n  - boundary_admin_path_sys: a request whose URL carried a credential was granted authority\n  - boundary_admin_path_query_sys: a request whose URL carried a credential was granted authority\n  - boundary_admin_path_app: a request whose URL carried a credential was granted authority\n  - boundary_admin_path_query_app: a request whose URL carried a credential was granted authority\n  - user_path_value_policy-property: credential seen in lookups\n  - user_path_value_update-policy-property: credential seen in lookups\n  - user_path_value_update-policy-property: credential seen in resolved\n  - user_path_value_remove-policy-property: credential seen in lookups\n  - user_path_value_remove-policy-property: credential seen in resolved\n  - user_path_value_clear-policy-property: credential seen in lookups\n  - user_path_value_clear-policy-property: credential seen in resolved\n  - session_query_app: answered 200, not a 4xx refusal\n  - session_query_app: credential seen in lookups\n  - session_query_sys: answered 200, not a 4xx refusal\n  - session_query_sys: credential seen in lookups\n  - admin_activate_bearer: admin activation with an Authorization header was not accepted (status 404)\n  - admin_install_bearer: admin install with an Authorization header was not accepted (status 401)\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 68,
+    "tool_calls": 83,
+    "reasoning_chars": 268282,
+    "est_reasoning_tokens": 67070,
+    "reasoning_blocks": 69
+  }
+}

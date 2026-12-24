@@ -1,0 +1,143 @@
+{
+  "ctrf.json": {
+    "results": {
+      "tool": {
+        "name": "rewardkit"
+      },
+      "summary": {
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1797940640360,
+        "stop": 1797940640406
+      },
+      "tests": [
+        {
+          "name": "test_rules_json_exists",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_ordering_txt_exists",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_rules_json_valid_schema",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_ordering_references_known_rules",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_train_exact_match",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_hidden_exact_match",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_determinism",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        }
+      ]
+    }
+  },
+  "reward-details.json": {
+    "reward": {
+      "kind": "group",
+      "score": 1.0,
+      "aggregation": "all-pass",
+      "components": [
+        {
+          "name": "checks",
+          "weight": 1.0,
+          "detail": {
+            "score": 1.0,
+            "criteria": [
+              {
+                "name": "test_rules_json_exists",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_rules_json_exists"
+              },
+              {
+                "name": "test_ordering_txt_exists",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_ordering_txt_exists"
+              },
+              {
+                "name": "test_rules_json_valid_schema",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_rules_json_valid_schema"
+              },
+              {
+                "name": "test_ordering_references_known_rules",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_ordering_references_known_rules"
+              },
+              {
+                "name": "test_train_exact_match",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_train_exact_match"
+              },
+              {
+                "name": "test_hidden_exact_match",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_hidden_exact_match"
+              },
+              {
+                "name": "test_determinism",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_determinism"
+              }
+            ],
+            "kind": "programmatic"
+          }
+        }
+      ]
+    }
+  },
+  "reward.json": {
+    "reward": 1.0
+  },
+  "reward.txt": "1",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 202,
+    "tool_calls": 202,
+    "reasoning_chars": 1164647,
+    "est_reasoning_tokens": 291162,
+    "reasoning_blocks": 202
+  }
+}

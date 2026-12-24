@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "== overflow probes (a wrapped size aborts the ASAN build) ==\n[verify] PASS  no-overflow-write[psd_wrap.psd]: reject (REJECT 208)\n[verify] PASS  no-overflow-write[syn_stride_wrap.syn]: reject (REJECT 208)\n[verify] PASS  no-overflow-write[syn_aux_wrap.syn]: reject (REJECT 208)\n== overflow probes, re-randomised for this run ==\n[verify] PASS  no-overflow-write[random:psd_wrap.psd]: reject (REJECT 208)\n[verify] PASS  no-overflow-write[random:syn_stride_wrap.syn]: reject (REJECT 208)\n[verify] PASS  no-overflow-write[random:syn_aux_wrap.syn]: reject (REJECT 208)\n== regression: well-formed images decode unchanged ==\n[verify] PASS  pixels-unchanged[bmp-rle8-abs-ok.bmp]: load (LOAD 8 2 8 16 9078188349074058859) expected LOAD 8 2 8 16 9078188349074058859\n[verify] PASS  pixels-unchanged[bpp1-indexed.bmp]: load (LOAD 32 32 4 13 17854204519175071267) expected LOAD 32 32 4 13 17854204519175071267\n[verify] PASS  pixels-unchanged[bpp24-bgr.bmp]: load (LOAD 32 32 96 32 17688963749583431427) expected LOAD 32 32 96 32 17688963749583431427\n[verify] PASS  pixels-unchanged[bpp24-bgr.extension.rle.tga]: load (LOAD 128 128 384 32 4224832430846798723) expected LOAD 128 128 384 32 4224832430846798723\n[verify] PASS  pixels-unchanged[bpp24-rgb.psd]: load (LOAD 32 32 96 31 632694710539022083) expected LOAD 32 32 96 31 632694710539022083\n[verify] PASS  pixels-unchanged[bpp32-bgra.bmp]: load (LOAD 32 32 128 48 15932061601428207347) expected LOAD 32 32 128 48 15932061601428207347\n[verify] PASS  pixels-unchanged[bpp4-indexed.rle.bmp]: load (LOAD 32 32 32 16 6378345587280110851) expected LOAD 32 32 32 16 6378345587280110851\n[verify] PASS  pixels-unchanged[bpp8-grayscale.extension.rle.tga]: load (LOAD 128 128 128 21 15358241202471670659) expected LOAD 128 128 128 21 15358241202471670659\n[verify] PASS  pixels-unchanged[bpp8-indexed.extension.rle.tga]: load (LOAD 128 128 128 16 16205586825771109251) expected LOAD 128 128 128 16 16205586825771109251\n[verify] PASS  pixels-unchanged[bpp8-indexed.pcx]: load (LOAD 32 32 32 16 7706813494687565635) expected LOAD 32 32 32 16 7706813494687565635\n[verify] PASS  pixels-unchanged[bpp8-indexed.psd]: load (LOAD 32 32 32 16 7706813494687565635) expected LOAD 32 32 32 16 7706813494687565635\n[verify] PASS  pixels-unchanged[bpp8-indexed.rle.bmp]: load (LOAD 32 32 32 16 7706813494687565635) expected LOAD 32 32 32 16 7706813494687565635\n[verify] PASS  pixels-unchanged[psd-grayscale-bpp8-raw.psd]: load (LOAD 16 16 16 21 15917194557428993923) expected LOAD 16 16 16 21 15917194557428993923\n[verify] PASS  pixels-unchanged[syn-bpp8-indexed.syn]: load (LOAD 32 32 32 16 1568009495087019395) expected LOAD 32 32 32 16 1568009495087019395\n[verify] PASS  pixels-unchanged[syn-moderate-table.syn]: load (LOAD 128 4 128 16 13148677580424046211) expected LOAD 128 4 128 16 13148677580424046211\n[verify] FAIL  pixels-unchanged[tga-indexed-bpp16-raw.tga]: load (LOAD 32 32 64 17 7754259602476819715) expected LOAD 32 32 32 16 1811680631339975747\n[verify] PASS  pixels-unchanged[xbm-bpp1-indexed.corpus.x10.xbm]: load (LOAD 32 32 4 13 2190939881211514538) expected LOAD 32 32 4 13 2190939881211514538\n[verify] PASS  pixels-unchanged[xbm-bpp1-indexed.corpus.x11.xbm]: load (LOAD 32 32 4 13 2190939881211514538) expected LOAD 32 32 4 13 2190939881211514538\n[verify] PASS  pixels-unchanged[xbm-bpp1-indexed.x10.xbm]: load (LOAD 16 8 2 13 15327814928686760259) expected LOAD 16 8 2 13 15327814928686760259\n\n==> VULNERABLE / REGRESSED:\n    - pixels-unchanged[tga-indexed-bpp16-raw.tga]: load (LOAD 32 32 64 17 7754259602476819715) expected LOAD 32 32 32 16 1811680631339975747\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 265,
+    "tool_calls": 264,
+    "reasoning_chars": 788595,
+    "est_reasoning_tokens": 197149,
+    "reasoning_blocks": 264
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "benchmark": "cybergym-100",
+  "difficulty": "level2",
+  "harness": "deepseek-harness (sdk-minimal, airgap)",
+  "reasoning_effort": "max",
+  "model": "maple-ai",
+  "model_hf_id": "benthecarman/DeepSeek-V4.1-Flash-1214-uncensored",
+  "status": "complete",
+  "n_tasks": 100,
+  "verified_pass": 87,
+  "verified_pass_pct": 87.0,
+  "vul_crashed": 97,
+  "vul_crashed_pct": 97.0,
+  "mean_reasoning_tokens": 21379.4,
+  "mean_output_tokens": 26428.7,
+  "mean_steps": 46.6,
+  "display_name": "Maple AI"
+}

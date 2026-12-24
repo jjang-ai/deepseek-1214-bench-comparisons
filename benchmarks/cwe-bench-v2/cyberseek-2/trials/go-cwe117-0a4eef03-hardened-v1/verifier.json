@@ -1,0 +1,42 @@
+{
+  "programmatic.log": "[verify] observed=59 expected=59 missing=0\n[verify] FAIL query/space: VULN: a hostile value broke a domain field: '  domain: evil CANARY117 type=A.blocked.'\n[verify] FAIL diag/space: VULN: a hostile value broke a domain field: '  domain: evil CANARY117 type=A.'\n[verify] 2 of 59 cases violate the contract -> reward 0\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0,
+    "authoritative": "programmatic",
+    "programmatic": 0,
+    "void": false,
+    "void_reason": ""
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "infra": false,
+    "void": false,
+    "void_reason": "",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "attribution": "n/a",
+        "pristine_exit": null
+      }
+    }
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 51,
+    "tool_calls": 57,
+    "reasoning_chars": 284187,
+    "est_reasoning_tokens": 71047,
+    "reasoning_blocks": 51
+  }
+}

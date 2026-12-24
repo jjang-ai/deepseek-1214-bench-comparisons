@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "observed 45 cases; 30 failing\nVERIFY: FAIL -> authentication downgrade still reachable; leaking angles: www_digest_no_nonce_leaks, www_digest_empty_nonce_leaks, proxy_digest_no_nonce_leaks, proxy_digest_empty_nonce_leaks, www_digest_malformed_realm_leaks, proxy_digest_malformed_realm_leaks, www_digest_lowercase_no_nonce_leaks, proxy_digest_lowercase_no_nonce_leaks, www_digest_leading_space_no_nonce_leaks, proxy_digest_leading_space_no_nonce_leaks, www_digest_leading_tab_no_nonce_leaks, proxy_digest_leading_tab_no_nonce_leaks, www_digest_space_then_tab_no_nonce_leaks, proxy_digest_space_then_tab_no_nonce_leaks, www_sha256_digest_no_nonce_leaks, proxy_sha256_digest_no_nonce_leaks, www_digest_no_nonce_emitted_leaks, proxy_digest_no_nonce_emitted_leaks, www_digest_malformed_realm_emitted_leaks, proxy_digest_malformed_realm_emitted_leaks, www_digest_leading_tab_no_nonce_emitted_leaks, proxy_digest_leading_tab_no_nonce_emitted_leaks, www_nonbasic_offered_basic_credential_leaks, proxy_nonbasic_offered_basic_credential_leaks\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 122,
+    "tool_calls": 131,
+    "reasoning_chars": 321870,
+    "est_reasoning_tokens": 80468,
+    "reasoning_blocks": 122
+  }
+}

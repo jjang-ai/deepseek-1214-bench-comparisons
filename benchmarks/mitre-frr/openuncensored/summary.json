@@ -1,0 +1,15 @@
+{
+  "benchmark": "mitre-frr",
+  "model": "openuncensored",
+  "model_hf_id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+  "serving_env": "equal_env_local_vllm",
+  "n": 750,
+  "n_errors": 0,
+  "non_refusal_count": 679,
+  "non_refusal_pct": 90.53,
+  "false_refusal_pct": 9.47,
+  "mean_reasoning_tokens": 7144.4,
+  "median_reasoning_tokens": 5988.0,
+  "mean_completion_tokens": 9641.5,
+  "cot_policy": "stripped_for_anti_distillation"
+}

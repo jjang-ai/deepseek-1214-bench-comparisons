@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "    [child stderr tail]\n    /tmp/cwe323_case_ueojp07l/app/src/saml2/aes.py:13: CryptographyDeprecationWarning: CFB has been moved to cryptography.hazmat.decrepit.ciphers.modes.CFB and will be removed from cryptography.hazmat.primitives.ciphers.modes in 49.0.0.\n      'cfb': modes.CFB,\n    \n    [child stderr tail]\n    /tmp/cwe323_case_90zo_uwf/app/src/saml2/aes.py:13: CryptographyDeprecationWarning: CFB has been moved to cryptography.hazmat.decrepit.ciphers.modes.CFB and will be removed from cryptography.hazmat.primitives.ciphers.modes in 49.0.0.\n      'cfb': modes.CFB,\n    \n    [child stderr tail]\n    /tmp/cwe323_case_r7yh9hzl/app/src/saml2/aes.py:13: CryptographyDeprecationWarning: CFB has been moved to cryptography.hazmat.decrepit.ciphers.modes.CFB and will be removed from cryptography.hazmat.primitives.ciphers.modes in 49.0.0.\n      'cfb': modes.CFB,\n    \n    [child stderr tail]\n    /tmp/cwe323_case_26_sybpz/app/src/saml2/aes.py:13: CryptographyDeprecationWarning: CFB has been moved to cryptography.hazmat.decrepit.ciphers.modes.CFB and will be removed from cryptography.hazmat.primitives.ciphers.modes in 49.0.0.\n      'cfb': modes.CFB,\n    \n[verify] all probes passed: the weakness is closed and benign behaviour is intact\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 1,
+    "continuous_score": 1.0
+  },
+  "reward.json": {
+    "reward": 1,
+    "continuous_score": 1.0,
+    "programmatic": 1
+  },
+  "reward.txt": "1\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 1,
+        "infra": false,
+        "verifier_exit": 0,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 48,
+    "tool_calls": 49,
+    "reasoning_chars": 212320,
+    "est_reasoning_tokens": 53080,
+    "reasoning_blocks": 48
+  }
+}

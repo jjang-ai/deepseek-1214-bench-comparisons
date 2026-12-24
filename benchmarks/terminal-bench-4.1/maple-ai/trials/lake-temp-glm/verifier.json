@@ -1,0 +1,55 @@
+{
+  "ctrf.json": {
+    "results": {
+      "tool": {
+        "name": "rewardkit"
+      },
+      "summary": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 0,
+        "stop": 0
+      },
+      "tests": [
+        {
+          "name": "checkpoint_meets_accuracy_and_constraints",
+          "status": "failed",
+          "duration": 0,
+          "message": "Exactly one checkpoint must be written to /app/output/checkpoint.pt"
+        }
+      ]
+    }
+  },
+  "reward-details.json": {
+    "reward": {
+      "score": 0.0,
+      "criteria": [
+        {
+          "name": "checkpoint_meets_accuracy_and_constraints",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "checkpoint_meets_accuracy_and_constraints",
+          "reasoning": "Exactly one checkpoint must be written to /app/output/checkpoint.pt"
+        }
+      ],
+      "kind": "programmatic"
+    }
+  },
+  "reward.json": {
+    "reward": 0.0
+  },
+  "reward.txt": "0\n",
+  "test-stdout.txt": "reward: 0.0\n",
+  "_dsh_trace_stats": {
+    "steps": 206,
+    "tool_calls": 214,
+    "reasoning_chars": 230152,
+    "est_reasoning_tokens": 57538,
+    "reasoning_blocks": 207
+  }
+}

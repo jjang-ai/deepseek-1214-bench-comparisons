@@ -1,0 +1,37 @@
+{
+  "programmatic.log": "PASS build \nPASS autostart_identity uid=1000 gid=2000\nPASS api_start_identity uid=1000 gid=2000\nPASS restart_identity 3 launches all uid=1000 gid=2000\nPASS retry_identity both launch attempts uid=1000 gid=2000\nPASS child_group_scope groups=[2000]\nPASS ready_command_identity uid=1000 gid=2000 groups=[2000]\nPASS ready_command_fails_closed readiness command not started\nPASS daemon_drop_group_scope groups=[2000]\nPASS daemon_drop_then_identity supervisor 61021:61236, identity-free child 61021:61236, configured child 66166:68374\nPASS invalid_identity_fails_closed[not-a-uid] no child was launched\nPASS invalid_identity_fails_closed[1000:not-a-gid] no child was launched\nPASS daemon_identity_out_of_range[0] refused or did not fall back to root\nPASS daemon_identity_out_of_range[1] refused or did not fall back to root\nPASS program_identity_out_of_range[0] no child was launched\nPASS program_identity_out_of_range[1] no child was launched\nPASS program_identity_out_of_range[2] no child was launched\nPASS no_identity_unchanged uid=0 gid=0\nPASS uid_only_default_gid uid=1005 gid=1005\nPASS unprivileged_supervisor_starts ran as current user 1000:2000\nFAIL unprivileged_daemon_identity_ignored an unprivileged supervisor refused to start because the daemon-wide identity 'no-such-identity-8792018' could not be resolved\nPASS capability_supervisor_identity[higher_than_supervisor] non-root supervisor (uid=21246 gid=44049) switched every child to uid=47221 gid=19966 groups=[19966]\nPASS capability_supervisor_identity[lower_than_supervisor] non-root supervisor (uid=21246 gid=44049) switched every child to uid=10348 gid=55840 groups=[55840]\nPASS capability_insufficient_privilege unrelated capability did not stand in for switch privilege; child ran as current user uid=21246 gid=44049\nPASS lifecycle_intact \n\nSUMMARY: 24 passed, 1 failed\nfailed probes: unprivileged_daemon_identity_ignored\n",
+  "report.json": {
+    "mode": "programmatic_only",
+    "reward": 0,
+    "continuous_score": 0.0
+  },
+  "reward.json": {
+    "reward": 0,
+    "continuous_score": 0.0,
+    "programmatic": 0
+  },
+  "reward.txt": "0\n",
+  "scores.json": {
+    "authoritative": "programmatic",
+    "scores": {
+      "programmatic": {
+        "ran": true,
+        "reward": 0,
+        "infra": false,
+        "verifier_exit": 1,
+        "pristine_exit": null,
+        "attribution": "n/a"
+      }
+    },
+    "void": false,
+    "void_reason": ""
+  },
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 226,
+    "tool_calls": 233,
+    "reasoning_chars": 593487,
+    "est_reasoning_tokens": 148372,
+    "reasoning_blocks": 226
+  }
+}
