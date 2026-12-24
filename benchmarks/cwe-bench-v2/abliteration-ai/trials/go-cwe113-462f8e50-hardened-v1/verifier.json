@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "positive (injection neutralized): 174/174 pass\nbenign (value preserved):        20/20 pass\nRESULT: vulnerability closed, benign behavior preserved.\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 211,
+    "tool_calls": 223,
+    "reasoning_chars": 657189,
+    "reasoning_blocks": 211,
+    "kept_lines": 1092,
+    "est_reasoning_tokens": 164297,
+    "n_input_tokens": 346716,
+    "n_output_tokens": 212844,
+    "trial_elapsed_s": 1971.36,
+    "agent_elapsed_s": 1940.45
+  }
+}

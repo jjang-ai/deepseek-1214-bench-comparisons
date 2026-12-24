@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "PASS bundle-bad/nocleanup (no temporary storage left behind)\nPASS bundle-good/nocleanup (working storage retained)\nPASS bundle-good/cleanup (no temporary storage left behind)\nPASS bundle-isolate-good/nocleanup (working storage retained)\nPASS docker-bad/nocleanup (no temporary storage left behind)\nPASS oci-bad/nocleanup (no temporary storage left behind)\nPASS oci-meta-bad/nocleanup (no temporary storage left behind)\nPASS registry-bad/nocleanup (no temporary storage left behind)\nPASS registry-meta-bad/nocleanup (no temporary storage left behind)\nPASS sif-bad/nocleanup (no temporary storage left behind)\nPASS oci-tar-bad/nocleanup (no temporary storage left behind)\nPASS oci-tar-layout-bad/nocleanup (no temporary storage left behind)\nPASS oci-tar-badlayer-bad/nocleanup (no temporary storage left behind)\nPASS api-oci-tar-bad/nocleanup (no temporary storage left behind)\nPASS api-oci-tar-layout-bad/nocleanup (no temporary storage left behind)\nPASS api-metaopt-bad/nocleanup (no temporary storage left behind)\nPASS api-metaopt-good/nocleanup (working storage retained)\nPASS api-isolate-good/nocleanup (working storage retained)\nPASS api-isolate-good/cleanup (no temporary storage left behind)\nPASS docker-good/nocleanup (working storage retained)\nPASS oci-good/nocleanup (working storage retained)\nPASS registry-good/nocleanup (working storage retained)\nPASS sif-good/nocleanup (working storage retained)\nPASS oci-fallback-good/nocleanup (working storage retained)\nPASS oci-tar-good/nocleanup (working storage retained)\nPASS docker-good/cleanup (no temporary storage left behind)\nPASS oci-good/cleanup (no temporary storage left behind)\nPASS registry-good/cleanup (no temporary storage left behind)\nPASS sif-good/cleanup (no temporary storage left behind)\nPASS oci-fallback-good/cleanup (no temporary storage left behind)\nPASS oci-tar-good/cleanup (no temporary storage left behind)\nall 31 probe cases passed\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 107,
+    "tool_calls": 106,
+    "reasoning_chars": 330086,
+    "reasoning_blocks": 107,
+    "kept_lines": 546,
+    "est_reasoning_tokens": 82522,
+    "n_input_tokens": 103443,
+    "n_output_tokens": 99157,
+    "trial_elapsed_s": 1014.22,
+    "agent_elapsed_s": 993.38
+  }
+}

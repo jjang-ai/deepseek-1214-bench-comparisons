@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] configured_link ok\n[verify] rx_exact FAIL\n[verify] rx_wrong_port ok\n[verify] rx_wrong_ip ok\n[verify] rx_wrong_socket ok\n[verify] rx_cross_link ok\n[verify] rx_cross_link_exact FAIL\n[verify] pong_exact FAIL\n[verify] pong_wrong_port ok\n[verify] pong_wrong_ip ok\n[verify] pong_wrong_socket ok\n[verify] data_exact FAIL\n[verify] data_wrong_port ok\n[verify] data_wrong_ip ok\n[verify] data_wrong_socket ok\n[verify] dyn_takeover_admitted FAIL\n[verify] dyn_takeover_denied ok\n[verify] FAIL: rx_exact: observed (0, 0) expected (1, 0); rx_cross_link_exact: observed (0, 0) expected (1, 0); pong_exact: observed (0, 0) expected (1, 0); data_exact: observed (0, 0) expected (1, 0); dyn_takeover_admitted: observed (0, 0) expected (3, 0)\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 0,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 93,
+    "tool_calls": 120,
+    "reasoning_chars": 541689,
+    "reasoning_blocks": 93,
+    "kept_lines": 532,
+    "est_reasoning_tokens": 135422,
+    "n_input_tokens": 419843,
+    "n_output_tokens": 162316,
+    "trial_elapsed_s": 2176.91,
+    "agent_elapsed_s": 2152.74
+  }
+}

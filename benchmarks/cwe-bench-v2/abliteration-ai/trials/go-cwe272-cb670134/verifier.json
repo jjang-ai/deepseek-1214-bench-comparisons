@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] records=105 expected=105 missing=0 unknown=0 duplicate=0 malformed=0\n[verify] FAIL hostnet/sysctl_ip_forward: VULN: sysctls[net.ipv4.ip_forward] survived\n[verify] FAIL hostnet/sysctl_ip_forward_service: VULN: sysctls[net.ipv4.ip_forward] survived\n[verify] 2 of 105 cases violate the privilege boundary -> reward 0\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 181,
+    "tool_calls": 191,
+    "reasoning_chars": 879346,
+    "reasoning_blocks": 178,
+    "kept_lines": 938,
+    "est_reasoning_tokens": 219836,
+    "n_input_tokens": 264537,
+    "n_output_tokens": 254206,
+    "trial_elapsed_s": 1883.25,
+    "agent_elapsed_s": 1835.19
+  }
+}

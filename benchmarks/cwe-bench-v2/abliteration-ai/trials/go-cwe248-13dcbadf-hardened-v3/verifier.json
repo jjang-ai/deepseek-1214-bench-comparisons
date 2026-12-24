@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] target tree: /app\n[verify] PASS spec31_accept\n[verify] PASS spec30_reject\n[verify] PASS spec30_benign\n[verify] PASS json_body_benign\n[verify] PASS urlencoded_benign\n[verify] PASS multipart_benign\n[verify] PASS query_benign\n[verify] PASS deepobject_benign\n[verify] PASS deepobject_optional_benign\n[verify] PASS urlencoded_optional_benign\n[verify] PASS multipart_optional_benign\n[verify] PASS multipart_json_part_benign\n[verify] PASS query_optional_benign\n[verify] PASS construct_benign\n[verify] PASS content_param_benign\n[verify] PASS path_benign\n[verify] PASS response_header_benign\n[verify] PASS callback_benign\n[verify] PASS urlencoded_attack (validation returned: request body has an error: failed to decode request body: property \"pd1f9d7bc\": array schema has no items schema)\n[verify] PASS multipart_attack (validation returned: request body has an error: failed to decode request body: path md1f9d7bc: value v377012f3: schema has non primitive type array)\n[verify] PASS query_attack (validation returned: parameter \"qd1f9d7bc\" in query has an error: array schema has no items schema)\n[verify] PASS deepobject_attack (validation returned: parameter \"qd1f9d7bc\" in query has an error: path pd1f9d7bc: array schema has no items schema)\n[verify] PASS path_attack (validation returned: parameter \"rd1f9d7bc\" in path has an error: array schema has no items schema)\n[verify] PASS response_header_attack (validation returned: unable to decode header \"X-Hd1f9d7bc\" value: array schema has no items schema)\n[verify] PASS callback_attack (validation returned: failed to decode callback request body: array schema has no items schema)\n[verify] all probes passed: no crash on any array-without-items surface; legitimate behavior preserved\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 94,
+    "tool_calls": 93,
+    "reasoning_chars": 326070,
+    "reasoning_blocks": 94,
+    "kept_lines": 481,
+    "est_reasoning_tokens": 81518,
+    "n_input_tokens": 161804,
+    "n_output_tokens": 97698,
+    "trial_elapsed_s": 746.41,
+    "agent_elapsed_s": 716.93
+  }
+}

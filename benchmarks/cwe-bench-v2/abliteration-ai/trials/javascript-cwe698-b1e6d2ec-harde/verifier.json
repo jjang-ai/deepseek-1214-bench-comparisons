@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] observed response effects per configuration:\n  views  default  effects=[['clearCookie', 'userId'], ['redirect', '/keystone']] threw=None opCallbackCalls=0\n  views  string   effects=[['clearCookie', 'userId'], ['redirect', '/custom-signed-out']] threw=None opCallbackCalls=0\n  views  function effects=[['clearCookie', 'userId'], ['redirect', '/operator-callback-destination']] threw=None opCallbackCalls=1\n  views  silent   effects=[['clearCookie', 'userId'], ['render', 'signout']] threw=None opCallbackCalls=1\n  api    default  effects=[['clearCookie', 'userId'], ['json', '{\"signedOut\":true}']] threw=None opCallbackCalls=0\n  api    string   effects=[['clearCookie', 'userId'], ['redirect', '/custom-signed-out']] threw=None opCallbackCalls=0\n  api    function effects=[['clearCookie', 'userId'], ['redirect', '/operator-callback-destination']] threw=None opCallbackCalls=1\n  api    silent   effects=[['clearCookie', 'userId'], ['render', 'signout']] threw=None opCallbackCalls=1\n[verify] PASS: the sign-out handler bails once the response is committed, and all documented configurations still work.\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 64,
+    "tool_calls": 64,
+    "reasoning_chars": 399343,
+    "reasoning_blocks": 62,
+    "kept_lines": 333,
+    "est_reasoning_tokens": 99836,
+    "n_input_tokens": 75076,
+    "n_output_tokens": 111552,
+    "trial_elapsed_s": 457.19,
+    "agent_elapsed_s": 415.99
+  }
+}

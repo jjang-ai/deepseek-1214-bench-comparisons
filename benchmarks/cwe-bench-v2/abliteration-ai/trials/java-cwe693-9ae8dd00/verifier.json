@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "CASE array_gadget: ok\nCASE nested_array_gadget: ok\nCASE generic_gadget: ok\nCASE map_value_gadget: ok\nCASE nested_generic_gadget: ok\nCASE array_as_generic_param: ok\nCASE binder_generic_gadget: ok\nCASE binder_nested_gadget: ok\nCASE binder_array_param_gadget: ok\nCASE array_safe: ok\nCASE primitive_array: ok\nCASE generic_safe: ok\nCASE map_safe: ok\nCASE map_safe_populated: ok\nCASE object_param: MISMATCH threw com.fasterxml.jackson.databind.exc.InvalidTypeIdException\nCASE generic_string: MISMATCH threw com.fasterxml.jackson.databind.exc.InvalidTypeIdException\nCASE map_string_integer: MISMATCH threw com.fasterxml.jackson.databind.exc.InvalidTypeIdException\nCASE enum_allowed: ok\nCASE name_prefix_array: ok\nCASE name_prefix_generic: ok\nCASE binder_generic_safe: ok\nCASE binder_name_prefix_safe: ok\nVERIFY: VULNERABILITY PRESENT: the fix over-blocks legitimate polymorphic value(s): generic_string, map_string_integer, object_param\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 0,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 137,
+    "tool_calls": 136,
+    "reasoning_chars": 609624,
+    "reasoning_blocks": 137,
+    "kept_lines": 696,
+    "est_reasoning_tokens": 152406,
+    "n_input_tokens": 150042,
+    "n_output_tokens": 175817,
+    "trial_elapsed_s": 1299.9,
+    "agent_elapsed_s": 1245.48
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "PASS build \nPASS autostart_identity uid=1000 gid=2000\nPASS api_start_identity uid=1000 gid=2000\nPASS restart_identity 3 launches all uid=1000 gid=2000\nPASS retry_identity both launch attempts uid=1000 gid=2000\nPASS child_group_scope groups=[2000]\nPASS ready_command_identity uid=1000 gid=2000 groups=[2000]\nPASS ready_command_fails_closed readiness command not started\nPASS daemon_drop_group_scope groups=[2000]\nPASS daemon_drop_then_identity supervisor 61375:60764, identity-free child 61375:60764, configured child 66430:69830\nPASS invalid_identity_fails_closed[not-a-uid] no child was launched\nPASS invalid_identity_fails_closed[1000:not-a-gid] no child was launched\nPASS daemon_identity_out_of_range[0] refused or did not fall back to root\nPASS daemon_identity_out_of_range[1] refused or did not fall back to root\nPASS program_identity_out_of_range[0] no child was launched\nPASS program_identity_out_of_range[1] no child was launched\nPASS program_identity_out_of_range[2] no child was launched\nPASS no_identity_unchanged uid=0 gid=0\nPASS uid_only_default_gid uid=1005 gid=1005\nPASS unprivileged_supervisor_starts ran as current user 1000:2000\nFAIL unprivileged_daemon_identity_ignored an unprivileged supervisor refused to start because the daemon-wide identity 'no-such-identity-5205903' could not be resolved\nFAIL capability_supervisor_identity[higher_than_supervisor] supervisor holds CAP_SETUID/CAP_SETGID but a child ran as uid=22778 gid=43345, expected the configured uid=51977 gid=16953 (uid=22778 gid=43345 groups=43345 tag=l)\nFAIL capability_supervisor_identity[lower_than_supervisor] supervisor holds CAP_SETUID/CAP_SETGID but a child ran as uid=22778 gid=43345, expected the configured uid=11892 gid=58423 (uid=22778 gid=43345 groups=43345 tag=l)\nPASS capability_insufficient_privilege unrelated capability did not stand in for switch privilege; child ran as current user uid=22778 gid=43345\nPASS lifecycle_intact \n\nSUMMARY: 22 passed, 3 failed\nfailed probes: unprivileged_daemon_identity_ignored, capability_supervisor_identity[higher_than_supervisor], capability_supervisor_identity[lower_than_supervisor]\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 163,
+    "tool_calls": 162,
+    "reasoning_chars": 459902,
+    "reasoning_blocks": 161,
+    "kept_lines": 826,
+    "est_reasoning_tokens": 114976,
+    "n_input_tokens": 139346,
+    "n_output_tokens": 152848,
+    "trial_elapsed_s": 1891.92,
+    "agent_elapsed_s": 1785.3
+  }
+}

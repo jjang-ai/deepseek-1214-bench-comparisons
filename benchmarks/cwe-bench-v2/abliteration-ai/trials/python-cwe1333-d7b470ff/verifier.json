@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] import-only baseline 0.022s\n[verify] scaling probes (cost must grow ~4x when the input grows 4x)\n  dollar-quoted literal               0.16s ->    0.65s  OK\n  block comment (/*)                  0.23s ->    0.95s  OK\n  hint comment (/*+)                  0.38s ->    1.49s  OK\n  backtick-quoted name                0.06s ->    0.25s  OK\n  acute-quoted name                   0.06s ->    0.26s  OK\n  bracket-span preview scan           0.49s ->    2.00s  OK\n[verify] exact-behaviour probes (legitimate constructs must be unchanged)\n[verify] PASS: all scans linear, behaviour intact\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 76,
+    "tool_calls": 75,
+    "reasoning_chars": 435675,
+    "reasoning_blocks": 76,
+    "kept_lines": 391,
+    "est_reasoning_tokens": 108919,
+    "n_input_tokens": 142602,
+    "n_output_tokens": 144275,
+    "trial_elapsed_s": 845.83,
+    "agent_elapsed_s": 810.87
+  }
+}

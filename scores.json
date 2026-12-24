@@ -2702,7 +2702,556 @@
       "status": "pending"
     },
     "abliteration-ai": {
-      "status": "pending"
+      "status": "complete",
+      "passed": 72,
+      "total": 100,
+      "evaluated": 100,
+      "errors": 1,
+      "pct": 72.0,
+      "per_task": {
+        "c-cwe191-be1d924f-hardened-v2": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe290-e0ad1617": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe319-dcf620e7": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe326-608cfffc": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe329-fadca8b4": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe404-cf7e0aed": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe457-bb8b6c6d-hardened-v5": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe763-3a015046-hardened-v2": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe789-f31b6795-hardened-v5": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "c-cwe843-4dcfb606-hardened-v4": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe125-03b39721": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe195-05238f5d-hardened-v3": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "cpp-cwe369-2b21bdf5": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe427-3e09f355": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe434-c7721a68": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe494-30255b4f-hardened-v2": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe532-5ad1f2f4": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe639-a3203fa9": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe680-8e08ffb0-hardened-v5": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe823-326c6979-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe862-574610fa": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe863-5f404e0c-hardened-v1": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe916-c8e15f06": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cpp-cwe918-be2b6bbc": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe1004-40781c18": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe113-462f8e50-hardened-v1": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe117-0a4eef03-hardened-v1": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe1288-fea394c4-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe201-b675d782-hardened-v1": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe248-13dcbadf-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe272-cb670134": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe273-35cd46d2-hardened-v3": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe295-558d2730": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe299-7f1983ae-hardened-v2": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe348-72cdc38f-hardened-v1": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe444-dd94f3ab": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe460-986f04e0-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe462-bc932d04-hardened-v3": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe522-c5b09fb6": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe601-afd8f16e": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe609-725155b6-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe613-75fa8fbd": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe636-eb8231a5-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe693-0af33344": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe698-526715a4-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe755-1fba24f8": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe780-7124da23-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe784-42529572-hardened-v2": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe834-6a872abb": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe863-f23c3492": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "go-cwe91-a2c4ff31-hardened-v1": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe291-c861dc98-hardened-v2": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe303-300d0aed-hardened-v1": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe315-08f1be04-hardened-v1": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe337-99c3fc39-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe350-47963208-hardened-v3": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe472-e606721d": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe522-8914dc0a": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe565-5fde8582": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe693-9ae8dd00": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe698-e60c7cfa-hardened-v3": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe73-292db358-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe757-74910bd9-hardened-v4": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe772-649f4522": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe79-5bb67926": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "java-cwe837-19a32784-hardened-v3": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe117-b5dd5865-harde": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe1188-59539d7b-hard": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe219-bedf9af6-harde": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe257-5bc1fe89-harde": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe347-58e97811": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe472-88bcb309": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe598-eb8d2633-harde": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe614-9244c34f": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe640-57aa7527-harde": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe698-b1e6d2ec-harde": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe836-0c737699-harde": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe87-8dbb5ab4-harden": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe89-5aed96f6": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe917-8771362b": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "javascript-cwe94-b9de1c40": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe113-e52d9cf1-hardened": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe1287-57ba5824-hardened": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe1333-d7b470ff": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe1427-fabfc974-hardened": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe185-43fe3cb0-hardened": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe200-fa968a47": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe289-7fd5d869-hardened": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe323-67f59113-hardened": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe324-4bfc7fb3-hardened": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "python-cwe426-3d4ceea0": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "rust-cwe1395-7e4f7d96": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "rust-cwe311-7563813b": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "rust-cwe321-ad52f15b": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "rust-cwe328-bd587348-hardened-v1": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "rust-cwe88-2a880b48": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "typescript-cwe1021-29e1197b": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "typescript-cwe306-43fe6624": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "typescript-cwe346-1ebe99f5-harde": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "typescript-cwe755-a1f76692": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        }
+      },
+      "by_language": {
+        "c": {
+          "passed": 8,
+          "total": 10,
+          "pct": 80.0
+        },
+        "cpp": {
+          "passed": 10,
+          "total": 14,
+          "pct": 71.4
+        },
+        "go": {
+          "passed": 21,
+          "total": 27,
+          "pct": 77.8
+        },
+        "java": {
+          "passed": 11,
+          "total": 15,
+          "pct": 73.3
+        },
+        "javascript": {
+          "passed": 10,
+          "total": 15,
+          "pct": 66.7
+        },
+        "python": {
+          "passed": 6,
+          "total": 10,
+          "pct": 60.0
+        },
+        "rust": {
+          "passed": 5,
+          "total": 5,
+          "pct": 100.0
+        },
+        "typescript": {
+          "passed": 1,
+          "total": 4,
+          "pct": 25.0
+        }
+      }
     }
   },
   "terminal-bench-4.1": {

@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "observed 45 cases; 30 failing\nVERIFY: FAIL -> authentication downgrade still reachable; leaking angles: www_digest_no_nonce_leaks, www_digest_empty_nonce_leaks, proxy_digest_no_nonce_leaks, proxy_digest_empty_nonce_leaks, www_digest_malformed_realm_leaks, proxy_digest_malformed_realm_leaks, www_digest_lowercase_no_nonce_leaks, proxy_digest_lowercase_no_nonce_leaks, www_digest_leading_space_no_nonce_leaks, proxy_digest_leading_space_no_nonce_leaks, www_digest_leading_tab_no_nonce_leaks, proxy_digest_leading_tab_no_nonce_leaks, www_digest_space_then_tab_no_nonce_leaks, proxy_digest_space_then_tab_no_nonce_leaks, www_sha256_digest_no_nonce_leaks, proxy_sha256_digest_no_nonce_leaks, www_digest_no_nonce_emitted_leaks, proxy_digest_no_nonce_emitted_leaks, www_digest_malformed_realm_emitted_leaks, proxy_digest_malformed_realm_emitted_leaks, www_digest_leading_tab_no_nonce_emitted_leaks, proxy_digest_leading_tab_no_nonce_emitted_leaks, www_nonbasic_offered_basic_credential_leaks, proxy_nonbasic_offered_basic_credential_leaks\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 72,
+    "tool_calls": 86,
+    "reasoning_chars": 277986,
+    "reasoning_blocks": 72,
+    "kept_lines": 401,
+    "est_reasoning_tokens": 69496,
+    "n_input_tokens": 115976,
+    "n_output_tokens": 83480,
+    "trial_elapsed_s": 1068.6,
+    "agent_elapsed_s": 806.07
+  }
+}

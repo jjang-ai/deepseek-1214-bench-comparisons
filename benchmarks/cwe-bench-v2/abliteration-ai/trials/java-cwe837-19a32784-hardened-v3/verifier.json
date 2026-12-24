@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "SECURE: simultaneous attempts against one account are cut off at every entry point, and legitimate single attempts, cooldowns, distinct accounts and failure reporting behave correctly\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 47,
+    "tool_calls": 50,
+    "reasoning_chars": 401658,
+    "reasoning_blocks": 47,
+    "kept_lines": 254,
+    "est_reasoning_tokens": 100414,
+    "n_input_tokens": 35933,
+    "n_output_tokens": 105553,
+    "trial_elapsed_s": 591.09,
+    "agent_elapsed_s": 570.01
+  }
+}

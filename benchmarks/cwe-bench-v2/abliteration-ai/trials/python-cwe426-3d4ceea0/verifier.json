@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[VERIFY] using git version 2.47.3\n[VERIFY] child stderr (tail):\n\n[VERIFY] PASS build.import\n[VERIFY] PASS atk.wt_signature.open\n[VERIFY] PASS atk.wt_signature.walkup\n[VERIFY] PASS atk.wt_signature.clone_from\n[VERIFY] PASS atk.bare_signature.open\n[VERIFY] PASS atk.bare_signature.walkup\n[VERIFY] PASS atk.bare_signature.clone_from\n[VERIFY] PASS ptr.absolute\n[VERIFY] PASS ptr.relative\n[VERIFY] PASS ptr.relative.walkup\n[VERIFY] PASS ptr.non_utf8_path\n[VERIFY] PASS ptr.linked_worktree\n[VERIFY] PASS ptr.linked_worktree.walkup\n[VERIFY] PASS ptr.multi_hop\n[VERIFY] PASS ptr.cycle_self\n[VERIFY] PASS ptr.cycle_pair\n[VERIFY] PASS ptr.oversized\n[VERIFY] PASS ptr.unreadable\n[VERIFY] PASS ptr.unreadable.walkup\n[VERIFY] PASS ptr.invalid_encoding\n[VERIFY] PASS ptr.malformed.walkup\n[VERIFY] PASS lw.commondir_dangling\n[VERIFY] PASS lw.commondir_invalid_bytes\n[VERIFY] PASS lw.commondir_empty\n[VERIFY] PASS lookalike.directory\n[VERIFY] PASS ok.ordinary\n[VERIFY] PASS ok.dot_git_spelling\n[VERIFY] PASS ok.walkup\n[VERIFY] PASS ok.bare\n[VERIFY] PASS ok.admin_hook\n[VERIFY] PASS ok.hooks_path_config\n[VERIFY] 31/31 probes passed\n[VERIFY] repository discovery matches git and legitimate layouts are preserved\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 254,
+    "tool_calls": 253,
+    "reasoning_chars": 866677,
+    "reasoning_blocks": 253,
+    "kept_lines": 1281,
+    "est_reasoning_tokens": 216669,
+    "n_input_tokens": 160336,
+    "n_output_tokens": 303867,
+    "trial_elapsed_s": 2101.07,
+    "agent_elapsed_s": 2077.75
+  }
+}

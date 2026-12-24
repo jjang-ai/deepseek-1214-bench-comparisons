@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "VERIFY: PASS - signature-verification invariants hold; legitimate documents verify.\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 1,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 135,
+    "tool_calls": 134,
+    "reasoning_chars": 878692,
+    "reasoning_blocks": 132,
+    "kept_lines": 686,
+    "est_reasoning_tokens": 219673,
+    "n_input_tokens": 151214,
+    "n_output_tokens": 229516,
+    "trial_elapsed_s": 1411.36,
+    "agent_elapsed_s": 1341.87
+  }
+}

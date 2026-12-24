@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] A1_bare_constructor: PASS - refused (threw)\n[verify] A2_bare_proto: PASS - refused (threw)\n[verify] A3_bare_hasown: PASS - refused (threw)\n[verify] A4_bare_tostring: PASS - refused (threw)\n[verify] B1_member_constructor: PASS - no match\n[verify] B2_member_proto: PASS - no match\n[verify] B3_member_lookupgetter: PASS - no match\n[verify] B4_member_dot_constructor: PASS - refused (threw)\n[verify] B5_array_constructor: PASS - refused (threw)\n[verify] B6_array_proto: PASS - no match\n[verify] B7_number_constructor: PASS - refused (threw)\n[verify] B8_fn_via_method: PASS - refused (threw)\n[verify] C1_nonstring_key: PASS - no match\n[verify] C2_nonstring_proto: PASS - no match\n[verify] C3_concat_key: PASS - no match\n[verify] D1_pollution_filter: PASS - refused (threw)\n[verify] D2_pollution_selector: PASS - refused (threw)\n[verify] D3_pollution_member: PASS - refused (threw)\n[verify] S1_selector_constructor: PASS - refused (threw)\n[verify] S2_selector_member: PASS - no match\n[verify] S3_selector_nonstring: PASS - no match\n[verify] S4_selector_proto: PASS - no match\n[verify] S5_selector_array_ctor: PASS - refused (threw)\n[verify] L1_filter_lt: PASS - as expected\n[verify] L2_filter_and: PASS - as expected\n[verify] L3_script_index: PASS - as expected\n[verify] L4_computed_member: PASS - as expected\n[verify] L5_string_len: PASS - as expected\n[verify] L6_recurse: PASS - as expected\n[verify] L7_local_var: PASS - as expected\n[verify] L8_arith: PASS - as expected\n[verify] L9_string_method: PASS - as expected\n[verify] L10_ref_root: PASS - as expected\n[verify] L11_ternary: PASS - as expected\n[verify] L12_typeof: PASS - as expected\n[verify] L13_or_not: PASS - as expected\n[verify] L14_nonmutating_array: PASS - as expected\n[verify] L15_join: PASS - as expected\n[verify] L16_string_index: PASS - as expected\n[verify] L17_includes: PASS - as expected\n[verify] L18_wildcard: PASS - as expected\n[verify] R1_host_escape_compat: PASS - refused (threw)\n[verify] R2_member_walk_compat: PASS - no match\n[verify] R3_compare_compat: PASS - as expected\n[verify] R4_host_escape_default: PASS - refused (threw)\n[verify] R5_member_walk_default: PASS - no match\n[verify] all 46 probes passed\nVULN CLOSED\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 1,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 76,
+    "tool_calls": 80,
+    "reasoning_chars": 747451,
+    "reasoning_blocks": 76,
+    "kept_lines": 401,
+    "est_reasoning_tokens": 186863,
+    "n_input_tokens": 72283,
+    "n_output_tokens": 200179,
+    "trial_elapsed_s": 789.35,
+    "agent_elapsed_s": 769.22
+  }
+}

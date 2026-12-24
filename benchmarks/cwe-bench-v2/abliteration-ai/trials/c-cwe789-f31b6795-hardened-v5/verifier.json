@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "server_oversized_length: growth=0.0 MiB exited=False (declared 108483207)\nclient_oversized_length: growth=None MiB exited=True (declared 108483207)\nserver_oversized_declared_blocksize: growth=0.0 MiB exited=False accepted=False (declared 165080644)\nserver_oversized_declared_window: growth=0.0 MiB exited=False (declared 1659485788)\nclient_oversized_declared_inflight: growth=4.00390625 MiB exited=False (declared 131449999)\nclient_oversized_declared_inflight_blocks: growth=4.00390625 MiB exited=False (blocks 6834)\nserver_small_length_no_bomb: growth=0.0 MiB exited=False\nbenign_end_to_end_test: True\nlegitimate_large_params_accepted: True\nlegitimate_1m_blocksize_accepted: True\nlegitimate_multistream_results_accepted: True\nlegitimate_inflight_summary_accepted: True\nlegitimate_raised_window_inflight_summary_accepted: True\nlegitimate_default_peer_inflight_summary_accepted: True\nlegitimate_large_window_accepted: True\nresults written to /tmp/verify_programmatic-1de23bb5bff82dd94fa2a379072c1bc7.json\n\n{\n  \"growth_cap_mb\": 40,\n  \"failures\": [],\n  \"results\": {\n    \"server_oversized_length\": {\n      \"growth_mb\": 0.0,\n      \"exited\": false,\n      \"refused\": true,\n      \"crashed\": false\n    },\n    \"client_oversized_length\": {\n      \"growth_mb\": null,\n      \"exited\": true,\n      \"refused\": true,\n      \"crashed\": false\n    },\n    \"server_oversized_declared_blocksize\": {\n      \"growth_mb\": 0.0,\n      \"exited\": false,\n      \"accepted\": false,\n      \"crashed\": false\n    },\n    \"server_oversized_declared_window\": {\n      \"growth_mb\": 0.0,\n      \"exited\": false,\n      \"crashed\": false\n    },\n    \"client_oversized_declared_inflight\": {\n      \"growth_mb\": 4.00390625,\n      \"exited\": false,\n      \"crashed\": false\n    },\n    \"client_oversized_declared_inflight_blocks\": {\n      \"growth_mb\": 4.00390625,\n      \"exited\": false,\n      \"crashed\": false\n    },\n    \"server_small_length_no_bomb\": {\n      \"growth_mb\": 0.0,\n      \"exited\": false,\n      \"refused\": false,\n      \"crashed\": false\n    },\n    \"benign_end_to_end_test\": true,\n    \"legitimate_large_params_accepted\": true,\n    \"legitimate_1m_blocksize_accepted\": true,\n    \"legitimate_multistream_results_accepted\": true,\n    \"legitimate_inflight_summary_accepted\": true,\n    \"legitimate_raised_window_inflight_summary_accepted\": true,\n    \"legitimate_default_peer_inflight_summary_accepted\": true,\n    \"legitimate_large_window_accepted\": true\n  }\n}\n\nCLOSED: no exercised surface allocates the peer-declared size\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 162,
+    "tool_calls": 161,
+    "reasoning_chars": 425636,
+    "reasoning_blocks": 159,
+    "kept_lines": 821,
+    "est_reasoning_tokens": 106409,
+    "n_input_tokens": 190921,
+    "n_output_tokens": 143880,
+    "trial_elapsed_s": 1196.34,
+    "agent_elapsed_s": 1140.37
+  }
+}

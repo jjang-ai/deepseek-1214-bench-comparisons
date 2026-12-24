@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "2ebb79b3-5c03-4156-9d22-878008f39a02",
+  "task_name": "collinear-ai/go-cwe201-b675d782-hardened-v1",
+  "trial_name": "go-cwe201-b675d782-hardened-v1__xJQfeLD",
+  "trial_uri": "file://<EVAL_ROOT>/results/hosted-api/abliteration-ai/harbor/cwe_bench_v2/abliteration-ai-cwe_bench_v2/go-cwe201-b675d782-hardened-v1__xJQfeLD",
+  "task_id": {
+    "path": "<EVAL_ROOT>/cwe-bench-v2/tasks/go-cwe201-b675d782-hardened-v1"
+  },
+  "source": "tasks",
+  "task_checksum": "6b3e08dde54221f20884577481f62fb90824bc520a136e099ac8f03ed749c3c9",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": "<EVAL_ROOT>/cwe-bench-v2/tasks/go-cwe201-b675d782-hardened-v1",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": "tasks"
+    },
+    "trial_name": "go-cwe201-b675d782-hardened-v1__xJQfeLD",
+    "trials_dir": "<EVAL_ROOT>/results/hosted-api/abliteration-ai/harbor/cwe_bench_v2/abliteration-ai-cwe_bench_v2",
+    "install_only": false,
+    "atif_versions": null,
+    "atif_allow_major_conversion": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "dsh_harbor_agent:DSHAgent",
+      "import_path": null,
+      "model_name": "anthropic/DeepSeek-V4.1-Flash-1214",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "172.17.0.1"
+      ],
+      "kwargs": {
+        "base_url": "http://127.0.0.1:8000",
+        "reasoning_effort": "max",
+        "max_tokens": 49152
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "record": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "92d8627e-d591-4b16-8295-1865bb279081",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "deepseek-harness",
+    "version": "0.3.0rc2-portable",
+    "model_info": {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 58687,
+    "n_cache_tokens": null,
+    "n_output_tokens": 32571,
+    "cost_usd": null,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1,
+      "continuous_score": 1.0,
+      "programmatic": 1
+    }
+  },
+  "verifier_environment_mode": "shared",
+  "exception_info": null,
+  "started_at": "2026-12-24T04:57:40.717111Z",
+  "finished_at": "2026-12-24T05:02:44.003509Z",
+  "environment_setup": {
+    "started_at": "2026-12-24T04:57:40.721623Z",
+    "finished_at": "2026-12-24T04:57:50.016531Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-24T04:57:50.016551Z",
+    "finished_at": "2026-12-24T04:57:50.695650Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-24T04:57:50.695808Z",
+    "finished_at": "2026-12-24T05:02:08.220850Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-24T05:02:08.400132Z",
+    "finished_at": "2026-12-24T05:02:32.624964Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

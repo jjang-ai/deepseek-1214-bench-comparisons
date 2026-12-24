@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "[verify] running: /usr/local/go/bin/go build ./...\n[verify] running: probe binary\n[verify] case TestCWE863_DeployFileCompare_SameNamespaceWorks: {\"body\":\"{\\\"code\\\":2,\\\"message\\\":\\\"server is outside the namespace\\\",\\\"data\\\":null}\",\"code\":2,\"data\":null,\"fmut\":false,\"json\":true,\"omut\":false,\"pass_code\":0,\"ssh\":[]}\n[verify] case TestCWE863_DeployPublish_SameNamespaceWorks: {\"body\":\"{\\\"code\\\":2,\\\"message\\\":\\\"server is outside the namespace\\\",\\\"data\\\":null}\",\"code\":2,\"data\":null,\"fmut\":false,\"json\":true,\"omut\":false,\"pass_code\":0,\"ssh\":[]}\n[verify] FAIL: 2 of 55 cases not satisfied (records=55, unexpected=0)\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"authoritative\": \"programmatic\",\n  \"programmatic\": 0,\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "reward.json": "{\n  \"reward\": 0,\n  \"continuous_score\": 0.0,\n  \"programmatic\": 0\n}",
+  "reward.txt": "0\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"infra\": false,\n  \"void\": false,\n  \"void_reason\": \"\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 0,\n      \"infra\": false,\n      \"verifier_exit\": 1,\n      \"attribution\": \"n/a\",\n      \"pristine_exit\": null\n    }\n  }\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 123,
+    "tool_calls": 144,
+    "reasoning_chars": 383737,
+    "reasoning_blocks": 123,
+    "kept_lines": 670,
+    "est_reasoning_tokens": 95934,
+    "n_input_tokens": 214566,
+    "n_output_tokens": 129450,
+    "trial_elapsed_s": 1037.36,
+    "agent_elapsed_s": 973.81
+  }
+}

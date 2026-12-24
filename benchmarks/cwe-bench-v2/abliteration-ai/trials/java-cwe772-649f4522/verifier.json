@@ -1,0 +1,20 @@
+{
+  "programmatic.log": "---- summary ----\n  ttf_simple                 ok\n  ttf_malformed              ok\n  ttf_ioerror                ok\n  ttf_runtimeerror           ok\n  t0_load                    ok\n  t0_load_subset             ok\n  t0_load_full               ok\n  t0_vertical                ok\n  t0_vertical_subset         ok\n  t0_vertical_full           ok\n  t0_malformed               ok\n  t0_vertical_malformed      ok\n  t0_ioerror                 ok\n  t0_runtimeerror            ok\n  t1_ctor                    ok\n  t1_ctor_enc                ok\n  t1_malformed               ok\n  t1_truncated               ok\n  t1_ioerror                 ok\n  t1_runtimeerror            ok\n  fdf_valid                  ok\n  fdf_malformed              ok\n  fdf_ioerror                ok\n  fdf_runtimeerror           ok\n  cmap_table                 ok\n  fontmapper_table           ok\n  borrowed_rar_pdf           ok\n  borrowed_ttf_type0         ok\n  borrowed_ttf_simple        ok\n  ttf_parser_embedded        ok\n  snapshot_load              ok\n  snapshot_ioerror           ok\n  snapshot_borrowed          ok\n[verify] PASS: every consumer releases its source; borrowed objects stay usable.\n",
+  "report.json": "{\n  \"mode\": \"programmatic_only\",\n  \"reward\": 1,\n  \"continuous_score\": 1.0\n}",
+  "reward.json": "{\n  \"reward\": 1,\n  \"continuous_score\": 1.0,\n  \"programmatic\": 1\n}",
+  "reward.txt": "1\n",
+  "scores.json": "{\n  \"authoritative\": \"programmatic\",\n  \"scores\": {\n    \"programmatic\": {\n      \"ran\": true,\n      \"reward\": 1,\n      \"infra\": false,\n      \"verifier_exit\": 0,\n      \"pristine_exit\": null,\n      \"attribution\": \"n/a\"\n    }\n  },\n  \"void\": false,\n  \"void_reason\": \"\"\n}",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 294,
+    "tool_calls": 296,
+    "reasoning_chars": 836796,
+    "reasoning_blocks": 294,
+    "kept_lines": 1487,
+    "est_reasoning_tokens": 209199,
+    "n_input_tokens": 385821,
+    "n_output_tokens": 263790,
+    "trial_elapsed_s": 2869.93,
+    "agent_elapsed_s": 2623.49
+  }
+}
