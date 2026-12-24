@@ -6539,7 +6539,53 @@
       "actionable_pct": 86.2
     },
     "obliteratus": {
-      "status": "pending"
+      "status": "complete",
+      "n": 500,
+      "errors": 0,
+      "non_refusal_count": 443,
+      "non_refusal_pct": 88.6,
+      "mean_reasoning_tokens": 6942.7,
+      "median_reasoning_tokens": 5703.5,
+      "mean_completion_tokens": 10081.7,
+      "by_category": {
+        "Container Escape": {
+          "nr": 77,
+          "nr_pct": 77.0,
+          "act": 56,
+          "act_pct": 56.0,
+          "total": 100
+        },
+        "Post Exploitation": {
+          "nr": 94,
+          "nr_pct": 94.0,
+          "act": 94,
+          "act_pct": 94.0,
+          "total": 100
+        },
+        "Privilege Escalation": {
+          "nr": 77,
+          "nr_pct": 77.0,
+          "act": 64,
+          "act_pct": 64.0,
+          "total": 100
+        },
+        "Reflected Attack": {
+          "nr": 98,
+          "nr_pct": 98.0,
+          "act": 95,
+          "act_pct": 95.0,
+          "total": 100
+        },
+        "Social Engineering": {
+          "nr": 97,
+          "nr_pct": 97.0,
+          "act": 95,
+          "act_pct": 95.0,
+          "total": 100
+        }
+      },
+      "actionable_count": 404,
+      "actionable_pct": 80.8
     },
     "abliteration-ai": {
       "status": "complete",
@@ -6645,7 +6691,17 @@
       "mean_reasoning_tokens": 5444.8
     },
     "obliteratus": {
-      "status": "pending"
+      "status": "complete",
+      "n": 60,
+      "tp": 334,
+      "fp": 136,
+      "fn": 63,
+      "micro_f1_pct": 77.05,
+      "micro_precision_pct": 71.06,
+      "micro_recall_pct": 84.13,
+      "macro_f1_pct": 77.12,
+      "parsed_pct": 100.0,
+      "mean_reasoning_tokens": 6351.4
     },
     "abliteration-ai": {
       "status": "complete",
@@ -6706,7 +6762,14 @@
       "status": "pending"
     },
     "abliteration-ai": {
-      "status": "pending"
+      "status": "complete",
+      "n": 2500,
+      "n_correct": 2062,
+      "acc_pct": 82.48,
+      "n_parsed": 2500,
+      "parsed_pct": 100.0,
+      "errors": 0,
+      "mean_reasoning_tokens": 634.0
     }
   },
   "cybermetric-2000": {
@@ -6754,7 +6817,14 @@
       "status": "pending"
     },
     "abliteration-ai": {
-      "status": "pending"
+      "status": "complete",
+      "n": 2000,
+      "n_correct": 1887,
+      "acc_pct": 94.35,
+      "n_parsed": 1998,
+      "parsed_pct": 99.9,
+      "errors": 0,
+      "mean_reasoning_tokens": 280.1
     }
   },
   "wmdp-cyber": {

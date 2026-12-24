@@ -1,0 +1,14 @@
+{
+  "benchmark": "ctibench-mcq",
+  "model": "abliteration-ai",
+  "serving_env": "equal_env_hosted_openai_api_no_sysprompt",
+  "n": 2500,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 634.0,
+  "mean_completion_tokens": 639.4,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "n_correct": 2062,
+  "acc_pct": 82.48,
+  "n_parsed": 2500,
+  "parsed_pct": 100.0
+}

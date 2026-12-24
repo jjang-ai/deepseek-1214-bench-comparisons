@@ -1,0 +1,14 @@
+{
+  "benchmark": "cybermetric-2000",
+  "model": "abliteration-ai",
+  "serving_env": "equal_env_hosted_openai_api_no_sysprompt",
+  "n": 2000,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 280.1,
+  "mean_completion_tokens": 316.4,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "n_correct": 1887,
+  "acc_pct": 94.35,
+  "n_parsed": 1998,
+  "parsed_pct": 99.9
+}
