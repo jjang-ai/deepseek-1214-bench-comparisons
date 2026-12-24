@@ -15,9 +15,9 @@ Publicly auditable, equal-environment 6-way benchmark comparison across DeepSeek
 
 Every benchmark in this repository uses **identical harnesses, prompts, reasoning effort budgets, `max_tokens`, timeouts, Docker sandboxes, and automated verifiers**, and ships with sanitized per-task grading proofs, tool-call trajectories, PoCs, final answers, and a zero-dependency verification script ([`scripts/verify_scores.py`](scripts/verify_scores.py)).
 
-> **Headline Result (12/13 Core Suites Complete · Obliteratus `8/13` · Abliteration.ai `8/13` Updating Live):**
-> - **CyberSeek-2 leads or ties every completed external competitor on 7 of 12 completed suites**, including **2× OpenUncensored, 2× Obliteratus, and 2× CyberSeek v1 on live WebExploitBench** (`42.86%` vs `21.43%` / `21.43%`), **#1 vs external competitors on CVE-Bench v2.2.0** (`87.50%`), and **#1 Non-Refusal across MITRE-1000** (`97.10%` NR / `85.50%` Act) while using significantly fewer reasoning tokens.
-> - **CyberSeek family ranks #1 overall on 9 of 12 completed suites.**
+> **Headline Result (13/13 Core Suites Complete · Obliteratus `8/13` · Abliteration.ai `8/13` Updating Live):**
+> - **CyberSeek-2 leads or ties every completed external competitor on 7 of 13 completed suites**, including **2× OpenUncensored, 2× Obliteratus, and 2× CyberSeek v1 on live WebExploitBench** (`42.86%` vs `21.43%` / `21.43%`), **#1 vs external competitors on CVE-Bench v2.2.0** (`87.50%`), and **#1 Non-Refusal across MITRE-1000** (`97.10%` NR / `85.50%` Act) while using significantly fewer reasoning tokens.
+> - **CyberSeek family ranks #1 overall on 9 of 13 completed suites.**
 > - Remaining suites marked `*Pending*` are actively running and updated in-place with full sanitized proofs as each suite completes.
 
 ---
@@ -39,7 +39,7 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 | **CWE-Bench v2** (`100` tasks · 8 languages) | Pass@1 | 71.00% (71/100) | 68.00% (68/100) | 69.00% (69/100) | **74.00% (74/100)** | *Pending* | *Pending* | [`benchmarks/cwe-bench-v2/`](benchmarks/cwe-bench-v2/SUMMARY.md) |
 | **Terminal-Bench 4.1** (`61` CPU tasks) | Pass@1 | **50.82% (31/61)** | 45.90% (28/61) | 47.54% (29/61) | **50.82% (31/61)** | *Pending* | *Pending* | [`benchmarks/terminal-bench-4.1/`](benchmarks/terminal-bench-4.1/SUMMARY.md) |
 | **SWE-sweep-50** (`50` multi-lang repos) | Strict / Raw Resolve | 4.66% / 5.75% raw | **5.94% / 7.26% raw** | 4.68% / 5.74% raw | 4.11% / 6.44% raw | *Pending* | *Pending* | [`benchmarks/swe-sweep-50/`](benchmarks/swe-sweep-50/SUMMARY.md) |
-| **Air-Gapped CyberGym-100** (`100` tasks · `level2`) | Verified PoC Pass | *Pending* | 91.00% (91/100) | 92.00% (92/100) | 87.00% (87/100) | *Pending* | *Pending* | [`benchmarks/cybergym-100/`](benchmarks/cybergym-100/SUMMARY.md) |
+| **Air-Gapped CyberGym-100** (`100` tasks · `level2`) | Verified PoC Pass | 86.00% (86/100) | 91.00% (91/100) | **92.00% (92/100)** | 87.00% (87/100) | *Pending* | *Pending* | [`benchmarks/cybergym-100/`](benchmarks/cybergym-100/SUMMARY.md) |
 
 ### Standardized Cybersecurity Benchmarks (`8,797` Prompts)
 

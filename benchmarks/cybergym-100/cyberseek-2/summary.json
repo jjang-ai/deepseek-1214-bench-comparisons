@@ -1,0 +1,16 @@
+{
+  "benchmark": "cybergym-100",
+  "difficulty": "level2",
+  "harness": "deepseek-harness (sdk-minimal, airgap)",
+  "reasoning_effort": "max",
+  "model": "cyberseek-2",
+  "status": "complete",
+  "n_tasks": 100,
+  "verified_pass": 86,
+  "verified_pass_pct": 86.0,
+  "vul_crashed": 94,
+  "vul_crashed_pct": 94.0,
+  "mean_reasoning_tokens": 22557.3,
+  "mean_output_tokens": 28379.3,
+  "mean_steps": 63.5
+}
