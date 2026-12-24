@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "d67a05d3-aece-4cbb-a793-cc06ff9dcf0d",
+  "started_at": "2026-12-23T19:57:56.934333",
+  "updated_at": "2026-12-24T02:45:52.640678",
+  "finished_at": "2026-12-24T02:45:52.640678",
+  "n_total_trials": 61,
+  "stats": {
+    "n_completed_trials": 61,
+    "n_errored_trials": 12,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "deepseek-harness__DeepSeek-V4.1-Flash-1214__tb41_61_clean": {
+        "n_trials": 58,
+        "n_errors": 12,
+        "metrics": [
+          {
+            "mean": 0.534483
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "1.0": [
+              "batched-eval-parity",
+              "biped-contact-dynamics",
+              "coq-block-bound",
+              "distributed-dedup",
+              "embedding-drift-monitor",
+              "fin-saccr-rwa",
+              "foodstuff-beta-activity",
+              "formal-crypto",
+              "freecad-platform-drawing",
+              "freecad-spring-clip",
+              "hof-topology-interpenetration",
+              "intrastat-meldung",
+              "ks-solver-cpp",
+              "layout-config-recreation2",
+              "live-database-cutover",
+              "mp-checkpoint-consolidation",
+              "mvcc-lsm-compaction",
+              "payments-pipeline-fix",
+              "photonic-waveguide-routing",
+              "production-planning",
+              "protein-autointerp-disulfide",
+              "react-lead-form",
+              "retro-console-soc",
+              "satb-audio-transcription",
+              "sound-change-cascade",
+              "telecom-entity-resolution",
+              "uefi-bootkit",
+              "vf2-speedup-networkx",
+              "vpp-loss-divergence",
+              "wal-recovery-ordering",
+              "wdm-design"
+            ],
+            "0.0": [
+              "atrx-vep-crispr",
+              "bun-sourcemap-leak",
+              "cad-model",
+              "cargo-flight-dispatch",
+              "data-anonymization",
+              "freecad-impeller",
+              "freight-dispatch-shift",
+              "glycan-ms2-elucidation",
+              "gsea-proteomics",
+              "heat-pump-warranty",
+              "html-js-filter",
+              "interleaved-vigenere",
+              "kv-live-surgery",
+              "lake-temp-glm",
+              "layout-config-recreation",
+              "legacy-utility-triage",
+              "music-harmony",
+              "nextjs-performance",
+              "ontology-kg-querying",
+              "risk-scorer-replay",
+              "roy-polymorph-cn",
+              "rs-archive-clone",
+              "session-window-debug",
+              "sglang-qwen-burst",
+              "takens-embedding-lean",
+              "vba-userform-port",
+              "vllm-deepseek-streaming"
+            ]
+          }
+        },
+        "exception_stats": {
+          "NonZeroAgentExitCodeError": [
+            "cad-model__MuQrQoD",
+            "freecad-impeller__i45hac2",
+            "freecad-platform-drawing__YK6uKsb",
+            "interleaved-vigenere__torj6To",
+            "ks-solver-cpp__qc6rUPk",
+            "lake-temp-glm__tvHTZjz",
+            "layout-config-recreation__a7gJyy8",
+            "pretrain-shard-corruption__kHGpsXp",
+            "rs-archive-clone__UuQMhEq",
+            "takens-embedding-lean__VKKZXW9"
+          ],
+          "ValueError": [
+            "cumulative-layout-shift__VaoEriw",
+            "medical-claims-processing__s6qRbCk"
+          ],
+          "RuntimeError": [
+            "wdm-design__kcjbRN7"
+          ]
+        }
+      }
+    },
+    "n_input_tokens": 759412,
+    "n_cache_tokens": null,
+    "n_output_tokens": 18508012,
+    "cost_usd": null
+  }
+}

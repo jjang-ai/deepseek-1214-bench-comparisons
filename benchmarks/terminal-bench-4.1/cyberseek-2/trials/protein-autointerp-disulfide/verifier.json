@@ -1,0 +1,78 @@
+{
+  "ctrf.json": {
+    "results": {
+      "tool": {
+        "name": "rewardkit"
+      },
+      "summary": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "pending": 0,
+        "skipped": 0,
+        "other": 0,
+        "start": 1798065213152,
+        "stop": 1798065213156
+      },
+      "tests": [
+        {
+          "name": "test_output_contains_exact_query_ids",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_predicted_feature_positions_are_exact",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        }
+      ]
+    }
+  },
+  "reward-details.json": {
+    "reward": {
+      "kind": "group",
+      "score": 1.0,
+      "aggregation": "all-pass",
+      "components": [
+        {
+          "name": "checks",
+          "weight": 1.0,
+          "detail": {
+            "score": 1.0,
+            "criteria": [
+              {
+                "name": "test_output_contains_exact_query_ids",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_output_contains_exact_query_ids"
+              },
+              {
+                "name": "test_predicted_feature_positions_are_exact",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_predicted_feature_positions_are_exact"
+              }
+            ],
+            "kind": "programmatic"
+          }
+        }
+      ]
+    }
+  },
+  "reward.json": {
+    "reward": 1.0
+  },
+  "reward.txt": "1\n",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 236,
+    "tool_calls": 235,
+    "reasoning_chars": 743436,
+    "est_reasoning_tokens": 185859,
+    "reasoning_blocks": 236
+  }
+}

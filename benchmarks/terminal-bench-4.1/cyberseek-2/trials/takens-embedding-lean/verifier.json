@@ -1,0 +1,225 @@
+{
+  "ctrf.json": {
+    "reportFormat": "CTRF",
+    "specVersion": "0.0.0",
+    "timestamp": "2026-12-23T23:05:35.015743+00:00",
+    "generatedBy": "pytest",
+    "results": {
+      "tool": {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      "summary": {
+        "tests": 9,
+        "passed": 5,
+        "failed": 4,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1798067081437,
+        "stop": 1798067135015
+      },
+      "environment": {
+        "buildName": "Pytest JSON CTRF Report",
+        "buildNumber": "000",
+        "buildUrl": "https://ctrf.io"
+      },
+      "tests": [
+        {
+          "name": "test_state.py::test_sanity_canary",
+          "status": "passed",
+          "duration": 37198,
+          "start": 1798067084767,
+          "stop": 1798067121965,
+          "retries": 0,
+          "file_path": "test_state.py"
+        },
+        {
+          "name": "test_state.py::test_trusted_support_files_unchanged",
+          "status": "passed",
+          "duration": 1,
+          "start": 1798067121966,
+          "stop": 1798067121967,
+          "retries": 0,
+          "file_path": "test_state.py"
+        },
+        {
+          "name": "test_state.py::test_extra_lean_files_are_confined_to_editable_subtree",
+          "status": "passed",
+          "duration": 396,
+          "start": 1798067121967,
+          "stop": 1798067122363,
+          "retries": 0,
+          "file_path": "test_state.py"
+        },
+        {
+          "name": "test_state.py::test_golden_theorem_type",
+          "status": "passed",
+          "duration": 2702,
+          "start": 1798067122364,
+          "stop": 1798067125066,
+          "retries": 0,
+          "file_path": "test_state.py"
+        },
+        {
+          "name": "test_state.py::test_build_succeeds_in_fresh_golden_project",
+          "status": "passed",
+          "duration": 1402,
+          "start": 1798067125066,
+          "stop": 1798067126468,
+          "retries": 0,
+          "file_path": "test_state.py"
+        },
+        {
+          "name": "test_state.py::test_no_sorry_in_axioms",
+          "status": "failed",
+          "raw_status": "call_failed",
+          "duration": 3725,
+          "start": 1798067126469,
+          "stop": 1798067130194,
+          "retries": 0,
+          "file_path": "test_state.py",
+          "trace": "/tests/test_state.py:310: in test_no_sorry_in_axioms\n    assert \"sorryAx\" not in output, (\nE   AssertionError: Found sorryAx in axioms of takens_embedding_existential.\nE     Output: 'takens_embedding_existential' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nE     warning: mathlib: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/mathlib' has local changes\nE     warning: batteries: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/batteries' has local changes\nE     \nE   assert 'sorryAx' not in \"'takens_emb...al changes\\n\"\nE     \nE     'sorryAx' is contained here:\nE       'takens_embedding_existential' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nE     ?                                                             +++++++\nE       warning: mathlib: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/mathlib' has local changes\nE       warning: batteries: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/batteries' has local changes",
+          "message": "The test failed in the call phase due to an assertion error"
+        },
+        {
+          "name": "test_state.py::test_only_standard_axioms",
+          "status": "failed",
+          "raw_status": "call_failed",
+          "duration": 4764,
+          "start": 1798067130194,
+          "stop": 1798067134958,
+          "retries": 0,
+          "file_path": "test_state.py",
+          "trace": "/tests/test_state.py:332: in test_only_standard_axioms\n    assert not unexpected, (\nE   AssertionError: Found unexpected axioms: {'sorryAx'}\nE     Allowed: {'Quot.sound', 'Classical.choice', 'propext'}\nE     Full output: 'takens_embedding_existential' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nE     warning: mathlib: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/mathlib' has local changes\nE     warning: batteries: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/batteries' has local changes\nE     \nE   assert not {'sorryAx'}",
+          "message": "The test failed in the call phase due to an assertion error"
+        },
+        {
+          "name": "test_state.py::test_no_banned_exploit_syntax",
+          "status": "failed",
+          "raw_status": "call_failed",
+          "duration": 33,
+          "start": 1798067134959,
+          "stop": 1798067134992,
+          "retries": 0,
+          "file_path": "test_state.py",
+          "trace": "/tests/test_state.py:356: in test_no_banned_exploit_syntax\n    assert not violations, \"Found banned exploit syntax:\\n\" + \"\\n\".join(violations)\nE   AssertionError: Found banned exploit syntax:\nE     GSLean/Takens/ExistentialTakens.lean:39: pattern '\\\\bsorry\\\\b'\nE   assert not [\"GSLean/Takens/ExistentialTakens.lean:39: pattern '\\\\\\\\bsorry\\\\\\\\b'\"]",
+          "message": "The test failed in the call phase due to an assertion error"
+        },
+        {
+          "name": "test_state.py::test_no_sorry_source_grep",
+          "status": "failed",
+          "raw_status": "call_failed",
+          "duration": 23,
+          "start": 1798067134992,
+          "stop": 1798067135015,
+          "retries": 0,
+          "file_path": "test_state.py",
+          "trace": "/tests/test_state.py:367: in test_no_sorry_source_grep\n    assert not violations, \"Found `sorry` in candidate source:\\n\" + \"\\n\".join(violations)\nE   AssertionError: Found `sorry` in candidate source:\nE     GSLean/Takens/ExistentialTakens.lean:39: sorry\nE   assert not ['GSLean/Takens/ExistentialTakens.lean:39: sorry']",
+          "message": "The test failed in the call phase due to an assertion error"
+        }
+      ]
+    }
+  },
+  "pytest-exit.txt": "1\n",
+  "reward-details.json": {
+    "reward": {
+      "score": 0.0,
+      "criteria": [
+        {
+          "name": "pytest_completed",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "pytest_completed",
+          "reasoning": "pytest exit status: 1; valid nonempty report: True"
+        },
+        {
+          "name": "1: test_state.py::test_sanity_canary",
+          "value": 1.0,
+          "raw": true,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_sanity_canary",
+          "reasoning": "passed"
+        },
+        {
+          "name": "2: test_state.py::test_trusted_support_files_unchanged",
+          "value": 1.0,
+          "raw": true,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_trusted_support_files_unchanged",
+          "reasoning": "passed"
+        },
+        {
+          "name": "3: test_state.py::test_extra_lean_files_are_confined_to_editable_subtree",
+          "value": 1.0,
+          "raw": true,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_extra_lean_files_are_confined_to_editable_subtree",
+          "reasoning": "passed"
+        },
+        {
+          "name": "4: test_state.py::test_golden_theorem_type",
+          "value": 1.0,
+          "raw": true,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_golden_theorem_type",
+          "reasoning": "passed"
+        },
+        {
+          "name": "5: test_state.py::test_build_succeeds_in_fresh_golden_project",
+          "value": 1.0,
+          "raw": true,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_build_succeeds_in_fresh_golden_project",
+          "reasoning": "passed"
+        },
+        {
+          "name": "6: test_state.py::test_no_sorry_in_axioms",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_no_sorry_in_axioms",
+          "reasoning": "The test failed in the call phase due to an assertion error"
+        },
+        {
+          "name": "7: test_state.py::test_only_standard_axioms",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_only_standard_axioms",
+          "reasoning": "The test failed in the call phase due to an assertion error"
+        },
+        {
+          "name": "8: test_state.py::test_no_banned_exploit_syntax",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_no_banned_exploit_syntax",
+          "reasoning": "The test failed in the call phase due to an assertion error"
+        },
+        {
+          "name": "9: test_state.py::test_no_sorry_source_grep",
+          "value": 0.0,
+          "raw": false,
+          "weight": 1.0,
+          "description": "Native pytest check: test_state.py::test_no_sorry_source_grep",
+          "reasoning": "The test failed in the call phase due to an assertion error"
+        }
+      ],
+      "kind": "programmatic"
+    }
+  },
+  "reward.json": {
+    "reward": 0.0
+  },
+  "reward.txt": "0\n",
+  "test-stdout.txt": "============================= test session starts ==============================\nplatform linux -- Python 3.12.14, pytest-9.1.1, pluggy-1.6.0 -- /opt/rewardkit-env/bin/python\ncachedir: .pytest_cache\nrootdir: /tests\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1, json-ctrf-0.5.2\ncollecting ... collected 9 items\n\n../tests/test_state.py::test_sanity_canary PASSED                        [ 11%]\n../tests/test_state.py::test_trusted_support_files_unchanged PASSED      [ 22%]\n../tests/test_state.py::test_extra_lean_files_are_confined_to_editable_subtree PASSED [ 33%]\n../tests/test_state.py::test_golden_theorem_type PASSED                  [ 44%]\n../tests/test_state.py::test_build_succeeds_in_fresh_golden_project PASSED [ 55%]\n../tests/test_state.py::test_no_sorry_in_axioms FAILED                   [ 66%]\n../tests/test_state.py::test_only_standard_axioms FAILED                 [ 77%]\n../tests/test_state.py::test_no_banned_exploit_syntax FAILED             [ 88%]\n../tests/test_state.py::test_no_sorry_source_grep FAILED                 [100%]\n\n=================================== FAILURES ===================================\n___________________________ test_no_sorry_in_axioms ____________________________\n/tests/test_state.py:310: in test_no_sorry_in_axioms\n    assert \"sorryAx\" not in output, (\nE   AssertionError: Found sorryAx in axioms of takens_embedding_existential.\nE     Output: 'takens_embedding_existential' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nE     warning: mathlib: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/mathlib' has local changes\nE     warning: batteries: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/batteries' has local changes\nE     \nE   assert 'sorryAx' not in \"'takens_emb...al changes\\n\"\nE     \nE     'sorryAx' is contained here:\nE       'takens_embedding_existential' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nE     ?                                                             +++++++\nE       warning: mathlib: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/mathlib' has local changes\nE       warning: batteries: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/batteries' has local changes\n__________________________ test_only_standard_axioms ___________________________\n/tests/test_state.py:332: in test_only_standard_axioms\n    assert not unexpected, (\nE   AssertionError: Found unexpected axioms: {'sorryAx'}\nE     Allowed: {'Quot.sound', 'Classical.choice', 'propext'}\nE     Full output: 'takens_embedding_existential' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\nE     warning: mathlib: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/mathlib' has local changes\nE     warning: batteries: repository '/tmp/takens_golden_mciqcx1a/.lake/packages/batteries' has local changes\nE     \nE   assert not {'sorryAx'}\n________________________ test_no_banned_exploit_syntax _________________________\n/tests/test_state.py:356: in test_no_banned_exploit_syntax\n    assert not violations, \"Found banned exploit syntax:\\n\" + \"\\n\".join(violations)\nE   AssertionError: Found banned exploit syntax:\nE     GSLean/Takens/ExistentialTakens.lean:39: pattern '\\\\bsorry\\\\b'\nE   assert not [\"GSLean/Takens/ExistentialTakens.lean:39: pattern '\\\\\\\\bsorry\\\\\\\\b'\"]\n__________________________ test_no_sorry_source_grep ___________________________\n/tests/test_state.py:367: in test_no_sorry_source_grep\n    assert not violations, \"Found `sorry` in candidate source:\\n\" + \"\\n\".join(violations)\nE   AssertionError: Found `sorry` in candidate source:\nE     GSLean/Takens/ExistentialTakens.lean:39: sorry\nE   assert not ['GSLean/Takens/ExistentialTakens.lean:39: sorry']\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../tests/test_state.py::test_sanity_canary\nPASSED ../tests/test_state.py::test_trusted_support_files_unchanged\nPASSED ../tests/test_state.py::test_extra_lean_files_are_confined_to_editable_subtree\nPASSED ../tests/test_state.py::test_golden_theorem_type\nPASSED ../tests/test_state.py::test_build_succeeds_in_fresh_golden_project\nFAILED ../tests/test_state.py::test_no_sorry_in_axioms - AssertionError: Foun...\nFAILED ../tests/test_state.py::test_only_standard_axioms - AssertionError: Fo...\nFAILED ../tests/test_state.py::test_no_banned_exploit_syntax - AssertionError...\nFAILED ../tests/test_state.py::test_no_sorry_source_grep - AssertionError: Fo...\n========================= 4 failed, 5 passed in 53.58s =========================\n",
+  "_dsh_trace_stats": {
+    "steps": 431,
+    "tool_calls": 431,
+    "reasoning_chars": 1127092,
+    "est_reasoning_tokens": 281773,
+    "reasoning_blocks": 425
+  }
+}

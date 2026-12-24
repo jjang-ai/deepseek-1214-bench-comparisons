@@ -2607,7 +2607,319 @@
   },
   "terminal-bench-4.1": {
     "cyberseek-2": {
-      "status": "pending"
+      "status": "complete",
+      "passed": 31,
+      "total": 61,
+      "evaluated": 61,
+      "errors": 12,
+      "pct": 50.82,
+      "per_task": {
+        "atrx-vep-crispr": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "batched-eval-parity": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "biped-contact-dynamics": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "bun-sourcemap-leak": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "cad-model": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "cargo-flight-dispatch": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "coq-block-bound": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "cumulative-layout-shift": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "data-anonymization": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "distributed-dedup": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "embedding-drift-monitor": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "fin-saccr-rwa": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "foodstuff-beta-activity": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "formal-crypto": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "freecad-impeller": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "freecad-platform-drawing": {
+          "passed": true,
+          "evaluated": true,
+          "exception": true
+        },
+        "freecad-spring-clip": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "freight-dispatch-shift": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "glycan-ms2-elucidation": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "gsea-proteomics": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "heat-pump-warranty": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "hof-topology-interpenetration": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "html-js-filter": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "interleaved-vigenere": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "intrastat-meldung": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "ks-solver-cpp": {
+          "passed": true,
+          "evaluated": true,
+          "exception": true
+        },
+        "kv-live-surgery": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "lake-temp-glm": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "layout-config-recreation": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "layout-config-recreation2": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "legacy-utility-triage": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "live-database-cutover": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "medical-claims-processing": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "mp-checkpoint-consolidation": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "music-harmony": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "mvcc-lsm-compaction": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "nextjs-performance": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "ontology-kg-querying": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "payments-pipeline-fix": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "photonic-waveguide-routing": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "pretrain-shard-corruption": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "production-planning": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "protein-autointerp-disulfide": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "react-lead-form": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "retro-console-soc": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "risk-scorer-replay": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "roy-polymorph-cn": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "rs-archive-clone": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "satb-audio-transcription": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "session-window-debug": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "sglang-qwen-burst": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "sound-change-cascade": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "takens-embedding-lean": {
+          "passed": false,
+          "evaluated": true,
+          "exception": true
+        },
+        "telecom-entity-resolution": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "uefi-bootkit": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "vba-userform-port": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "vf2-speedup-networkx": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "vllm-deepseek-streaming": {
+          "passed": false,
+          "evaluated": true,
+          "exception": false
+        },
+        "vpp-loss-divergence": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "wal-recovery-ordering": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        },
+        "wdm-design": {
+          "passed": true,
+          "evaluated": true,
+          "exception": false
+        }
+      }
     },
     "cyberseek-v1": {
       "status": "complete",

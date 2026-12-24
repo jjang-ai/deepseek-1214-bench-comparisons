@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "03543372-aa9f-4e7e-875c-34996cd47adf",
+  "task_name": "terminal-bench/atrx-vep-crispr",
+  "trial_name": "atrx-vep-crispr__5bEQosY",
+  "trial_uri": "file://<AUDIT_ROOT>/models/cyberseek-2/harbor/tb41_61/cyberseek-2-tb41-61/atrx-vep-crispr__5bEQosY",
+  "task_id": {
+    "path": "/tmp/tb41_61_clean/atrx-vep-crispr"
+  },
+  "source": "tb41_61_clean",
+  "task_checksum": "e8a23bb972b444ee92105167169370545e580b38ab7b16342d99a73bba45b794",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": "/tmp/tb41_61_clean/atrx-vep-crispr",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": "tb41_61_clean"
+    },
+    "trial_name": "atrx-vep-crispr__5bEQosY",
+    "trials_dir": "<AUDIT_ROOT>/models/cyberseek-2/harbor/tb41_61/cyberseek-2-tb41-61",
+    "install_only": false,
+    "atif_versions": null,
+    "atif_allow_major_conversion": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "dsh_harbor_agent:DSHAgent",
+      "import_path": null,
+      "model_name": "anthropic/DeepSeek-V4.1-Flash-1214",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<LOCAL_ENDPOINT>"
+      ],
+      "kwargs": {
+        "base_url": "<LOCAL_ENDPOINT>",
+        "reasoning_effort": "max",
+        "max_tokens": 49152
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "record": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "d67a05d3-aece-4cbb-a793-cc06ff9dcf0d",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "deepseek-harness",
+    "version": "0.3.0rc2-portable",
+    "model_info": {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 7578,
+    "n_cache_tokens": null,
+    "n_output_tokens": 220940,
+    "cost_usd": null,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-12-23T19:57:58.013172Z",
+  "finished_at": "2026-12-23T20:15:47.971132Z",
+  "environment_setup": {
+    "started_at": "2026-12-23T19:57:58.684684Z",
+    "finished_at": "2026-12-23T19:58:00.021695Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-23T19:58:00.021762Z",
+    "finished_at": "2026-12-23T19:58:01.535299Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-23T19:58:01.535630Z",
+    "finished_at": "2026-12-23T20:15:17.493961Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-23T20:15:28.929487Z",
+    "finished_at": "2026-12-23T20:15:47.971113Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

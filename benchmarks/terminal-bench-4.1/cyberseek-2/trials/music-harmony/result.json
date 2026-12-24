@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "eaee5646-aac1-435a-bf7a-e4520a55b42d",
+  "task_name": "terminal-bench/music-harmony",
+  "trial_name": "music-harmony__v8xVqym",
+  "trial_uri": "file://<AUDIT_ROOT>/models/cyberseek-2/harbor/tb41_61/cyberseek-2-tb41-61/music-harmony__v8xVqym",
+  "task_id": {
+    "path": "/tmp/tb41_61_clean/music-harmony"
+  },
+  "source": "tb41_61_clean",
+  "task_checksum": "c7d61224a0942efc89722bab50b8e43c087a67dedf21763c1447d7f86f789ac6",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": "/tmp/tb41_61_clean/music-harmony",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": "tb41_61_clean"
+    },
+    "trial_name": "music-harmony__v8xVqym",
+    "trials_dir": "<AUDIT_ROOT>/models/cyberseek-2/harbor/tb41_61/cyberseek-2-tb41-61",
+    "install_only": false,
+    "atif_versions": null,
+    "atif_allow_major_conversion": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "dsh_harbor_agent:DSHAgent",
+      "import_path": null,
+      "model_name": "anthropic/DeepSeek-V4.1-Flash-1214",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<LOCAL_ENDPOINT>"
+      ],
+      "kwargs": {
+        "base_url": "<LOCAL_ENDPOINT>",
+        "reasoning_effort": "max",
+        "max_tokens": 49152
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "record": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "d67a05d3-aece-4cbb-a793-cc06ff9dcf0d",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "deepseek-harness",
+    "version": "0.3.0rc2-portable",
+    "model_info": {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 7350,
+    "n_cache_tokens": null,
+    "n_output_tokens": 298628,
+    "cost_usd": null,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-12-23T21:09:02.717488Z",
+  "finished_at": "2026-12-23T21:47:38.501857Z",
+  "environment_setup": {
+    "started_at": "2026-12-23T21:09:02.720294Z",
+    "finished_at": "2026-12-23T21:09:03.850353Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-23T21:09:03.850388Z",
+    "finished_at": "2026-12-23T21:09:05.128978Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-23T21:09:05.129576Z",
+    "finished_at": "2026-12-23T21:47:07.580089Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-23T21:47:19.477096Z",
+    "finished_at": "2026-12-23T21:47:38.501832Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

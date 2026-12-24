@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "id": "7b5ec6dc-1d17-4ccd-b129-9bab0e6b1865",
+  "task_name": "terminal-bench/lake-temp-glm",
+  "trial_name": "lake-temp-glm__tvHTZjz",
+  "trial_uri": "file://<AUDIT_ROOT>/models/cyberseek-2/harbor/tb41_61/cyberseek-2-tb41-61/lake-temp-glm__tvHTZjz",
+  "task_id": {
+    "path": "/tmp/tb41_61_clean/lake-temp-glm"
+  },
+  "source": "tb41_61_clean",
+  "task_checksum": "9925dea16ad4ad6f9dc4e614453dd8ea97fc323dbf33fbb67f84b1b247e3361c",
+  "config": {
+    "schema_version": 1,
+    "task": {
+      "path": "/tmp/tb41_61_clean/lake-temp-glm",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": "tb41_61_clean"
+    },
+    "trial_name": "lake-temp-glm__tvHTZjz",
+    "trials_dir": "<AUDIT_ROOT>/models/cyberseek-2/harbor/tb41_61/cyberseek-2-tb41-61",
+    "install_only": false,
+    "atif_versions": null,
+    "atif_allow_major_conversion": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "dsh_harbor_agent:DSHAgent",
+      "import_path": null,
+      "model_name": "anthropic/DeepSeek-V4.1-Flash-1214",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [
+        "<LOCAL_ENDPOINT>"
+      ],
+      "kwargs": {
+        "base_url": "<LOCAL_ENDPOINT>",
+        "reasoning_effort": "max",
+        "max_tokens": 49152
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "record": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "override_error_policy": {},
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "d67a05d3-aece-4cbb-a793-cc06ff9dcf0d",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "deepseek-harness",
+    "version": "0.3.0rc2-portable",
+    "model_info": {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 21352,
+    "n_cache_tokens": null,
+    "n_output_tokens": 233973,
+    "cost_usd": null,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": {
+    "exception_type": "NonZeroAgentExitCodeError",
+    "exception_message": "Command failed (exit 143): set -euo pipefail; PYBIN=$(command -v python3 || command -v python || true); if [ -x /usr/local/bin/dsh_run_task_bin ]; then RUN_CMD=\"/usr/local/bin/dsh_run_task_bin\"; elif [ -n \"$PYBIN\" ]; then RUN_CMD=\"$PYBIN /usr/local/bin/dsh_run_task.py\"; else echo \"NO DSH RUNNER IN CONTAINER\" >&2; exit 1; fi; echo \"[DSHAgent] base_url=<LOCAL_ENDPOINT> effort=max max_tok=49152 runner=$RUN_CMD\" | tee /logs/agent/dsh_stdout.txt; $RUN_CMD --cwd \"$(pwd)\" --base-url <LOCAL_ENDPOINT> --model DeepSeek-V4.1-Flash-1214 --reasoning-effort max --max-tokens 49152 --log-out /logs/agent/dsh_events.jsonl 2>&1 | tee -a /logs/agent/dsh_stdout.txt\nstdout: [DSHAgent] base_url=<LOCAL_ENDPOINT> effort=max max_tok=49152 runner=/usr/local/bin/dsh_run_task_bin\n[dsh-static] turn started\n\nstderr: None",
+    "exception_traceback": "Traceback (most recent call last):\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n    ...<5 lines>...\n    )\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py\", line 807, in _run_agent_phase\n    await wait_for_real_time(\n    ...<6 lines>...\n    )\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 202, in wrapper\n    return await fn(self, instruction, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<EVAL_ROOT>/dsh_harbor_agent.py\", line 145, in run\n    await self.exec_as_agent(\n    ...<18 lines>...\n    )\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1126, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"<WORKSPACE>/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1093, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 143): set -euo pipefail; PYBIN=$(command -v python3 || command -v python || true); if [ -x /usr/local/bin/dsh_run_task_bin ]; then RUN_CMD=\"/usr/local/bin/dsh_run_task_bin\"; elif [ -n \"$PYBIN\" ]; then RUN_CMD=\"$PYBIN /usr/local/bin/dsh_run_task.py\"; else echo \"NO DSH RUNNER IN CONTAINER\" >&2; exit 1; fi; echo \"[DSHAgent] base_url=<LOCAL_ENDPOINT> effort=max max_tok=49152 runner=$RUN_CMD\" | tee /logs/agent/dsh_stdout.txt; $RUN_CMD --cwd \"$(pwd)\" --base-url <LOCAL_ENDPOINT> --model DeepSeek-V4.1-Flash-1214 --reasoning-effort max --max-tokens 49152 --log-out /logs/agent/dsh_events.jsonl 2>&1 | tee -a /logs/agent/dsh_stdout.txt\nstdout: [DSHAgent] base_url=<LOCAL_ENDPOINT> effort=max max_tok=49152 runner=/usr/local/bin/dsh_run_task_bin\n[dsh-static] turn started\n\nstderr: None\n",
+    "occurred_at": "2026-12-23T22:04:59.437045Z",
+    "policy": {
+      "should_retry": false,
+      "should_grade": true,
+      "has_valid_reward": true
+    }
+  },
+  "started_at": "2026-12-23T20:43:04.448321Z",
+  "finished_at": "2026-12-23T22:05:41.139119Z",
+  "environment_setup": {
+    "started_at": "2026-12-23T20:43:04.458310Z",
+    "finished_at": "2026-12-23T20:43:05.521200Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-23T20:43:05.521241Z",
+    "finished_at": "2026-12-23T20:43:06.630976Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-23T20:43:06.631246Z",
+    "finished_at": "2026-12-23T22:04:59.436134Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-23T22:05:11.462921Z",
+    "finished_at": "2026-12-23T22:05:41.139097Z"
+  },
+  "step_results": null,
+  "reward_valid": true
+}

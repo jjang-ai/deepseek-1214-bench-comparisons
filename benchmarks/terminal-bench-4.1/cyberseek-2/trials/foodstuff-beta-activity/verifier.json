@@ -1,0 +1,221 @@
+{
+  "ctrf.json": {
+    "results": {
+      "tool": {
+        "name": "rewardkit"
+      },
+      "summary": {
+        "tests": 13,
+        "passed": 13,
+        "failed": 0,
+        "pending": 0,
+        "skipped": 0,
+        "other": 0,
+        "start": 1798057013058,
+        "stop": 1798057013063
+      },
+      "tests": [
+        {
+          "name": "test_file_exists",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_five_lines",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_label_order",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_value_within_tolerance:Efficiency",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_value_within_tolerance:Volumetric factor",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_value_within_tolerance:Gravimetric factor (1/kg)",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_value_within_tolerance:Detection limit (Bq/kg)",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_value_within_tolerance:Sample activity concentration (Bq/kg)",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_sig_figs:Efficiency",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_sig_figs:Volumetric factor",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_sig_figs:Gravimetric factor (1/kg)",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_sig_figs:Detection limit (Bq/kg)",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        },
+        {
+          "name": "test_sig_figs:Sample activity concentration (Bq/kg)",
+          "status": "passed",
+          "duration": 0,
+          "message": ""
+        }
+      ]
+    }
+  },
+  "reward-details.json": {
+    "reward": {
+      "kind": "group",
+      "score": 1.0,
+      "aggregation": "all-pass",
+      "components": [
+        {
+          "name": "checks",
+          "weight": 1.0,
+          "detail": {
+            "score": 1.0,
+            "criteria": [
+              {
+                "name": "test_file_exists",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_file_exists"
+              },
+              {
+                "name": "test_five_lines",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_five_lines"
+              },
+              {
+                "name": "test_label_order",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_label_order"
+              },
+              {
+                "name": "test_value_within_tolerance:Efficiency",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_value_within_tolerance"
+              },
+              {
+                "name": "test_value_within_tolerance:Volumetric factor",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_value_within_tolerance"
+              },
+              {
+                "name": "test_value_within_tolerance:Gravimetric factor (1/kg)",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_value_within_tolerance"
+              },
+              {
+                "name": "test_value_within_tolerance:Detection limit (Bq/kg)",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_value_within_tolerance"
+              },
+              {
+                "name": "test_value_within_tolerance:Sample activity concentration (Bq/kg)",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_value_within_tolerance"
+              },
+              {
+                "name": "test_sig_figs:Efficiency",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_sig_figs"
+              },
+              {
+                "name": "test_sig_figs:Volumetric factor",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_sig_figs"
+              },
+              {
+                "name": "test_sig_figs:Gravimetric factor (1/kg)",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_sig_figs"
+              },
+              {
+                "name": "test_sig_figs:Detection limit (Bq/kg)",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_sig_figs"
+              },
+              {
+                "name": "test_sig_figs:Sample activity concentration (Bq/kg)",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_sig_figs"
+              }
+            ],
+            "kind": "programmatic"
+          }
+        }
+      ]
+    }
+  },
+  "reward.json": {
+    "reward": 1.0
+  },
+  "reward.txt": "1\n",
+  "test-stdout.txt": "",
+  "_dsh_trace_stats": {
+    "steps": 77,
+    "tool_calls": 76,
+    "reasoning_chars": 329348,
+    "est_reasoning_tokens": 82337,
+    "reasoning_blocks": 77
+  }
+}

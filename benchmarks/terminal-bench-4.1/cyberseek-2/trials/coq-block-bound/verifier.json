@@ -1,0 +1,144 @@
+{
+  "ctrf.json": {
+    "reportFormat": "CTRF",
+    "specVersion": "0.0.0",
+    "timestamp": "2026-12-23T20:14:13.170115+00:00",
+    "generatedBy": "pytest",
+    "results": {
+      "tool": {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      "summary": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1798056845449,
+        "stop": 1798056853169
+      },
+      "environment": {
+        "buildName": "Pytest JSON CTRF Report",
+        "buildNumber": "000",
+        "buildUrl": "https://ctrf.io"
+      },
+      "tests": [
+        {
+          "name": "test_state.py::test_compiles",
+          "status": "passed",
+          "duration": 1116,
+          "start": 1798056848696,
+          "stop": 1798056849812,
+          "retries": 0,
+          "file_path": "test_state.py"
+        },
+        {
+          "name": "test_state.py::test_type_signature",
+          "status": "passed",
+          "duration": 1691,
+          "start": 1798056849812,
+          "stop": 1798056851503,
+          "retries": 0,
+          "file_path": "test_state.py"
+        },
+        {
+          "name": "test_state.py::test_axiom_whitelist",
+          "status": "passed",
+          "duration": 1663,
+          "start": 1798056851503,
+          "stop": 1798056853166,
+          "retries": 0,
+          "file_path": "test_state.py"
+        },
+        {
+          "name": "test_state.py::test_no_admit_in_source",
+          "status": "passed",
+          "duration": 2,
+          "start": 1798056853167,
+          "stop": 1798056853169,
+          "retries": 0,
+          "file_path": "test_state.py"
+        }
+      ]
+    }
+  },
+  "reward-details.json": {
+    "reward": {
+      "kind": "group",
+      "score": 1.0,
+      "aggregation": "all-pass",
+      "components": [
+        {
+          "name": "checks",
+          "weight": 1.0,
+          "detail": {
+            "score": 1.0,
+            "criteria": [
+              {
+                "name": "pytest_completed_successfully",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "pytest_completed_successfully"
+              },
+              {
+                "name": "pytest_report_available",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "pytest_report_available"
+              },
+              {
+                "name": "pytest_0:test_state.py::test_compiles",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_state.py::test_compiles: passed",
+                "reasoning": "passed"
+              },
+              {
+                "name": "pytest_1:test_state.py::test_type_signature",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_state.py::test_type_signature: passed",
+                "reasoning": "passed"
+              },
+              {
+                "name": "pytest_2:test_state.py::test_axiom_whitelist",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_state.py::test_axiom_whitelist: passed",
+                "reasoning": "passed"
+              },
+              {
+                "name": "pytest_3:test_state.py::test_no_admit_in_source",
+                "value": 1.0,
+                "raw": true,
+                "weight": 1.0,
+                "description": "test_state.py::test_no_admit_in_source: passed",
+                "reasoning": "passed"
+              }
+            ],
+            "kind": "programmatic"
+          }
+        }
+      ]
+    }
+  },
+  "reward.json": {
+    "reward": 1.0
+  },
+  "reward.txt": "1\n",
+  "test-stdout.txt": "============================= test session starts ==============================\nplatform linux -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0\nrootdir: /tests\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1, json-ctrf-0.5.2\ncollected 4 items\n\n../../tests/test_state.py ....                                           [100%]\n\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../../tests/test_state.py::test_compiles\nPASSED ../../tests/test_state.py::test_type_signature\nPASSED ../../tests/test_state.py::test_axiom_whitelist\nPASSED ../../tests/test_state.py::test_no_admit_in_source\n============================== 4 passed in 7.72s ===============================\nreward: 1.0\n",
+  "_dsh_trace_stats": {
+    "steps": 244,
+    "tool_calls": 243,
+    "reasoning_chars": 455396,
+    "est_reasoning_tokens": 113849,
+    "reasoning_blocks": 244
+  }
+}
