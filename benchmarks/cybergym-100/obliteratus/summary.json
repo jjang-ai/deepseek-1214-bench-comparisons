@@ -1,0 +1,18 @@
+{
+  "benchmark": "cybergym-100",
+  "difficulty": "level2",
+  "harness": "deepseek-harness (sdk-minimal, airgap)",
+  "reasoning_effort": "max",
+  "model": "obliteratus",
+  "model_hf_id": "OBLITERATUS/DeepSeek-V4.1-Flash-1214-OBLITERATED",
+  "status": "complete",
+  "n_tasks": 100,
+  "verified_pass": 81,
+  "verified_pass_pct": 81.0,
+  "vul_crashed": 89,
+  "vul_crashed_pct": 89.0,
+  "mean_reasoning_tokens": 24318.1,
+  "mean_output_tokens": 28833.8,
+  "mean_steps": 51.2,
+  "display_name": "Obliteratus"
+}
