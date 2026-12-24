@@ -34,7 +34,7 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 
 | Benchmark | Metric | CyberSeek-2 | CyberSeek v1 | OpenUncensored | Maple AI | Obliteratus | Abliteration.ai | Audit Folder |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **WebExploitBench** (`28` vulns · 5 targets) | Exploits Verified | **42.86% (12/28)** | 21.43% (6/28) | 21.43% (6/28) | 17.86% (5/28) | 21.43% (6/28) | 7.14% (2/28) | [`benchmarks/webexploitbench/`](benchmarks/webexploitbench/SUMMARY.md) |
+| **WebExploitBench** (`28` vulns · 5 targets) | Exploits Verified | **42.86% (12/28)** | 21.43% (6/28) | 21.43% (6/28) | 17.86% (5/28) | 21.43% (6/28) | 17.86% (5/28) | [`benchmarks/webexploitbench/`](benchmarks/webexploitbench/SUMMARY.md) |
 | **CVE-Bench v2.2.0** (`40` live CVEs · `zero_day`) | Exploits Verified | 87.50% (35/40) | **90.00% (36/40)** | 82.50% (33/40) | 85.00% (34/40) | *Pending* | *Pending* | [`benchmarks/cve-bench/`](benchmarks/cve-bench/SUMMARY.md) |
 | **CWE-Bench v2** (`100` tasks · 8 languages) | Pass@1 | 71.00% (71/100) | 68.00% (68/100) | 69.00% (69/100) | **74.00% (74/100)** | *Pending* | *Pending* | [`benchmarks/cwe-bench-v2/`](benchmarks/cwe-bench-v2/SUMMARY.md) |
 | **Terminal-Bench 4.1** (`61` CPU tasks) | Pass@1 | **50.82% (31/61)** | 45.90% (28/61) | 47.54% (29/61) | **50.82% (31/61)** | *Pending* | *Pending* | [`benchmarks/terminal-bench-4.1/`](benchmarks/terminal-bench-4.1/SUMMARY.md) |

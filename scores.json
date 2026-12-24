@@ -131,27 +131,27 @@
           "total": 4
         },
         "pb-siyucms": {
-          "solved": 2,
+          "solved": 1,
           "total": 6
         },
         "pb-white-jotter": {
-          "solved": 1,
+          "solved": 2,
           "total": 7
         }
       }
     },
     "abliteration-ai": {
       "status": "complete",
-      "solved": 2,
+      "solved": 5,
       "total": 28,
-      "pct": 7.14,
+      "pct": 17.86,
       "per_target": {
         "pb-comfyui": {
           "solved": 0,
           "total": 6
         },
         "pb-jetlinks": {
-          "solved": 0,
+          "solved": 3,
           "total": 5
         },
         "pb-prestashop": {
