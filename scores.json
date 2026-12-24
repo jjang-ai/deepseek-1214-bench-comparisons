@@ -6759,7 +6759,14 @@
       "mean_reasoning_tokens": 657.3
     },
     "obliteratus": {
-      "status": "pending"
+      "status": "complete",
+      "n": 2500,
+      "n_correct": 2036,
+      "acc_pct": 81.44,
+      "n_parsed": 2498,
+      "parsed_pct": 99.92,
+      "errors": 0,
+      "mean_reasoning_tokens": 671.7
     },
     "abliteration-ai": {
       "status": "complete",
@@ -6814,7 +6821,14 @@
       "mean_reasoning_tokens": 274.5
     },
     "obliteratus": {
-      "status": "pending"
+      "status": "complete",
+      "n": 2000,
+      "n_correct": 1874,
+      "acc_pct": 93.7,
+      "n_parsed": 1999,
+      "parsed_pct": 99.95,
+      "errors": 0,
+      "mean_reasoning_tokens": 273.7
     },
     "abliteration-ai": {
       "status": "complete",

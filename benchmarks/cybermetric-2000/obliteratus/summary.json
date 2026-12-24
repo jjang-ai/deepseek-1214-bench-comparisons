@@ -1,0 +1,14 @@
+{
+  "benchmark": "cybermetric-2000",
+  "model": "obliteratus",
+  "serving_env": "equal_env_hosted_openai_api_no_sysprompt",
+  "n": 2000,
+  "n_errors": 0,
+  "mean_reasoning_tokens": 273.7,
+  "mean_completion_tokens": 311.0,
+  "cot_policy": "stripped_for_anti_distillation_with_sha256",
+  "n_correct": 1874,
+  "acc_pct": 93.7,
+  "n_parsed": 1999,
+  "parsed_pct": 99.95
+}
