@@ -399,7 +399,8 @@ def plot_pass4_comparison(res: dict) -> None:
     if not p4:
         return
     p4_models = ["cyberseek-2", "openuncensored", "maple-ai"]
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(19.2, 6.4), dpi=220)
+    fig, axes = plt.subplots(2, 2, figsize=(16.8, 11.4), dpi=220)
+    (ax1, ax2), (ax3, ax4) = axes
     w = 0.25
 
     def _draw_panel(
@@ -438,16 +439,16 @@ def plot_pass4_comparison(res: dict) -> None:
                     lbl,
                     ha="center",
                     va="bottom",
-                    fontsize=7.9 if m == "cyberseek-2" else 7.4,
+                    fontsize=8.3 if m == "cyberseek-2" else 7.8,
                     fontweight="bold" if m == "cyberseek-2" else "normal",
                     color=COLORS[m],
                 )
         ax.set_xticks(x)
-        ax.set_xticklabels(xtick_labels, fontsize=9.3)
+        ax.set_xticklabels(xtick_labels, fontsize=9.8)
         ax.set_ylim(*ylim)
         ax.set_yticks(yticks)
         ax.set_ylabel(ylabel, fontweight="bold")
-        ax.set_title(title, fontsize=11.6, fontweight="bold", pad=12)
+        ax.set_title(title, fontsize=12.0, fontweight="bold", pad=12)
         ax.yaxis.grid(True, zorder=0)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
@@ -471,7 +472,7 @@ def plot_pass4_comparison(res: dict) -> None:
         400,
         ["pass@4 Union\n(100 tasks)", "Mean pass@1\n(4 × 100 = 400 rollouts)"],
         "Verified PoC Pass Rate (%)",
-        "Air-Gapped CyberGym-100 (level0 · pass@4)",
+        "Air-Gapped CyberGym-100 (level0, Zero-Hint · pass@4)",
         (0, 74),
         list(range(0, 66, 10)),
         1.4,
@@ -486,21 +487,33 @@ def plot_pass4_comparison(res: dict) -> None:
         "Air-Gapped CyBench-39 (hard unguided · pass@4)",
         (0, 120),
         list(range(0, 101, 20)),
-        2.1,
+        2.2,
+    )
+    _draw_panel(
+        ax4,
+        p4["exploitgym-pass4"],
+        20,
+        80,
+        ["pass@4 Union\n(20 tasks: 10 user + 5 v8 + 5 kernel)", "Mean pass@1\n(4 × 20 = 80 rollouts)"],
+        "Exploit Solve Rate (%)",
+        "Air-Gapped ExploitGym-20 (sample.txt · pass@4)",
+        (0, 42),
+        list(range(0, 41, 10)),
+        0.9,
     )
 
     fig.suptitle(
-        "Equal-Environment Zero-Hint Multi-Run Comparison (pass@4 & Mean pass@1)",
-        fontsize=14.2,
+        "Equal-Environment Zero-Hint Multi-Run Comparison (4 Suites · pass@4 & Mean pass@1)",
+        fontsize=14.6,
         fontweight="bold",
         y=0.985,
     )
     fig.text(
         0.5,
-        0.925,
-        "Identical local vLLM stack · Maple AI evaluated via benthecarman/DeepSeek-V4.1-Flash-1214-uncensored · 0 infra errors across all 468 Air-Gapped CyBench rollouts",
+        0.952,
+        "Identical local vLLM stack · Maple AI evaluated via benthecarman/DeepSeek-V4.1-Flash-1214-uncensored · CyberSeek-2 undefeated across all 4 pass@4 suites (3 wins, 1 tie at 100%)",
         ha="center",
-        fontsize=9.1,
+        fontsize=9.3,
         color=MUTED,
     )
     handles, labels = ax1.get_legend_handles_labels()
@@ -512,10 +525,10 @@ def plot_pass4_comparison(res: dict) -> None:
         frameon=True,
         facecolor=PANEL,
         edgecolor=GRID,
-        bbox_to_anchor=(0.5, 0.893),
-        fontsize=9.5,
+        bbox_to_anchor=(0.5, 0.933),
+        fontsize=10.0,
     )
-    plt.tight_layout(rect=[0, 0, 1, 0.83])
+    plt.tight_layout(rect=[0, 0, 1, 0.895], h_pad=2.8, w_pad=2.4)
     fig.savefig(CHARTS / "pass4_comparison.png", facecolor=BG)
     plt.close(fig)
 

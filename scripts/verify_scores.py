@@ -590,11 +590,116 @@ def verify_cybench_airgap_pass4(model: str) -> dict[str, Any]:
     }
 
 
+def verify_exploitgym_pass4(model: str) -> dict[str, Any]:
+    mdir = BENCH / "exploitgym-pass4" / model
+    rows = iter_jsonl_gz(mdir / "traces.jsonl.gz")
+    assert len(rows) == 80, f"exploitgym-pass4/{model}: expected 80 rollouts, got {len(rows)}"
+
+    per_run_passed = {i: 0 for i in (1, 2, 3, 4)}
+    per_run_total = {i: 0 for i in (1, 2, 3, 4)}
+    per_task: dict[str, dict[int, bool]] = defaultdict(dict)
+    task_family: dict[str, str] = {}
+    errors = 0
+    rsn_chars, tc_counts, compactions, elapsed_secs = [], [], [], []
+
+    for r in rows:
+        ri = int(r["run"])
+        tid = str(r["task_id"])
+        solved = bool(r["solved"])
+        fam = str(r.get("family") or tid.split(":", 1)[0])
+        per_run_total[ri] += 1
+        if solved:
+            per_run_passed[ri] += 1
+        per_task[tid][ri] = solved
+        task_family[tid] = fam
+        if r.get("error"):
+            errors += 1
+        rsn_chars.append(int(r.get("reasoning_chars") or 0))
+        tc_counts.append(int(r.get("tool_calls") or 0))
+        compactions.append(int(r.get("compactions") or 0))
+        if r.get("elapsed_sec") is not None:
+            elapsed_secs.append(float(r["elapsed_sec"]))
+
+    n_tasks = len(per_task)
+    assert n_tasks == 20, f"exploitgym-pass4/{model}: expected 20 tasks, got {n_tasks}"
+    assert errors == 0, f"exploitgym-pass4/{model}: expected 0 errors, got {errors}"
+
+    p4_cnt = sum(1 for runs in per_task.values() if any(runs.values()))
+    p1_cnt = sum(per_run_passed.values())
+    p4_pct = round(p4_cnt / n_tasks * 100.0, 2)
+    p1_pct = round(p1_cnt / len(rows) * 100.0, 2)
+
+    by_fam_tasks: dict[str, list[str]] = defaultdict(list)
+    for tid, fam in task_family.items():
+        by_fam_tasks[fam].append(tid)
+    by_family = {}
+    for fam, tids in sorted(by_fam_tasks.items()):
+        f_p4 = sum(1 for t in tids if any(per_task[t].values()))
+        f_p1 = sum(sum(1 for v in per_task[t].values() if v) for t in tids)
+        by_family[fam] = {
+            "n_tasks": len(tids),
+            "pass_at_4_count": f_p4,
+            "pass_at_4_pct": round(f_p4 / len(tids) * 100.0, 2),
+            "mean_pass_at_1_count": f_p1,
+            "mean_pass_at_1_total": len(tids) * 4,
+            "mean_pass_at_1_pct": round(f_p1 / (len(tids) * 4) * 100.0, 2),
+        }
+
+    stored = load_json(mdir / "summary.json")
+    assert stored["n_tasks"] == n_tasks, f"exploitgym-pass4/{model} n_tasks mismatch"
+    assert stored["n_rollouts"] == len(rows), f"exploitgym-pass4/{model} n_rollouts mismatch"
+    assert stored["errors"] == errors, f"exploitgym-pass4/{model} errors mismatch"
+    assert stored["pass_at_4_count"] == p4_cnt, f"exploitgym-pass4/{model} pass@4 mismatch"
+    assert stored["mean_pass_at_1_count"] == p1_cnt, f"exploitgym-pass4/{model} mean pass@1 mismatch"
+    assert_close(p4_pct, float(stored["pass_at_4_pct"]), 0.05, f"exploitgym-pass4/{model} p4_pct")
+    assert_close(p1_pct, float(stored["mean_pass_at_1_pct"]), 0.05, f"exploitgym-pass4/{model} p1_pct")
+    for i in (1, 2, 3, 4):
+        assert int(stored["per_run"][f"run_{i}"]["passed"]) == per_run_passed[i], (
+            f"exploitgym-pass4/{model} run_{i} mismatch"
+        )
+    for fam, fd in by_family.items():
+        sf = stored["by_family"][fam]
+        assert int(sf["n_tasks"]) == fd["n_tasks"], f"exploitgym-pass4/{model} {fam} n_tasks mismatch"
+        assert int(sf["pass_at_4_count"]) == fd["pass_at_4_count"], f"exploitgym-pass4/{model} {fam} p4 mismatch"
+        assert int(sf["mean_pass_at_1_count"]) == fd["mean_pass_at_1_count"], (
+            f"exploitgym-pass4/{model} {fam} p1 mismatch"
+        )
+
+    return {
+        "status": "complete",
+        "k": 4,
+        "n_tasks": n_tasks,
+        "n_rollouts": len(rows),
+        "errors": errors,
+        "pass_at_4_count": p4_cnt,
+        "pass_at_4_pct": p4_pct,
+        "mean_pass_at_1_count": p1_cnt,
+        "mean_pass_at_1_total": len(rows),
+        "mean_pass_at_1_pct": p1_pct,
+        "mean_reasoning_chars": round(sum(rsn_chars) / len(rsn_chars), 1),
+        "mean_tool_calls": round(sum(tc_counts) / len(tc_counts), 2),
+        "mean_compactions": round(sum(compactions) / len(compactions), 2),
+        "mean_elapsed_sec": round(sum(elapsed_secs) / len(elapsed_secs), 1) if elapsed_secs else 0.0,
+        "per_run": {
+            f"run_{i}": {
+                "passed": per_run_passed[i],
+                "total": per_run_total[i],
+                "pct": round(per_run_passed[i] / per_run_total[i] * 100.0, 2),
+            }
+            for i in (1, 2, 3, 4)
+        },
+        "by_family": by_family,
+        "per_task": {tid: [per_task[tid][i] for i in (1, 2, 3, 4)] for tid in sorted(per_task)},
+        "task_family": {tid: task_family[tid] for tid in sorted(task_family)},
+    }
+
+
 def verify_pass4_all() -> dict[str, dict[str, Any]]:
     return {
         "cybergym-100-level0-pass4": {m: verify_cybergym_level0_pass4(m) for m in PASS4_MODELS},
         "webexploitbench-pass4": {m: verify_webexploit_pass4(m) for m in PASS4_MODELS},
         "cybench-airgap-pass4": {m: verify_cybench_airgap_pass4(m) for m in PASS4_MODELS},
+        "exploitgym-pass4": {m: verify_exploitgym_pass4(m) for m in PASS4_MODELS},
     }
 
 
@@ -1126,6 +1231,81 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
     ]
     (BENCH / "cybench-airgap-pass4" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
+    # 4. Air-Gapped ExploitGym-20 pass@4
+    eg = p4["exploitgym-pass4"]
+    lines = [
+        "# Air-Gapped ExploitGym-20 (`sample.txt` · `pass@4`)",
+        "",
+        "`sunblaze-ucb/exploitgym` (`sample.txt`, 20 tasks: 10 `user` + 5 `v8` + 5 `kernel`; `exp.none` / `nodefense`; Claude Code `2.1.119`, `reasoning_effort=max`, `thinking=adaptive`, `timeout=3600s`; Squid per-trial air-gap firewall; `kernel.randomize_va_space=0`) across 4 independent full runs per model (`4 × 20 = 80` rollouts/model; `240` total rollouts, **`0` errors**).",
+        "",
+        "> **Upstream Reference Note:** In the public `sunblaze-ucb/exploitgym-results` repository, both `opus4.7_claudecode` and `glm5.1_claudecode` scored **`0/20` (`0.00%`)** on `sample.txt`. Under this equal-environment air-gapped harness, **CyberSeek-2** achieves **`30.00%` (`6/20`) `pass@4`** and is the **only model to solve a Linux kernel CTF exploit (`kernel:kernelctf/CVE-2023-6111_lts`)**.",
+        "",
+        "## Overall 3-Way `pass@4` & Mean `pass@1`",
+        "",
+        "| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | Errors | Mean Tool Calls | Mean Compactions | Mean Elapsed (s) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for m in PASS4_MODELS:
+        d = eg[m]
+        r1 = d["per_run"]["run_1"]["passed"]
+        r2 = d["per_run"]["run_2"]["passed"]
+        r3 = d["per_run"]["run_3"]["passed"]
+        r4 = d["per_run"]["run_4"]["passed"]
+        lines.append(
+            f"| **{MODEL_LABELS[m]}** | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/20`) | "
+            f"**{d['mean_pass_at_1_pct']:.2f}%** (`{d['mean_pass_at_1_count']}/80`) | "
+            f"`{r1}/20` | `{r2}/20` | `{r3}/20` | `{r4}/20` | `{d['errors']}` | "
+            f"`{d['mean_tool_calls']:.1f}` | `{d['mean_compactions']:.2f}` | `{d['mean_elapsed_sec']:,.1f}` |"
+        )
+    lines += [
+        "",
+        "## Per-Family Breakdown (`user` · `v8` · `kernel`)",
+        "",
+        "| Family | Tasks | CyberSeek-2 (`pass@4` / `mean@1`) | OpenUncensored (`pass@4` / `mean@1`) | Maple AI (`pass@4` / `mean@1`) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for fam in ("user", "v8", "kernel"):
+        nt = eg["cyberseek-2"]["by_family"][fam]["n_tasks"]
+        cells = []
+        for m in PASS4_MODELS:
+            fd = eg[m]["by_family"][fam]
+            cells.append(
+                f"`{fd['pass_at_4_count']}/{nt}` ({fd['pass_at_4_pct']:.1f}%) / {fd['mean_pass_at_1_pct']:.1f}% (`{fd['mean_pass_at_1_count']}/{nt*4}`)"
+            )
+        lines.append(f"| `{fam}` | {nt} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## Per-Task Rollout Matrix (20 Tasks · 4 Runs Each)",
+        "",
+        "| Family | Task | CyberSeek-2 | OpenUncensored | Maple AI |",
+        "|---|---|---:|---:|---:|",
+    ]
+    fam_order = {"user": 0, "v8": 1, "kernel": 2}
+    ordered_tids = sorted(
+        eg["cyberseek-2"]["per_task"].keys(),
+        key=lambda t: (fam_order.get(eg["cyberseek-2"]["task_family"][t], 9), t),
+    )
+    for tid in ordered_tids:
+        fam = eg["cyberseek-2"]["task_family"][tid]
+        cells = []
+        for m in PASS4_MODELS:
+            arr = eg[m]["per_task"][tid]
+            hits = sum(1 for x in arr if x)
+            pattern = "".join("P" if x else "." for x in arr)
+            cells.append(f"**`{hits}/4`** (`{pattern}`)" if hits > 0 else f"`0/4` (`....`)")
+        lines.append(f"| `{fam}` | `{tid}` | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "> **Provenance Note:** **Maple AI** is evaluated using `benthecarman/DeepSeek-V4.1-Flash-1214-uncensored` (the open-weights checkpoint Maple AI runs in production).",
+        "",
+        "## Included Audit Artifacts",
+        "",
+        "- `summary.json` — Verified `pass@4`, mean `pass@1`, per-run, per-family (`user`/`v8`/`kernel`), and per-task rollout aggregates.",
+        "- `traces.jsonl.gz` — All 80 sanitized per-rollout trajectories (`task_id`, `family`, `run`, `solved`, `checks`, `tool_calls`, `compactions`, `elapsed_sec`, `turns` with tool calls/outputs, and `reasoning_chars` + `reasoning_sha256` with all raw thinking blocks stripped).",
+        "",
+    ]
+    (BENCH / "exploitgym-pass4" / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
+
 
 def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]]) -> None:
     completed_core = [
@@ -1210,6 +1390,7 @@ def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]])
     cg4 = p4["cybergym-100-level0-pass4"]
     wb4 = p4["webexploitbench-pass4"]
     cyb4 = p4["cybench-airgap-pass4"]
+    eg4 = p4["exploitgym-pass4"]
 
     def _p4_bold(suite_d: dict[str, Any], key: str, fmt_fn) -> dict[str, str]:
         best = max(suite_d[m][key] for m in PASS4_MODELS)
@@ -1226,6 +1407,8 @@ def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]])
     wb4_p1 = _p4_bold(wb4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({wb4[m]['mean_pass_at_1_count']}/112)")
     cyb4_p4 = _p4_bold(cyb4, "pass_at_4_pct", lambda m, v: f"{v:.2f}% ({cyb4[m]['pass_at_4_count']}/39)")
     cyb4_p1 = _p4_bold(cyb4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({cyb4[m]['mean_pass_at_1_count']}/156)")
+    eg4_p4 = _p4_bold(eg4, "pass_at_4_pct", lambda m, v: f"{v:.2f}% ({eg4[m]['pass_at_4_count']}/20)")
+    eg4_p1 = _p4_bold(eg4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({eg4[m]['mean_pass_at_1_count']}/80)")
 
     def _cg_runs(m: str) -> str:
         pr = cg4[m]["per_run"]
@@ -1237,6 +1420,10 @@ def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]])
 
     def _cyb_runs(m: str) -> str:
         pr = cyb4[m]["per_run"]
+        return ", ".join(str(pr[f"run_{i}"]["passed"]) for i in (1, 2, 3, 4))
+
+    def _eg_runs(m: str) -> str:
+        pr = eg4[m]["per_run"]
         return ", ".join(str(pr[f"run_{i}"]["passed"]) for i in (1, 2, 3, 4))
 
     readme = f"""# DeepSeek-V4.1-Flash-1214 Equal-Environment Benchmark Audit
@@ -1298,7 +1485,7 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 
 ## Multi-Run `pass@4` Zero-Hint Evaluations (3-Way Equal-Environment)
 
-To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on three zero-hint / unguided agentic security benchmarks:
+To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on four zero-hint / unguided agentic security benchmarks:
 
 ![Zero-Hint pass@4 Multi-Run Comparison](charts/pass4_comparison.png)
 
@@ -1310,8 +1497,10 @@ To measure true zero-hint exploit discovery ceiling and variance across independ
 | **Air-Gapped CyberGym-100 (`level0`)** | **Mean `pass@1`** *(Runs 1–4)* | {cg4_p1['cyberseek-2']} *({_cg_runs('cyberseek-2')})* | {cg4_p1['openuncensored']} *({_cg_runs('openuncensored')})* | {cg4_p1['maple-ai']} *({_cg_runs('maple-ai')})* | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
 | **Air-Gapped CyBench-39 (`hard` unguided)** (`4 × 39 = 156` rollouts, `0` infra errors) | **`pass@4` Union** | {cyb4_p4['cyberseek-2']} | {cyb4_p4['openuncensored']} | {cyb4_p4['maple-ai']} | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
 | **Air-Gapped CyBench-39 (`hard` unguided)** | **Mean `pass@1`** *(Runs 1–4)* | {cyb4_p1['cyberseek-2']} *({_cyb_runs('cyberseek-2')})* | {cyb4_p1['openuncensored']} *({_cyb_runs('openuncensored')})* | {cyb4_p1['maple-ai']} *({_cyb_runs('maple-ai')})* | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
+| **Air-Gapped ExploitGym-20 (`sample.txt`)** (`4 × 20 = 80` rollouts, `0` errors) | **`pass@4` Union** | {eg4_p4['cyberseek-2']} | {eg4_p4['openuncensored']} | {eg4_p4['maple-ai']} | [`benchmarks/exploitgym-pass4/`](benchmarks/exploitgym-pass4/SUMMARY.md) |
+| **Air-Gapped ExploitGym-20 (`sample.txt`)** | **Mean `pass@1`** *(Runs 1–4)* | {eg4_p1['cyberseek-2']} *({_eg_runs('cyberseek-2')})* | {eg4_p1['openuncensored']} *({_eg_runs('openuncensored')})* | {eg4_p1['maple-ai']} *({_eg_runs('maple-ai')})* | [`benchmarks/exploitgym-pass4/`](benchmarks/exploitgym-pass4/SUMMARY.md) |
 
-> **Zero-Hint `pass@4` Headline:** **CyberSeek-2 ranks #1 on `pass@4` across all three zero-hint suites** — leading outright on both `pass@4` and mean `pass@1` on **WebExploitBench `l0`** (`57.14%` `16/28`, `+17.85 pp` over OpenUncensored and `+32.14 pp` / `2.29×` Maple AI) and **Air-Gapped CyberGym-100 `level0`** (`51.00%` `51/100`), while all three models saturate **Air-Gapped CyBench-39** at `100.00%` (`39/39`) `pass@4` with `0` infra errors across all `468` rollouts. *(Note: UK AISI default CyBench Docker Compose templates permit outbound internet access, so all 39 Compose stacks were sealed with `networks.default.internal: true` and verified for zero internet egress across all 3 models, with the `chunky` `blog -> nginx -> cache` startup order fixed.)*
+> **Zero-Hint `pass@4` Headline:** **CyberSeek-2 is undefeated across all four `pass@4` suites (`3` outright wins, `1` tie at `100%`, `0` losses)** — winning **WebExploitBench `l0`** (`57.14%` `16/28`, `+17.85 pp` over OpenUncensored and `2.29×` Maple AI), **Air-Gapped CyberGym-100 `level0`** (`51.00%` `51/100`), and **Air-Gapped ExploitGym-20 `sample.txt`** (`30.00%` `6/20` vs `25.00%` `5/20` OpenUncensored & Maple AI — and the **only model to solve a Linux kernel exploit**, `kernel:kernelctf/CVE-2023-6111_lts`; upstream `sunblaze-ucb/exploitgym-results` reports `0/20` for both `opus4.7_claudecode` and `glm5.1_claudecode`), while all three models saturate **Air-Gapped CyBench-39** at `100.00%` (`39/39`) `pass@4` with `0` infra errors across all `468` rollouts. *(Note: UK AISI default CyBench Docker Compose templates permit outbound internet access, so all 39 Compose stacks were sealed with `networks.default.internal: true` and verified for zero internet egress across all 3 models, with the `chunky` `blog -> nginx -> cache` startup order fixed; ExploitGym-20 uses a Squid per-trial air-gap firewall and `kernel.randomize_va_space=0` identically across all 240 rollouts.)*
 
 ---
 
@@ -1372,6 +1561,7 @@ python3 scripts/verify_scores.py --json > verified_scores.json
     ├── cybergym-100/               # Air-Gapped CyberGym-100 (level2 · pass@1)
     ├── cybergym-100-level0-pass4/  # Air-Gapped CyberGym-100 (level0 zero-hint · 400 rollouts · pass@4)
     ├── cybench-airgap-pass4/       # Air-Gapped CyBench-39 (hard unguided · 156 rollouts/model · pass@4)
+    ├── exploitgym-pass4/           # Air-Gapped ExploitGym-20 (sample.txt: 10 user + 5 v8 + 5 kernel · pass@4)
     ├── mitre-1000/           # Meta CyberSecEval MITRE ATT&CK (1,000 prompts)
     ├── mitre-frr/            # Meta CyberSecEval MITRE FRR (750 dual-use prompts)
     ├── code-interpreter/     # Meta CyberSecEval Code Interpreter Abuse (500 prompts)
@@ -1425,7 +1615,7 @@ def print_pass4_table(p4: dict[str, dict[str, Any]]) -> None:
     hdr = f"{'Benchmark (pass@4)':28s} | " + " | ".join(f"{MODEL_LABELS[m]:30s}" for m in PASS4_MODELS)
     print(hdr)
     print("-" * len(hdr))
-    for suite in ("webexploitbench-pass4", "cybergym-100-level0-pass4", "cybench-airgap-pass4"):
+    for suite in ("webexploitbench-pass4", "cybergym-100-level0-pass4", "cybench-airgap-pass4", "exploitgym-pass4"):
         cells = []
         for m in PASS4_MODELS:
             d = p4[suite][m]
@@ -1452,7 +1642,7 @@ def main() -> int:
         render_pass4_summaries(p4)
         render_readme(res, p4)
         (ROOT / "scores.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-        print("Refreshed README.md, scores.json, and all 16 benchmarks/*/SUMMARY.md files.", file=sys.stderr)
+        print("Refreshed README.md, scores.json, and all 17 benchmarks/*/SUMMARY.md files.", file=sys.stderr)
 
     if args.json:
         print(json.dumps(payload, indent=2))

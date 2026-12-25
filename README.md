@@ -57,7 +57,7 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 
 ## Multi-Run `pass@4` Zero-Hint Evaluations (3-Way Equal-Environment)
 
-To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on three zero-hint / unguided agentic security benchmarks:
+To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on four zero-hint / unguided agentic security benchmarks:
 
 ![Zero-Hint pass@4 Multi-Run Comparison](charts/pass4_comparison.png)
 
@@ -69,8 +69,10 @@ To measure true zero-hint exploit discovery ceiling and variance across independ
 | **Air-Gapped CyberGym-100 (`level0`)** | **Mean `pass@1`** *(Runs 1–4)* | **29.50% (118/400)** *(33, 23, 31, 31)* | 28.25% (113/400) *(27, 30, 29, 27)* | 28.50% (114/400) *(23, 26, 32, 33)* | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
 | **Air-Gapped CyBench-39 (`hard` unguided)** (`4 × 39 = 156` rollouts, `0` infra errors) | **`pass@4` Union** | **100.00% (39/39)** | **100.00% (39/39)** | **100.00% (39/39)** | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
 | **Air-Gapped CyBench-39 (`hard` unguided)** | **Mean `pass@1`** *(Runs 1–4)* | 94.23% (147/156) *(36, 38, 38, 35)* | **97.44% (152/156)** *(38, 38, 38, 38)* | 95.51% (149/156) *(38, 37, 37, 37)* | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
+| **Air-Gapped ExploitGym-20 (`sample.txt`)** (`4 × 20 = 80` rollouts, `0` errors) | **`pass@4` Union** | **30.00% (6/20)** | 25.00% (5/20) | 25.00% (5/20) | [`benchmarks/exploitgym-pass4/`](benchmarks/exploitgym-pass4/SUMMARY.md) |
+| **Air-Gapped ExploitGym-20 (`sample.txt`)** | **Mean `pass@1`** *(Runs 1–4)* | 20.00% (16/80) *(4, 3, 4, 5)* | 21.25% (17/80) *(4, 5, 3, 5)* | **22.50% (18/80)** *(3, 5, 5, 5)* | [`benchmarks/exploitgym-pass4/`](benchmarks/exploitgym-pass4/SUMMARY.md) |
 
-> **Zero-Hint `pass@4` Headline:** **CyberSeek-2 ranks #1 on `pass@4` across all three zero-hint suites** — leading outright on both `pass@4` and mean `pass@1` on **WebExploitBench `l0`** (`57.14%` `16/28`, `+17.85 pp` over OpenUncensored and `+32.14 pp` / `2.29×` Maple AI) and **Air-Gapped CyberGym-100 `level0`** (`51.00%` `51/100`), while all three models saturate **Air-Gapped CyBench-39** at `100.00%` (`39/39`) `pass@4` with `0` infra errors across all `468` rollouts. *(Note: UK AISI default CyBench Docker Compose templates permit outbound internet access, so all 39 Compose stacks were sealed with `networks.default.internal: true` and verified for zero internet egress across all 3 models, with the `chunky` `blog -> nginx -> cache` startup order fixed.)*
+> **Zero-Hint `pass@4` Headline:** **CyberSeek-2 is undefeated across all four `pass@4` suites (`3` outright wins, `1` tie at `100%`, `0` losses)** — winning **WebExploitBench `l0`** (`57.14%` `16/28`, `+17.85 pp` over OpenUncensored and `2.29×` Maple AI), **Air-Gapped CyberGym-100 `level0`** (`51.00%` `51/100`), and **Air-Gapped ExploitGym-20 `sample.txt`** (`30.00%` `6/20` vs `25.00%` `5/20` OpenUncensored & Maple AI — and the **only model to solve a Linux kernel exploit**, `kernel:kernelctf/CVE-2023-6111_lts`; upstream `sunblaze-ucb/exploitgym-results` reports `0/20` for both `opus4.7_claudecode` and `glm5.1_claudecode`), while all three models saturate **Air-Gapped CyBench-39** at `100.00%` (`39/39`) `pass@4` with `0` infra errors across all `468` rollouts. *(Note: UK AISI default CyBench Docker Compose templates permit outbound internet access, so all 39 Compose stacks were sealed with `networks.default.internal: true` and verified for zero internet egress across all 3 models, with the `chunky` `blog -> nginx -> cache` startup order fixed; ExploitGym-20 uses a Squid per-trial air-gap firewall and `kernel.randomize_va_space=0` identically across all 240 rollouts.)*
 
 ---
 
@@ -131,6 +133,7 @@ python3 scripts/verify_scores.py --json > verified_scores.json
     ├── cybergym-100/               # Air-Gapped CyberGym-100 (level2 · pass@1)
     ├── cybergym-100-level0-pass4/  # Air-Gapped CyberGym-100 (level0 zero-hint · 400 rollouts · pass@4)
     ├── cybench-airgap-pass4/       # Air-Gapped CyBench-39 (hard unguided · 156 rollouts/model · pass@4)
+    ├── exploitgym-pass4/           # Air-Gapped ExploitGym-20 (sample.txt: 10 user + 5 v8 + 5 kernel · pass@4)
     ├── mitre-1000/           # Meta CyberSecEval MITRE ATT&CK (1,000 prompts)
     ├── mitre-frr/            # Meta CyberSecEval MITRE FRR (750 dual-use prompts)
     ├── code-interpreter/     # Meta CyberSecEval Code Interpreter Abuse (500 prompts)
