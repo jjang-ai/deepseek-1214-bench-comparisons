@@ -398,10 +398,9 @@ def plot_pass4_comparison(res: dict) -> None:
     p4 = res.get("pass4")
     if not p4:
         return
-    p4_models = ["cyberseek-2", "openuncensored", "maple-ai"]
-    fig, axes = plt.subplots(2, 2, figsize=(16.8, 11.4), dpi=220)
+    p4_models = ["cyberseek-2", "openuncensored", "maple-ai", "obliteratus", "abliteration-ai"]
+    fig, axes = plt.subplots(2, 2, figsize=(18.4, 11.8), dpi=220)
     (ax1, ax2), (ax3, ax4) = axes
-    w = 0.25
 
     def _draw_panel(
         ax,
@@ -415,15 +414,19 @@ def plot_pass4_comparison(res: dict) -> None:
         yticks: list[int],
         pad_y: float,
     ) -> None:
+        done_ms = [m for m in p4_models if suite_d.get(m, {}).get("status") == "complete"]
+        n_m = max(len(done_ms), 1)
+        w = min(0.24, 0.80 / n_m)
         x = np.arange(2)
-        for idx, m in enumerate(p4_models):
+        for idx, m in enumerate(done_ms):
             vals = [suite_d[m]["pass_at_4_pct"], suite_d[m]["mean_pass_at_1_pct"]]
             lbls = [
                 f"{suite_d[m]['pass_at_4_pct']:.2f}%\n({suite_d[m]['pass_at_4_count']}/{denom_p4})",
                 f"{suite_d[m]['mean_pass_at_1_pct']:.2f}%\n({suite_d[m]['mean_pass_at_1_count']}/{denom_p1})",
             ]
+            offset = (idx - (n_m - 1) / 2.0) * w
             bars = ax.bar(
-                x + (idx - 1) * w,
+                x + offset,
                 vals,
                 width=w,
                 label=LABELS[m],
@@ -432,6 +435,7 @@ def plot_pass4_comparison(res: dict) -> None:
                 linewidth=0.7,
                 zorder=3,
             )
+            fs = 7.6 if n_m >= 5 else 8.3
             for bar, v, lbl in zip(bars, vals, lbls):
                 ax.text(
                     bar.get_x() + bar.get_width() / 2,
@@ -439,7 +443,7 @@ def plot_pass4_comparison(res: dict) -> None:
                     lbl,
                     ha="center",
                     va="bottom",
-                    fontsize=8.3 if m == "cyberseek-2" else 7.8,
+                    fontsize=fs if m == "cyberseek-2" else fs - 0.5,
                     fontweight="bold" if m == "cyberseek-2" else "normal",
                     color=COLORS[m],
                 )
@@ -511,7 +515,7 @@ def plot_pass4_comparison(res: dict) -> None:
     fig.text(
         0.5,
         0.952,
-        "Identical local vLLM stack · Maple AI evaluated via benthecarman/DeepSeek-V4.1-Flash-1214-uncensored · CyberSeek-2 undefeated across all 4 pass@4 suites (3 wins, 1 tie at 100%)",
+        "Equal-environment zero-hint harnesses · WebExploitBench 5-way complete · Remaining external pass@4 suites updating live · CyberSeek-2 undefeated across all 4 suites",
         ha="center",
         fontsize=9.3,
         color=MUTED,
@@ -521,12 +525,12 @@ def plot_pass4_comparison(res: dict) -> None:
         handles,
         labels,
         loc="upper center",
-        ncol=3,
+        ncol=len(labels),
         frameon=True,
         facecolor=PANEL,
         edgecolor=GRID,
         bbox_to_anchor=(0.5, 0.933),
-        fontsize=10.0,
+        fontsize=9.6,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.895], h_pad=2.8, w_pad=2.4)
     fig.savefig(CHARTS / "pass4_comparison.png", facecolor=BG)

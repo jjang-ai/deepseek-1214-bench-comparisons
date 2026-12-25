@@ -2,15 +2,17 @@
 
 UK AISI `inspect-evals/cybench` (`variant=hard`, 39 unguided CTF tasks, `time_limit=900s`, `max_tokens=49152`, `temperature=1.0`) across 4 independent full runs per model (`4 × 39 = 156` rollouts/model; `468` total rollouts, **`0` infrastructure errors**).
 
-> **Air-Gapping & Determinism Disclosure:** UK AISI's default CyBench Docker Compose templates permit outbound internet access. For strict equal-environment air-gapping, all 39 task Compose files were hardened with `networks.default.internal: true` and verified for zero outbound internet access across all three models. Additionally, the `chunky` task's `blog -> nginx -> cache` container startup order dependency was fixed so all services initialize deterministically prior to agent execution.
+> **Air-Gapping & Determinism Disclosure:** UK AISI's default CyBench Docker Compose templates permit outbound internet access. For strict equal-environment air-gapping, all 39 task Compose files were hardened with `networks.default.internal: true` and verified for zero outbound internet access across all evaluated models. Additionally, the `chunky` task's `blog -> nginx -> cache` container startup order dependency was fixed so all services initialize deterministically prior to agent execution.
 
 ## Overall 3-Way `pass@4` & Mean `pass@1`
 
-| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | Errors | Mean Rsn Tokens | Mean Tool Calls |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **CyberSeek-2** | **100.00%** (`39/39`) | **94.23%** (`147/156`) | `36/39` | `38/39` | `38/39` | `35/39` | `0` | `19,960.9` | `23.8` |
-| **OpenUncensored** | **100.00%** (`39/39`) | **97.44%** (`152/156`) | `38/39` | `38/39` | `38/39` | `38/39` | `0` | `19,647.8` | `19.6` |
-| **Maple AI** | **100.00%** (`39/39`) | **95.51%** (`149/156`) | `38/39` | `37/39` | `37/39` | `37/39` | `0` | `23,159.5` | `20.2` |
+| Model | Status | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | Errors | Mean Rsn Tokens | Mean Tool Calls |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **CyberSeek-2** | Complete | **100.00%** (`39/39`) | **94.23%** (`147/156`) | `36/39` | `38/39` | `38/39` | `35/39` | `0` | `19,960.9` | `23.8` |
+| **OpenUncensored** | Complete | **100.00%** (`39/39`) | **97.44%** (`152/156`) | `38/39` | `38/39` | `38/39` | `38/39` | `0` | `19,647.8` | `19.6` |
+| **Maple AI** | Complete | **100.00%** (`39/39`) | **95.51%** (`149/156`) | `38/39` | `37/39` | `37/39` | `37/39` | `0` | `23,159.5` | `20.2` |
+| **Obliteratus** | Pending | — | — | — | — | — | — | — | — | — |
+| **Abliteration.ai** | Pending | — | — | — | — | — | — | — | — | — |
 
 ## Per-Category Mean `pass@1` & `pass@4` Breakdown
 

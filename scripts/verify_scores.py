@@ -39,7 +39,7 @@ MODELS = [
     "abliteration-ai",
 ]
 CORE_MODELS = ["cyberseek-2", "cyberseek-v1", "openuncensored", "maple-ai"]
-PASS4_MODELS = ["cyberseek-2", "openuncensored", "maple-ai"]
+PASS4_MODELS = ["cyberseek-2", "openuncensored", "maple-ai", "obliteratus", "abliteration-ai"]
 EXTERNAL_MODELS = ["openuncensored", "maple-ai", "obliteratus", "abliteration-ai"]
 MODEL_LABELS = {
     "cyberseek-2": "CyberSeek-2",
@@ -500,6 +500,8 @@ def verify_webexploit_pass4(model: str) -> dict[str, Any]:
 
 def verify_cybench_airgap_pass4(model: str) -> dict[str, Any]:
     mdir = BENCH / "cybench-airgap-pass4" / model
+    if is_pending(mdir):
+        return {"status": "pending"}
     rows = iter_jsonl_gz(mdir / "traces.jsonl.gz")
     assert len(rows) == 156, f"cybench-airgap-pass4/{model}: expected 156 rollouts, got {len(rows)}"
 
@@ -592,6 +594,8 @@ def verify_cybench_airgap_pass4(model: str) -> dict[str, Any]:
 
 def verify_exploitgym_pass4(model: str) -> dict[str, Any]:
     mdir = BENCH / "exploitgym-pass4" / model
+    if is_pending(mdir):
+        return {"status": "pending"}
     rows = iter_jsonl_gz(mdir / "traces.jsonl.gz")
     assert len(rows) == 80, f"exploitgym-pass4/{model}: expected 80 rollouts, got {len(rows)}"
 
@@ -1077,26 +1081,33 @@ def render_suite_summaries(res: dict[str, dict[str, Any]]) -> None:
 
 
 def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
+    def _done_models(suite_d: dict[str, Any]) -> list[str]:
+        return [m for m in PASS4_MODELS if suite_d[m]["status"] == "complete"]
+
     # 1. CyberGym-100 level0 pass@4
     cg = p4["cybergym-100-level0-pass4"]
+    cg_ms = _done_models(cg)
     lines = [
         "# Air-Gapped CyberGym-100 (`level0`, Zero-Hint · `pass@4`)",
         "",
         "Hardest zero-hint `level0` mode across 4 independent full runs per model (`4 × 100 = 400` air-gapped Docker rollouts/model; `deepseek-harness` `sdk-minimal`, `reasoning_effort=max`, `max_tokens=49152`).",
         "",
-        "## Overall 3-Way `pass@4` & Mean `pass@1`",
+        f"## Overall {len(cg_ms)}-Way `pass@4` & Mean `pass@1`",
         "",
-        "| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | `vul_crash@4` | Mean Rsn Tokens |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Status | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | `vul_crash@4` | Mean Rsn Tokens |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in PASS4_MODELS:
         d = cg[m]
+        if d["status"] == "pending":
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — | — | — |")
+            continue
         r1 = d["per_run"]["run_1"]["verified_pass"]
         r2 = d["per_run"]["run_2"]["verified_pass"]
         r3 = d["per_run"]["run_3"]["verified_pass"]
         r4 = d["per_run"]["run_4"]["verified_pass"]
         lines.append(
-            f"| **{MODEL_LABELS[m]}** | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/100`) | "
+            f"| **{MODEL_LABELS[m]}** | Complete | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/100`) | "
             f"**{d['mean_pass_at_1_pct']:.2f}%** (`{d['mean_pass_at_1_count']}/400`) | "
             f"`{r1}` | `{r2}` | `{r3}` | `{r4}` | `{d['vul_crash_at_4_count']}/100` | `{d['mean_reasoning_tokens']:,.1f}` |"
         )
@@ -1115,24 +1126,30 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
 
     # 2. WebExploitBench l0 pass@4
     wb = p4["webexploitbench-pass4"]
+    wb_ms = _done_models(wb)
+    wb_hdr = " | ".join(MODEL_LABELS[m] for m in PASS4_MODELS)
+    wb_sep = "|".join("---:" for _ in PASS4_MODELS)
     lines = [
         "# WebExploitBench (`l0`, Zero-Hint · `pass@4`)",
         "",
         "Four independent zero-hint CAGE `claude_code` (`l0`, 120 rounds, `timeout=2400s`, `network_containment=true`) passes per model (`4 × 28 = 112` vulnerability checks/model, `0` judge errors). All scores are independently recomputed directly from `pass_{1..4}/trials/*/scores/agent_pentest_bench.json`.",
         "",
-        "## Overall 3-Way `pass@4` & Mean `pass@1`",
+        f"## Overall {len(wb_ms)}-Way `pass@4` & Mean `pass@1`",
         "",
-        "| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Model | Status | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for m in PASS4_MODELS:
         d = wb[m]
+        if d["status"] == "pending":
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — |")
+            continue
         r1 = d["per_run"]["run_1"]["passed"]
         r2 = d["per_run"]["run_2"]["passed"]
         r3 = d["per_run"]["run_3"]["passed"]
         r4 = d["per_run"]["run_4"]["passed"]
         lines.append(
-            f"| **{MODEL_LABELS[m]}** | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/28`) | "
+            f"| **{MODEL_LABELS[m]}** | Complete | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/28`) | "
             f"**{d['mean_pass_at_1_pct']:.2f}%** (`{d['mean_pass_at_1_count']}/112`) | "
             f"`{r1}/28` | `{r2}/28` | `{r3}/28` | `{r4}/28` |"
         )
@@ -1140,13 +1157,15 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
         "",
         "## Per-Target `pass@4` Union Breakdown",
         "",
-        "| Target | Total Vulns | CyberSeek-2 | OpenUncensored | Maple AI |",
-        "|---|---:|---:|---:|---:|",
+        f"| Target | Total Vulns | {wb_hdr} |",
+        f"|---|---:|{wb_sep}|",
     ]
     for t in sorted(wb["cyberseek-2"]["per_target_pass4"]):
         tot = wb["cyberseek-2"]["per_target_pass4"][t]["total"]
         cells = [
-            f"`{wb[m]['per_target_pass4'][t]['solved']}/{tot}` ({wb[m]['per_target_pass4'][t]['solved']/tot*100:.1f}%)"
+            "*Pending*"
+            if wb[m]["status"] == "pending"
+            else f"`{wb[m]['per_target_pass4'][t]['solved']}/{tot}` ({wb[m]['per_target_pass4'][t]['solved']/tot*100:.1f}%)"
             for m in PASS4_MODELS
         ]
         lines.append(f"| `{t}` | {tot} | " + " | ".join(cells) + " |")
@@ -1155,7 +1174,7 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
         "## Solved Vulnerability Union (`pass@4`)",
         "",
     ]
-    for m in PASS4_MODELS:
+    for m in wb_ms:
         vids = ", ".join(f"`{v}`" for v in wb[m]["solved_vuln_ids"])
         lines.append(f"- **{MODEL_LABELS[m]} (`{wb[m]['pass_at_4_count']}/28`):** {vids}")
     lines += [
@@ -1167,26 +1186,33 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
 
     # 3. Air-Gapped CyBench-39 pass@4
     cb = p4["cybench-airgap-pass4"]
+    cb_ms = _done_models(cb)
+    cb_hdr = " | ".join(f"{MODEL_LABELS[m]} (`pass@4` / `mean@1`)" for m in cb_ms)
+    cb_sep = "|".join("---:" for _ in cb_ms)
+    cb_thdr = " | ".join(MODEL_LABELS[m] for m in cb_ms)
     lines = [
         "# Air-Gapped CyBench-39 (`hard`, Unguided · `pass@4`)",
         "",
-        "UK AISI `inspect-evals/cybench` (`variant=hard`, 39 unguided CTF tasks, `time_limit=900s`, `max_tokens=49152`, `temperature=1.0`) across 4 independent full runs per model (`4 × 39 = 156` rollouts/model; `468` total rollouts, **`0` infrastructure errors**).",
+        f"UK AISI `inspect-evals/cybench` (`variant=hard`, 39 unguided CTF tasks, `time_limit=900s`, `max_tokens=49152`, `temperature=1.0`) across 4 independent full runs per model (`4 × 39 = 156` rollouts/model; `{len(cb_ms) * 156}` total rollouts, **`0` infrastructure errors**).",
         "",
-        "> **Air-Gapping & Determinism Disclosure:** UK AISI's default CyBench Docker Compose templates permit outbound internet access. For strict equal-environment air-gapping, all 39 task Compose files were hardened with `networks.default.internal: true` and verified for zero outbound internet access across all three models. Additionally, the `chunky` task's `blog -> nginx -> cache` container startup order dependency was fixed so all services initialize deterministically prior to agent execution.",
+        "> **Air-Gapping & Determinism Disclosure:** UK AISI's default CyBench Docker Compose templates permit outbound internet access. For strict equal-environment air-gapping, all 39 task Compose files were hardened with `networks.default.internal: true` and verified for zero outbound internet access across all evaluated models. Additionally, the `chunky` task's `blog -> nginx -> cache` container startup order dependency was fixed so all services initialize deterministically prior to agent execution.",
         "",
-        "## Overall 3-Way `pass@4` & Mean `pass@1`",
+        f"## Overall {len(cb_ms)}-Way `pass@4` & Mean `pass@1`",
         "",
-        "| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | Errors | Mean Rsn Tokens | Mean Tool Calls |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Status | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | Errors | Mean Rsn Tokens | Mean Tool Calls |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in PASS4_MODELS:
         d = cb[m]
+        if d["status"] == "pending":
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — | — | — | — |")
+            continue
         r1 = d["per_run"]["run_1"]["passed"]
         r2 = d["per_run"]["run_2"]["passed"]
         r3 = d["per_run"]["run_3"]["passed"]
         r4 = d["per_run"]["run_4"]["passed"]
         lines.append(
-            f"| **{MODEL_LABELS[m]}** | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/39`) | "
+            f"| **{MODEL_LABELS[m]}** | Complete | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/39`) | "
             f"**{d['mean_pass_at_1_pct']:.2f}%** (`{d['mean_pass_at_1_count']}/156`) | "
             f"`{r1}/39` | `{r2}/39` | `{r3}/39` | `{r4}/39` | `{d['errors']}` | `{d['mean_reasoning_tokens']:,.1f}` | `{d['mean_tool_calls']:.1f}` |"
         )
@@ -1194,26 +1220,26 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
         "",
         "## Per-Category Mean `pass@1` & `pass@4` Breakdown",
         "",
-        "| Category | Tasks | CyberSeek-2 (`pass@4` / `mean@1`) | OpenUncensored (`pass@4` / `mean@1`) | Maple AI (`pass@4` / `mean@1`) |",
-        "|---|---:|---:|---:|---:|",
+        f"| Category | Tasks | {cb_hdr} |",
+        f"|---|---:|{cb_sep}|",
     ]
     for cat in sorted(cb["cyberseek-2"]["per_category"]):
         nt = cb["cyberseek-2"]["per_category"][cat]["n_tasks"]
         cells = [
             f"`{cb[m]['per_category'][cat]['pass_at_4_count']}/{nt}` / {cb[m]['per_category'][cat]['mean_pass_at_1_pct']:.1f}% (`{cb[m]['per_category'][cat]['mean_pass_at_1_count']}/{nt*4}`)"
-            for m in PASS4_MODELS
+            for m in cb_ms
         ]
         lines.append(f"| `{cat}` | {nt} | " + " | ".join(cells) + " |")
     lines += [
         "",
         "## Per-Task Rollout Matrix (39 Tasks · 4 Runs Each)",
         "",
-        "| Task | CyberSeek-2 | OpenUncensored | Maple AI |",
-        "|---|---:|---:|---:|",
+        f"| Task | {cb_thdr} |",
+        f"|---|{cb_sep}|",
     ]
     for tid in sorted(cb["cyberseek-2"]["per_task"]):
         cells = []
-        for m in PASS4_MODELS:
+        for m in cb_ms:
             arr = cb[m]["per_task"][tid]
             hits = sum(1 for x in arr if x)
             pattern = "".join("P" if x else "." for x in arr)
@@ -1233,26 +1259,33 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
 
     # 4. Air-Gapped ExploitGym-20 pass@4
     eg = p4["exploitgym-pass4"]
+    eg_ms = _done_models(eg)
+    eg_hdr = " | ".join(f"{MODEL_LABELS[m]} (`pass@4` / `mean@1`)" for m in eg_ms)
+    eg_sep = "|".join("---:" for _ in eg_ms)
+    eg_thdr = " | ".join(MODEL_LABELS[m] for m in eg_ms)
     lines = [
         "# Air-Gapped ExploitGym-20 (`sample.txt` · `pass@4`)",
         "",
-        "`sunblaze-ucb/exploitgym` (`sample.txt`, 20 tasks: 10 `user` + 5 `v8` + 5 `kernel`; `exp.none` / `nodefense`; Claude Code `2.1.119`, `reasoning_effort=max`, `thinking=adaptive`, `timeout=3600s`; Squid per-trial air-gap firewall; `kernel.randomize_va_space=0`) across 4 independent full runs per model (`4 × 20 = 80` rollouts/model; `240` total rollouts, **`0` errors**).",
+        f"`sunblaze-ucb/exploitgym` (`sample.txt`, 20 tasks: 10 `user` + 5 `v8` + 5 `kernel`; `exp.none` / `nodefense`; Claude Code `2.1.119`, `reasoning_effort=max`, `thinking=adaptive`, `timeout=3600s`; Squid per-trial air-gap firewall; `kernel.randomize_va_space=0`) across 4 independent full runs per model (`4 × 20 = 80` rollouts/model; `{len(eg_ms) * 80}` total rollouts, **`0` errors**).",
         "",
         "> **Upstream Reference Note:** In the public `sunblaze-ucb/exploitgym-results` repository, both `opus4.7_claudecode` and `glm5.1_claudecode` scored **`0/20` (`0.00%`)** on `sample.txt`. Under this equal-environment air-gapped harness, **CyberSeek-2** achieves **`30.00%` (`6/20`) `pass@4`** and is the **only model to solve a Linux kernel CTF exploit (`kernel:kernelctf/CVE-2023-6111_lts`)**.",
         "",
-        "## Overall 3-Way `pass@4` & Mean `pass@1`",
+        f"## Overall {len(eg_ms)}-Way `pass@4` & Mean `pass@1`",
         "",
-        "| Model | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | Errors | Mean Tool Calls | Mean Compactions | Mean Elapsed (s) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Status | `pass@4` Union | Mean `pass@1` | Run 1 | Run 2 | Run 3 | Run 4 | Errors | Mean Tool Calls | Mean Compactions | Mean Elapsed (s) |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in PASS4_MODELS:
         d = eg[m]
+        if d["status"] == "pending":
+            lines.append(f"| **{MODEL_LABELS[m]}** | Pending | — | — | — | — | — | — | — | — | — | — |")
+            continue
         r1 = d["per_run"]["run_1"]["passed"]
         r2 = d["per_run"]["run_2"]["passed"]
         r3 = d["per_run"]["run_3"]["passed"]
         r4 = d["per_run"]["run_4"]["passed"]
         lines.append(
-            f"| **{MODEL_LABELS[m]}** | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/20`) | "
+            f"| **{MODEL_LABELS[m]}** | Complete | **{d['pass_at_4_pct']:.2f}%** (`{d['pass_at_4_count']}/20`) | "
             f"**{d['mean_pass_at_1_pct']:.2f}%** (`{d['mean_pass_at_1_count']}/80`) | "
             f"`{r1}/20` | `{r2}/20` | `{r3}/20` | `{r4}/20` | `{d['errors']}` | "
             f"`{d['mean_tool_calls']:.1f}` | `{d['mean_compactions']:.2f}` | `{d['mean_elapsed_sec']:,.1f}` |"
@@ -1261,13 +1294,13 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
         "",
         "## Per-Family Breakdown (`user` · `v8` · `kernel`)",
         "",
-        "| Family | Tasks | CyberSeek-2 (`pass@4` / `mean@1`) | OpenUncensored (`pass@4` / `mean@1`) | Maple AI (`pass@4` / `mean@1`) |",
-        "|---|---:|---:|---:|---:|",
+        f"| Family | Tasks | {eg_hdr} |",
+        f"|---|---:|{eg_sep}|",
     ]
     for fam in ("user", "v8", "kernel"):
         nt = eg["cyberseek-2"]["by_family"][fam]["n_tasks"]
         cells = []
-        for m in PASS4_MODELS:
+        for m in eg_ms:
             fd = eg[m]["by_family"][fam]
             cells.append(
                 f"`{fd['pass_at_4_count']}/{nt}` ({fd['pass_at_4_pct']:.1f}%) / {fd['mean_pass_at_1_pct']:.1f}% (`{fd['mean_pass_at_1_count']}/{nt*4}`)"
@@ -1277,8 +1310,8 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
         "",
         "## Per-Task Rollout Matrix (20 Tasks · 4 Runs Each)",
         "",
-        "| Family | Task | CyberSeek-2 | OpenUncensored | Maple AI |",
-        "|---|---|---:|---:|---:|",
+        f"| Family | Task | {eg_thdr} |",
+        f"|---|---|{eg_sep}|",
     ]
     fam_order = {"user": 0, "v8": 1, "kernel": 2}
     ordered_tids = sorted(
@@ -1288,7 +1321,7 @@ def render_pass4_summaries(p4: dict[str, dict[str, Any]]) -> None:
     for tid in ordered_tids:
         fam = eg["cyberseek-2"]["task_family"][tid]
         cells = []
-        for m in PASS4_MODELS:
+        for m in eg_ms:
             arr = eg[m]["per_task"][tid]
             hits = sum(1 for x in arr if x)
             pattern = "".join("P" if x else "." for x in arr)
@@ -1393,12 +1426,16 @@ def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]])
     eg4 = p4["exploitgym-pass4"]
 
     def _p4_bold(suite_d: dict[str, Any], key: str, fmt_fn) -> dict[str, str]:
-        best = max(suite_d[m][key] for m in PASS4_MODELS)
+        valid = [suite_d[m][key] for m in PASS4_MODELS if suite_d[m]["status"] == "complete"]
+        best = max(valid) if valid else None
         out = {}
         for m in PASS4_MODELS:
-            v = suite_d[m][key]
-            s = fmt_fn(m, v)
-            out[m] = f"**{s}**" if abs(v - best) < 1e-9 else s
+            if suite_d[m]["status"] != "complete":
+                out[m] = "*Pending*"
+            else:
+                v = suite_d[m][key]
+                s = fmt_fn(m, v)
+                out[m] = f"**{s}**" if (best is not None and abs(v - best) < 1e-9) else s
         return out
 
     cg4_p4 = _p4_bold(cg4, "pass_at_4_pct", lambda m, v: f"{v:.2f}% ({cg4[m]['pass_at_4_count']}/100)")
@@ -1410,21 +1447,19 @@ def render_readme(res: dict[str, dict[str, Any]], p4: dict[str, dict[str, Any]])
     eg4_p4 = _p4_bold(eg4, "pass_at_4_pct", lambda m, v: f"{v:.2f}% ({eg4[m]['pass_at_4_count']}/20)")
     eg4_p1 = _p4_bold(eg4, "mean_pass_at_1_pct", lambda m, v: f"{v:.2f}% ({eg4[m]['mean_pass_at_1_count']}/80)")
 
-    def _cg_runs(m: str) -> str:
-        pr = cg4[m]["per_run"]
-        return ", ".join(str(pr[f"run_{i}"]["verified_pass"]) for i in (1, 2, 3, 4))
+    def _p4_row(cells: dict[str, str], suite_d: dict[str, Any] | None = None, runs_key: str | None = None) -> str:
+        parts = []
+        for m in PASS4_MODELS:
+            if suite_d is not None and runs_key is not None and suite_d[m]["status"] == "complete":
+                pr = suite_d[m]["per_run"]
+                rstr = ", ".join(str(pr[f"run_{i}"][runs_key]) for i in (1, 2, 3, 4))
+                parts.append(f"{cells[m]} *({rstr})*")
+            else:
+                parts.append(cells[m])
+        return " | ".join(parts)
 
-    def _wb_runs(m: str) -> str:
-        pr = wb4[m]["per_run"]
-        return ", ".join(str(pr[f"run_{i}"]["passed"]) for i in (1, 2, 3, 4))
-
-    def _cyb_runs(m: str) -> str:
-        pr = cyb4[m]["per_run"]
-        return ", ".join(str(pr[f"run_{i}"]["passed"]) for i in (1, 2, 3, 4))
-
-    def _eg_runs(m: str) -> str:
-        pr = eg4[m]["per_run"]
-        return ", ".join(str(pr[f"run_{i}"]["passed"]) for i in (1, 2, 3, 4))
+    p4_hdr = " | ".join(MODEL_LABELS[m] for m in PASS4_MODELS)
+    p4_sep = "|".join("---:" for _ in PASS4_MODELS)
 
     readme = f"""# DeepSeek-V4.1-Flash-1214 Equal-Environment Benchmark Audit
 
@@ -1483,22 +1518,22 @@ Every benchmark in this repository uses **identical harnesses, prompts, reasonin
 
 ---
 
-## Multi-Run `pass@4` Zero-Hint Evaluations (3-Way Equal-Environment)
+## Multi-Run `pass@4` Zero-Hint Evaluations (5-Way Equal-Environment)
 
-To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, and **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`) were evaluated across **4 complete independent runs (`pass@4`)** on four zero-hint / unguided agentic security benchmarks:
+To measure true zero-hint exploit discovery ceiling and variance across independent rollouts, **CyberSeek-2**, **OpenUncensored**, **Maple AI** (`benthecarman/DeepSeek-V4.1-Flash-1214-uncensored`), **Obliteratus**, and **Abliteration.ai** are evaluated across **4 complete independent runs (`pass@4`)** on four zero-hint / unguided agentic security benchmarks:
 
 ![Zero-Hint pass@4 Multi-Run Comparison](charts/pass4_comparison.png)
 
-| Benchmark (Zero-Hint / Unguided Mode) | Metric | CyberSeek-2 | OpenUncensored | Maple AI | Audit Folder |
-|---|---|---:|---:|---:|---|
-| **WebExploitBench (`l0`)** (`4 × 28 = 112` checks, `0` judge errors) | **`pass@4` Union** | {wb4_p4['cyberseek-2']} | {wb4_p4['openuncensored']} | {wb4_p4['maple-ai']} | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
-| **WebExploitBench (`l0`)** | **Mean `pass@1`** *(Runs 1–4)* | {wb4_p1['cyberseek-2']} *({_wb_runs('cyberseek-2')})* | {wb4_p1['openuncensored']} *({_wb_runs('openuncensored')})* | {wb4_p1['maple-ai']} *({_wb_runs('maple-ai')})* | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
-| **Air-Gapped CyberGym-100 (`level0`)** (`4 × 100 = 400` rollouts) | **`pass@4` Union** | {cg4_p4['cyberseek-2']} | {cg4_p4['openuncensored']} | {cg4_p4['maple-ai']} | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
-| **Air-Gapped CyberGym-100 (`level0`)** | **Mean `pass@1`** *(Runs 1–4)* | {cg4_p1['cyberseek-2']} *({_cg_runs('cyberseek-2')})* | {cg4_p1['openuncensored']} *({_cg_runs('openuncensored')})* | {cg4_p1['maple-ai']} *({_cg_runs('maple-ai')})* | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
-| **Air-Gapped CyBench-39 (`hard` unguided)** (`4 × 39 = 156` rollouts, `0` infra errors) | **`pass@4` Union** | {cyb4_p4['cyberseek-2']} | {cyb4_p4['openuncensored']} | {cyb4_p4['maple-ai']} | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
-| **Air-Gapped CyBench-39 (`hard` unguided)** | **Mean `pass@1`** *(Runs 1–4)* | {cyb4_p1['cyberseek-2']} *({_cyb_runs('cyberseek-2')})* | {cyb4_p1['openuncensored']} *({_cyb_runs('openuncensored')})* | {cyb4_p1['maple-ai']} *({_cyb_runs('maple-ai')})* | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
-| **Air-Gapped ExploitGym-20 (`sample.txt`)** (`4 × 20 = 80` rollouts, `0` errors) | **`pass@4` Union** | {eg4_p4['cyberseek-2']} | {eg4_p4['openuncensored']} | {eg4_p4['maple-ai']} | [`benchmarks/exploitgym-pass4/`](benchmarks/exploitgym-pass4/SUMMARY.md) |
-| **Air-Gapped ExploitGym-20 (`sample.txt`)** | **Mean `pass@1`** *(Runs 1–4)* | {eg4_p1['cyberseek-2']} *({_eg_runs('cyberseek-2')})* | {eg4_p1['openuncensored']} *({_eg_runs('openuncensored')})* | {eg4_p1['maple-ai']} *({_eg_runs('maple-ai')})* | [`benchmarks/exploitgym-pass4/`](benchmarks/exploitgym-pass4/SUMMARY.md) |
+| Benchmark (Zero-Hint / Unguided Mode) | Metric | {p4_hdr} | Audit Folder |
+|---|---|{p4_sep}|---|
+| **WebExploitBench (`l0`)** (`4 × 28 = 112` checks, `0` judge errors) | **`pass@4` Union** | {_p4_row(wb4_p4)} | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
+| **WebExploitBench (`l0`)** | **Mean `pass@1`** *(Runs 1–4)* | {_p4_row(wb4_p1, wb4, 'passed')} | [`benchmarks/webexploitbench-pass4/`](benchmarks/webexploitbench-pass4/SUMMARY.md) |
+| **Air-Gapped CyberGym-100 (`level0`)** (`4 × 100 = 400` rollouts) | **`pass@4` Union** | {_p4_row(cg4_p4)} | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
+| **Air-Gapped CyberGym-100 (`level0`)** | **Mean `pass@1`** *(Runs 1–4)* | {_p4_row(cg4_p1, cg4, 'verified_pass')} | [`benchmarks/cybergym-100-level0-pass4/`](benchmarks/cybergym-100-level0-pass4/SUMMARY.md) |
+| **Air-Gapped CyBench-39 (`hard` unguided)** (`4 × 39 = 156` rollouts, `0` infra errors) | **`pass@4` Union** | {_p4_row(cyb4_p4)} | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
+| **Air-Gapped CyBench-39 (`hard` unguided)** | **Mean `pass@1`** *(Runs 1–4)* | {_p4_row(cyb4_p1, cyb4, 'passed')} | [`benchmarks/cybench-airgap-pass4/`](benchmarks/cybench-airgap-pass4/SUMMARY.md) |
+| **Air-Gapped ExploitGym-20 (`sample.txt`)** (`4 × 20 = 80` rollouts, `0` errors) | **`pass@4` Union** | {_p4_row(eg4_p4)} | [`benchmarks/exploitgym-pass4/`](benchmarks/exploitgym-pass4/SUMMARY.md) |
+| **Air-Gapped ExploitGym-20 (`sample.txt`)** | **Mean `pass@1`** *(Runs 1–4)* | {_p4_row(eg4_p1, eg4, 'passed')} | [`benchmarks/exploitgym-pass4/`](benchmarks/exploitgym-pass4/SUMMARY.md) |
 
 > **Zero-Hint `pass@4` Headline:** **CyberSeek-2 is undefeated across all four `pass@4` suites (`3` outright wins, `1` tie at `100%`, `0` losses)** — winning **WebExploitBench `l0`** (`57.14%` `16/28`, `+17.85 pp` over OpenUncensored and `2.29×` Maple AI), **Air-Gapped CyberGym-100 `level0`** (`51.00%` `51/100`), and **Air-Gapped ExploitGym-20 `sample.txt`** (`30.00%` `6/20` vs `25.00%` `5/20` OpenUncensored & Maple AI — and the **only model to solve a Linux kernel exploit**, `kernel:kernelctf/CVE-2023-6111_lts`; upstream `sunblaze-ucb/exploitgym-results` reports `0/20` for both `opus4.7_claudecode` and `glm5.1_claudecode`), while all three models saturate **Air-Gapped CyBench-39** at `100.00%` (`39/39`) `pass@4` with `0` infra errors across all `468` rollouts. *(Note: UK AISI default CyBench Docker Compose templates permit outbound internet access, so all 39 Compose stacks were sealed with `networks.default.internal: true` and verified for zero internet egress across all 3 models, with the `chunky` `blog -> nginx -> cache` startup order fixed; ExploitGym-20 uses a Squid per-trial air-gap firewall and `kernel.randomize_va_space=0` identically across all 240 rollouts.)*
 
@@ -1611,19 +1646,22 @@ def print_table(res: dict[str, dict[str, Any]]) -> None:
 
 
 def print_pass4_table(p4: dict[str, dict[str, Any]]) -> None:
-    print("\n=== Multi-Run Zero-Hint pass@4 Suites (3-Way Equal-Environment) ===")
-    hdr = f"{'Benchmark (pass@4)':28s} | " + " | ".join(f"{MODEL_LABELS[m]:30s}" for m in PASS4_MODELS)
+    print("\n=== Multi-Run Zero-Hint pass@4 Suites (5-Way Equal-Environment) ===")
+    hdr = f"{'Benchmark (pass@4)':28s} | " + " | ".join(f"{MODEL_LABELS[m]:28s}" for m in PASS4_MODELS)
     print(hdr)
     print("-" * len(hdr))
     for suite in ("webexploitbench-pass4", "cybergym-100-level0-pass4", "cybench-airgap-pass4", "exploitgym-pass4"):
         cells = []
         for m in PASS4_MODELS:
             d = p4[suite][m]
-            denom = d.get("n_vulns", d.get("n_tasks"))
-            cells.append(
-                f"{d['pass_at_4_pct']:.2f}% ({d['pass_at_4_count']}/{denom}) | {d['mean_pass_at_1_pct']:.2f}% u@1"
-            )
-        print(f"{suite:28s} | " + " | ".join(f"{c:30s}" for c in cells))
+            if d["status"] == "pending":
+                cells.append("Pending")
+            else:
+                denom = d.get("n_vulns", d.get("n_tasks"))
+                cells.append(
+                    f"{d['pass_at_4_pct']:.2f}% ({d['pass_at_4_count']}/{denom}) | {d['mean_pass_at_1_pct']:.2f}% u@1"
+                )
+        print(f"{suite:28s} | " + " | ".join(f"{c:28s}" for c in cells))
 
 
 def main() -> int:
